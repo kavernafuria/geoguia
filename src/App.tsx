@@ -331,10 +331,7 @@ export function App() {
       <footer className="border-t-2 border-[#171513] bg-[#FAF7F0] py-5 px-4 sm:px-6">
         <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-xs font-mono text-[#5D574C]">
           <span>GEOGUIA BR • 27 DUELOS • 93 PAÍSES • 27 UFs DO BRASIL</span>
-          <span>
-            DADOS EM <code className="text-[#171513] font-semibold">src/data/countries.ts</code> &amp;{' '}
-            <code className="text-[#171513] font-semibold">src/data/brazilStates.ts</code>
-          </span>
+          <span>PROJETO INDEPENDENTE PARA A COMUNIDADE BRASILEIRA DE GEOGUESSR</span>
         </div>
       </footer>
 
