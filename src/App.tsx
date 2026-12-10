@@ -130,25 +130,20 @@ export function App() {
       <header className="sticky top-0 z-40 bg-[#FAF7F0]/95 backdrop-blur-sm border-b-2 border-[#171513]">
         <div className="max-w-7xl mx-auto px-3 sm:px-6">
           <div className="h-14 sm:h-16 flex items-center justify-between gap-2 sm:gap-3">
-            {/* Brand — Highway Shield Style */}
+            {/* Brand — Official Logo */}
             <button
               onClick={() => {
                 setActiveTab('home');
                 setSelectedCountryCode(null);
               }}
-              className="flex items-center gap-2.5 sm:gap-3 text-left cursor-pointer group shrink-0"
+              className="flex items-center gap-2.5 text-left cursor-pointer group shrink-0"
+              aria-label="GeoGuia BR — Início"
             >
-              <div className="px-2 py-1 bg-[#0B5D3B] text-white border-2 border-[#171513] font-mono font-bold text-xs leading-none tracking-tight shadow-[2px_2px_0px_#171513] group-hover:translate-x-[1px] group-hover:translate-y-[1px] group-hover:shadow-none transition-all">
-                GEO
-              </div>
-              <div>
-                <div className="font-display font-bold text-lg sm:text-xl tracking-tight leading-none text-[#171513]">
-                  GeoGuia<span className="text-[#0B5D3B]">.br</span>
-                </div>
-                <div className="text-[11px] font-mono text-[#6E675B] hidden lg:block mt-0.5">
-                  MANUAL RODOVIÁRIO DE REFERÊNCIA RÁPIDA
-                </div>
-              </div>
+              <img
+                src="/logo.png"
+                alt="GeoGuia BR"
+                className="h-11 sm:h-12 w-auto object-contain transition-transform group-hover:scale-[1.03]"
+              />
             </button>
 
             {/* Desktop Index Tabs */}
