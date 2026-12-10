@@ -102,7 +102,7 @@ export const CountriesView: React.FC<CountriesViewProps> = ({
           </div>
 
           {/* GeoTips Technical Spec Strip */}
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 divide-y sm:divide-y-0 divide-x divide-[#171513]/20 bg-[#F3EFE6]">
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-[1px] bg-[#171513]/20 border-t border-[#171513]/20">
             <SpecCell label="Mão de Direção" value={country.drivingSide} />
             <SpecCell label="Domínio" value={country.domain} mono />
             <SpecCell label="Código DDI" value={country.phoneCode} mono />
@@ -245,13 +245,13 @@ export const CountriesView: React.FC<CountriesViewProps> = ({
           />
         </div>
 
-        <div className="flex flex-wrap gap-1.5">
+        <div className="flex items-center gap-1.5 overflow-x-auto pb-1 sm:pb-0 sm:flex-wrap">
           {['Todos', 'Europa', 'Ásia', 'América do Sul', 'América do Norte', 'Oceania', 'África'].map(
             (cont) => (
               <button
                 key={cont}
                 onClick={() => setContinent(cont)}
-                className={`px-3 py-1.5 border border-[#171513] font-mono text-xs font-semibold uppercase transition cursor-pointer ${
+                className={`px-3 py-1.5 border border-[#171513] font-mono text-xs font-semibold uppercase whitespace-nowrap shrink-0 transition cursor-pointer ${
                   continent === cont
                     ? 'bg-[#171513] text-[#FAF7F0]'
                     : 'bg-[#F3EFE6] text-[#171513] hover:bg-[#EAE3D2]'
@@ -313,7 +313,7 @@ const SpecCell: React.FC<{ label: string; value: string; mono?: boolean }> = ({
   value,
   mono,
 }) => (
-  <div className="p-3.5">
+  <div className="p-3.5 bg-[#F3EFE6]">
     <div className="font-mono text-[10px] uppercase tracking-wider text-[#6E675B]">{label}</div>
     <div className={`text-sm font-bold text-[#171513] mt-0.5 truncate ${mono ? 'font-mono' : ''}`}>
       {value}

@@ -260,7 +260,7 @@ export const ScriptsView: React.FC<ScriptsViewProps> = ({
                 </div>
 
                 {/* Big Typographic Specimen Box */}
-                <div className="bg-[#F3EFE6] border border-[#171513]/35 px-3 py-4 text-center text-xl sm:text-2xl font-bold text-[#171513] tracking-wide">
+                <div className="bg-[#F3EFE6] border border-[#171513]/35 px-3 py-4 text-center text-lg sm:text-2xl font-bold text-[#171513] tracking-wide break-words">
                   {script.sample}
                 </div>
 

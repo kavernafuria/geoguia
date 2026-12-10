@@ -128,21 +128,21 @@ export function App() {
 
       {/* Masthead & Navigation */}
       <header className="sticky top-0 z-40 bg-[#FAF7F0]/95 backdrop-blur-sm border-b-2 border-[#171513]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6">
-          <div className="h-16 flex items-center justify-between gap-3">
+        <div className="max-w-7xl mx-auto px-3 sm:px-6">
+          <div className="h-14 sm:h-16 flex items-center justify-between gap-2 sm:gap-3">
             {/* Brand — Highway Shield Style */}
             <button
               onClick={() => {
                 setActiveTab('home');
                 setSelectedCountryCode(null);
               }}
-              className="flex items-center gap-3 text-left cursor-pointer group shrink-0"
+              className="flex items-center gap-2.5 sm:gap-3 text-left cursor-pointer group shrink-0"
             >
               <div className="px-2 py-1 bg-[#0B5D3B] text-white border-2 border-[#171513] font-mono font-bold text-xs leading-none tracking-tight shadow-[2px_2px_0px_#171513] group-hover:translate-x-[1px] group-hover:translate-y-[1px] group-hover:shadow-none transition-all">
                 GEO
               </div>
               <div>
-                <div className="font-display font-bold text-xl tracking-tight leading-none text-[#171513]">
+                <div className="font-display font-bold text-lg sm:text-xl tracking-tight leading-none text-[#171513]">
                   GeoGuia<span className="text-[#0B5D3B]">.br</span>
                 </div>
                 <div className="text-[11px] font-mono text-[#6E675B] hidden lg:block mt-0.5">
@@ -151,8 +151,8 @@ export function App() {
               </div>
             </button>
 
-            {/* Editorial Index Tabs */}
-            <nav className="flex items-center h-full overflow-x-auto no-scrollbar">
+            {/* Desktop Index Tabs */}
+            <nav className="hidden md:flex items-center h-full">
               <IndexTab
                 num="00"
                 label="Início"
@@ -197,20 +197,63 @@ export function App() {
             {/* Search Button */}
             <button
               onClick={() => setSearchOpen(true)}
-              className="flex items-center gap-2 px-3 py-1.5 bg-[#F3EFE6] border border-[#171513] hover:bg-[#F4C430] text-[#171513] text-xs font-mono transition-colors cursor-pointer shadow-[2px_2px_0px_#171513] active:translate-x-[1px] active:translate-y-[1px] active:shadow-none shrink-0"
+              className="flex items-center gap-2 px-2.5 sm:px-3 py-1.5 bg-[#F3EFE6] border border-[#171513] hover:bg-[#F4C430] text-[#171513] text-xs font-mono transition-colors cursor-pointer shadow-[2px_2px_0px_#171513] active:translate-x-[1px] active:translate-y-[1px] active:shadow-none shrink-0"
             >
               <Search className="w-3.5 h-3.5" />
-              <span className="hidden md:inline">BUSCAR</span>
+              <span>BUSCAR</span>
               <kbd className="hidden sm:inline-block text-[10px] px-1 bg-[#FAF7F0] border border-[#171513]/40">
                 ⌘K
               </kbd>
             </button>
           </div>
+
+          {/* Mobile 3x2 Index Grid — Zero hidden/cut-off tabs */}
+          <nav className="grid grid-cols-3 md:hidden border-t border-[#171513]/25 -mx-3 bg-[#F3EFE6]">
+            <MobileTab
+              num="00"
+              label="Início"
+              active={activeTab === 'home'}
+              onClick={() => setActiveTab('home')}
+            />
+            <MobileTab
+              num="01"
+              label="Duelos"
+              active={activeTab === 'duels'}
+              onClick={() => setActiveTab('duels')}
+            />
+            <MobileTab
+              num="02"
+              label="Mapas"
+              active={activeTab === 'maps'}
+              onClick={() => setActiveTab('maps')}
+            />
+            <MobileTab
+              num="03"
+              label="Idiomas"
+              active={activeTab === 'scripts'}
+              onClick={() => setActiveTab('scripts')}
+            />
+            <MobileTab
+              num="04"
+              label="Catálogo"
+              active={activeTab === 'catalog'}
+              onClick={() => setActiveTab('catalog')}
+            />
+            <MobileTab
+              num="05"
+              label="Guias"
+              active={activeTab === 'countries'}
+              onClick={() => {
+                setActiveTab('countries');
+                setSelectedCountryCode(null);
+              }}
+            />
+          </nav>
         </div>
       </header>
 
       {/* Main Content */}
-      <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-7 md:py-9">
+      <main className="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 py-5 md:py-9">
         {activeTab === 'home' && (
           <HomeView
             onGoDuels={(duelId) => {
@@ -321,13 +364,34 @@ const IndexTab: React.FC<{
 }> = ({ num, label, active, onClick }) => (
   <button
     onClick={onClick}
-    className={`h-full px-2.5 sm:px-3.5 flex items-center gap-1.5 text-xs sm:text-sm font-semibold border-b-4 whitespace-nowrap transition-colors cursor-pointer ${
+    className={`h-full px-3.5 flex items-center gap-1.5 text-sm font-semibold border-b-4 whitespace-nowrap transition-colors cursor-pointer ${
       active
         ? 'border-[#0B5D3B] text-[#0B5D3B] bg-[#0B5D3B]/[0.05]'
         : 'border-transparent text-[#5D574C] hover:text-[#171513]'
     }`}
   >
-    <span className="font-mono text-[10px] opacity-60 hidden md:inline">{num}</span>
+    <span className="font-mono text-[10px] opacity-60">{num}</span>
+    <span>{label}</span>
+  </button>
+);
+
+const MobileTab: React.FC<{
+  num: string;
+  label: string;
+  active: boolean;
+  onClick: () => void;
+}> = ({ num, label, active, onClick }) => (
+  <button
+    onClick={onClick}
+    className={`py-2 px-2 flex items-center justify-center gap-1 text-xs font-semibold border-r border-b border-[#171513]/15 transition-colors cursor-pointer ${
+      active
+        ? 'bg-[#0B5D3B] text-white'
+        : 'text-[#171513] hover:bg-[#EAE3D2]'
+    }`}
+  >
+    <span className={`font-mono text-[9px] ${active ? 'text-[#F4C430]' : 'text-[#6E675B]'}`}>
+      {num}
+    </span>
     <span>{label}</span>
   </button>
 );

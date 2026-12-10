@@ -58,20 +58,21 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
           <p className="text-sm text-[#5D574C] max-w-md">{activeCategoryMeta.description}</p>
         </div>
 
-        <div className="flex flex-wrap gap-2">
+        <div className="grid grid-cols-2 sm:flex sm:flex-wrap gap-2">
           {CLUE_CATEGORIES.map((cat) => {
             const active = cat.id === category;
             return (
               <button
                 key={cat.id}
                 onClick={() => setCategory(cat.id)}
-                className={`px-3.5 py-2 border border-[#171513] text-xs font-mono font-semibold uppercase tracking-wide transition-all cursor-pointer ${
+                className={`px-3 py-2 border border-[#171513] text-[11px] sm:text-xs font-mono font-semibold uppercase tracking-wide transition-all cursor-pointer text-center ${
                   active
                     ? 'bg-[#0B5D3B] text-white shadow-[2px_2px_0px_#171513]'
                     : 'bg-[#FAF7F0] text-[#171513] hover:bg-[#EAE3D2]'
                 }`}
               >
-                {cat.label}
+                <span className="sm:hidden">{cat.shortLabel}</span>
+                <span className="hidden sm:inline">{cat.label}</span>
               </button>
             );
           })}

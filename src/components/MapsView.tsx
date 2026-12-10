@@ -377,43 +377,41 @@ export const MapsView: React.FC<MapsViewProps> = ({
       {internalSubTab === 'world' && (
         <div className="space-y-4">
           {/* Layer selector */}
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <div className="flex flex-wrap items-center gap-2">
-              {(
-                [
-                  { id: 'catalog', label: `Países Catalogados (${COUNTRIES.length})` },
-                  { id: 'driving', label: 'Mão de Direção' },
-                  { id: 'roadLines', label: 'Linhas de Estrada' },
-                  { id: 'hemisphere', label: 'Hemisfério / Sol' },
-                  { id: 'script', label: 'Alfabeto / Escrita' },
-                ] as const
-              ).map((item) => (
-                <button
-                  key={item.id}
-                  onClick={() => setLayer(item.id)}
-                  className={`px-3 py-1.5 border border-[#171513] font-mono text-xs font-bold uppercase transition cursor-pointer ${
-                    layer === item.id
-                      ? 'bg-[#0B5D3B] text-white shadow-[2px_2px_0px_#171513]'
-                      : 'bg-[#FAF7F0] text-[#171513] hover:bg-[#EAE3D2]'
-                  }`}
-                >
-                  {item.label}
-                </button>
-              ))}
-            </div>
+          <div className="flex items-center gap-2 overflow-x-auto pb-1 sm:pb-0 sm:flex-wrap">
+            {(
+              [
+                { id: 'catalog', label: `Catalogados (${COUNTRIES.length})` },
+                { id: 'driving', label: 'Mão de Direção' },
+                { id: 'roadLines', label: 'Linhas de Estrada' },
+                { id: 'hemisphere', label: 'Hemisfério / Sol' },
+                { id: 'script', label: 'Alfabeto / Escrita' },
+              ] as const
+            ).map((item) => (
+              <button
+                key={item.id}
+                onClick={() => setLayer(item.id)}
+                className={`px-3 py-1.5 border border-[#171513] font-mono text-xs font-bold uppercase whitespace-nowrap shrink-0 transition cursor-pointer ${
+                  layer === item.id
+                    ? 'bg-[#0B5D3B] text-white shadow-[2px_2px_0px_#171513]'
+                    : 'bg-[#FAF7F0] text-[#171513] hover:bg-[#EAE3D2]'
+                }`}
+              >
+                {item.label}
+              </button>
+            ))}
           </div>
 
           {/* Regional Quick-Focus & Zoom Toolbar */}
-          <div className="bg-[#FAF7F0] border-2 border-[#171513] px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-3">
-            <div className="flex flex-wrap items-center gap-1.5">
-              <span className="font-mono text-[10px] font-bold uppercase text-[#6E675B] mr-1">
+          <div className="bg-[#FAF7F0] border-2 border-[#171513] px-3 sm:px-3.5 py-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+            <div className="flex items-center gap-1.5 overflow-x-auto pb-1 sm:pb-0 sm:flex-wrap">
+              <span className="font-mono text-[10px] font-bold uppercase text-[#6E675B] mr-1 shrink-0">
                 FOCO:
               </span>
               {REGION_PRESETS.map((preset) => (
                 <button
                   key={preset.id}
                   onClick={() => focusRegion(preset)}
-                  className="px-2 py-1 border border-[#171513]/60 bg-[#F3EFE6] hover:bg-[#F4C430] font-mono text-[11px] font-semibold text-[#171513] transition cursor-pointer"
+                  className="px-2 py-1 border border-[#171513]/60 bg-[#F3EFE6] hover:bg-[#F4C430] font-mono text-[11px] font-semibold text-[#171513] whitespace-nowrap shrink-0 transition cursor-pointer"
                 >
                   {preset.label}
                 </button>
@@ -543,7 +541,7 @@ export const MapsView: React.FC<MapsViewProps> = ({
                   worldDragRef.current.dragging = false;
                 }}
                 className={`w-full h-auto block select-none ${
-                  worldZoom > 1 ? 'cursor-grab active:cursor-grabbing' : ''
+                  worldZoom > 1 ? 'cursor-grab active:cursor-grabbing touch-none' : 'touch-pan-y'
                 }`}
               >
                 {layer === 'hemisphere' && worldGeo.equatorPath && (
@@ -579,7 +577,12 @@ export const MapsView: React.FC<MapsViewProps> = ({
                       }}
                       onClick={() => {
                         if (worldDragRef.current.moved) return;
-                        if (feat.country) onOpenCountry(feat.country.code);
+                        if (feat.country) {
+                          onOpenCountry(feat.country.code);
+                        } else {
+                          setHoveredCountry(null);
+                          setHoveredName(feat.name);
+                        }
                       }}
                     />
                   );
@@ -798,8 +801,8 @@ export const MapsView: React.FC<MapsViewProps> = ({
                 onPointerLeave={() => {
                   brDragRef.current.dragging = false;
                 }}
-                className={`w-full max-h-[500px] mx-auto block select-none ${
-                  brZoom > 1 ? 'cursor-grab active:cursor-grabbing' : ''
+                className={`w-full max-h-[420px] sm:max-h-[500px] mx-auto block select-none ${
+                  brZoom > 1 ? 'cursor-grab active:cursor-grabbing touch-none' : 'touch-pan-y'
                 }`}
               >
                 {brazilMap.locations.map((loc) => {

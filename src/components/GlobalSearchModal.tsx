@@ -201,7 +201,7 @@ export const GlobalSearchModal: React.FC<GlobalSearchModalProps> = ({
 
   return (
     <div
-      className="fixed inset-0 z-50 bg-[#171513]/70 backdrop-blur-[2px] flex items-start justify-center p-4 pt-[10vh]"
+      className="fixed inset-0 z-50 bg-[#171513]/70 backdrop-blur-[2px] flex items-start justify-center p-3 sm:p-4 pt-3 sm:pt-[10vh]"
       onClick={onClose}
     >
       <div
@@ -226,7 +226,7 @@ export const GlobalSearchModal: React.FC<GlobalSearchModalProps> = ({
           </button>
         </div>
 
-        <div className="max-h-[60vh] overflow-y-auto divide-y divide-[#171513]/15">
+        <div className="max-h-[55vh] sm:max-h-[60vh] overflow-y-auto divide-y divide-[#171513]/15">
           {results.length === 0 ? (
             <div className="p-8 text-center font-mono text-xs text-[#6E675B]">
               NENHUM RESULTADO PARA &ldquo;{query.toUpperCase()}&rdquo;

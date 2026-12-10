@@ -113,12 +113,12 @@ export const DuelsView: React.FC<DuelsViewProps> = ({
             )}
           </div>
 
-          <div className="flex flex-wrap items-center gap-1.5">
+          <div className="flex items-center gap-1.5 overflow-x-auto pb-1 sm:pb-0 sm:flex-wrap">
             {DUEL_CONTINENTS.map((cont) => (
               <button
                 key={cont}
                 onClick={() => setContinentFilter(cont)}
-                className={`px-2.5 py-1.5 border border-[#171513] font-mono text-[11px] font-semibold uppercase transition cursor-pointer ${
+                className={`px-2.5 py-1.5 border border-[#171513] font-mono text-[11px] font-semibold uppercase whitespace-nowrap shrink-0 transition cursor-pointer ${
                   continentFilter === cont
                     ? 'bg-[#171513] text-[#FAF7F0]'
                     : 'bg-[#F3EFE6] text-[#171513] hover:bg-[#EAE3D2]'
@@ -127,13 +127,13 @@ export const DuelsView: React.FC<DuelsViewProps> = ({
                 {cont}
               </button>
             ))}
-            <span className="font-mono text-[11px] font-bold px-2 py-1 bg-[#0B5D3B] text-white ml-1">
+            <span className="font-mono text-[11px] font-bold px-2 py-1 bg-[#0B5D3B] text-white shrink-0">
               {filteredDuels.length}/{DUELS.length}
             </span>
           </div>
         </div>
 
-        {/* Duel Index Selector — Filtered Physical Folder Tabs */}
+        {/* Duel Index Selector — Mobile Dropdown + Desktop Folder Tabs */}
         {filteredDuels.length === 0 ? (
           <div className="p-4 bg-[#F3EFE6] border border-dashed border-[#171513]/40 text-center font-mono text-xs text-[#5D574C]">
             NENHUM DUELO ENCONTRADO PARA ESSES FILTROS.{' '}
@@ -148,7 +148,27 @@ export const DuelsView: React.FC<DuelsViewProps> = ({
             </button>
           </div>
         ) : (
-          <div className="flex flex-wrap gap-2 max-h-44 overflow-y-auto pr-1">
+          <>
+            {/* Mobile quick duel picker */}
+            <div className="sm:hidden">
+              <label className="block font-mono text-[10px] font-bold uppercase text-[#6E675B] mb-1">
+                SELECIONAR DUELO ({filteredDuels.length} DISPONÍVEIS):
+              </label>
+              <select
+                value={duel.id}
+                onChange={(e) => handleSelectDuel(e.target.value)}
+                className="w-full px-3 py-2.5 bg-[#F3EFE6] border-2 border-[#171513] font-display text-sm font-bold text-[#171513] focus:outline-none"
+              >
+                {filteredDuels.map(({ duel: item, index: idx }) => (
+                  <option key={item.id} value={item.id}>
+                    {String(idx + 1).padStart(2, '0')} — {item.title}
+                  </option>
+                ))}
+              </select>
+            </div>
+
+            {/* Desktop folder tabs */}
+            <div className="hidden sm:flex flex-wrap gap-2 max-h-44 overflow-y-auto pr-1">
             {filteredDuels.map(({ duel: item, index: idx }) => {
               const isActive = item.id === duel.id;
               return (
@@ -173,7 +193,8 @@ export const DuelsView: React.FC<DuelsViewProps> = ({
                 </button>
               );
             })}
-          </div>
+            </div>
+          </>
         )}
       </div>
 
@@ -326,18 +347,78 @@ export const DuelsView: React.FC<DuelsViewProps> = ({
         </div>
       </section>
 
-      {/* Side-by-Side Technical Comparison Table */}
+      {/* Side-by-Side Technical Comparison (Mobile Cards + Desktop Table) */}
       <section className="bg-[#FAF7F0] border-2 border-[#171513] overflow-hidden">
-        <div className="px-5 py-3.5 border-b-2 border-[#171513] bg-[#EAE3D2] flex flex-wrap items-center justify-between gap-2">
+        <div className="px-4 sm:px-5 py-3.5 border-b-2 border-[#171513] bg-[#EAE3D2] flex flex-wrap items-center justify-between gap-2">
           <h2 className="font-display text-base font-bold uppercase tracking-tight text-[#171513]">
             Quadro Comparativo Lado a Lado
           </h2>
           <span className="font-mono text-[11px] text-[#5D574C]">
-            CLIQUE NO PAÍS PARA ABRIR O GUIA COMPLETO
+            CLIQUE NO PAÍS PARA ABRIR O GUIA
           </span>
         </div>
 
-        <div className="overflow-x-auto">
+        {/* Mobile Stacked Cards (md:hidden) — Zero horizontal overflow */}
+        <div className="md:hidden divide-y-2 divide-[#171513]">
+          {duel.comparisonRows.map((row) => (
+            <div key={row.label} className="p-4 space-y-3">
+              <div className="font-mono text-xs font-bold uppercase tracking-wider text-[#0B5D3B] border-b border-[#171513]/20 pb-1.5">
+                {row.label}
+              </div>
+              <div className="space-y-3">
+                {duel.countries.map((code) => {
+                  const country = COUNTRIES_BY_CODE[code];
+                  const cell = row.values[code];
+                  const isDimmed =
+                    activeClues.length > 0 && !remainingCountries.includes(code);
+                  if (!cell) return null;
+                  return (
+                    <div
+                      key={code}
+                      className={`p-3 bg-[#F3EFE6] border border-[#171513]/30 space-y-2 transition-opacity ${
+                        isDimmed ? 'opacity-30' : ''
+                      }`}
+                    >
+                      <button
+                        onClick={() => onOpenCountry(code)}
+                        className="flex items-center justify-between w-full text-left cursor-pointer"
+                      >
+                        <span className="flex items-center gap-2 font-display text-sm font-bold text-[#171513]">
+                          <CountryFlag code={code} name={country.name} size="sm" />
+                          <span>{country.name}</span>
+                        </span>
+                        <span className="font-mono text-[10px] text-[#6E675B]">
+                          {country.domain} ↗
+                        </span>
+                      </button>
+
+                      {cell.svgId && (
+                        <VisualClueSvg
+                          svgId={cell.svgId}
+                          alt={`${row.label} — ${country.name}`}
+                          className="w-full h-24"
+                        />
+                      )}
+
+                      <p
+                        className={`text-xs leading-snug ${
+                          cell.highlight
+                            ? 'text-[#171513] font-semibold bg-[#F4C430]/45 border-l-3 border-[#171513] px-2 py-1.5'
+                            : 'text-[#433E36]'
+                        }`}
+                      >
+                        {cell.text}
+                      </p>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+          ))}
+        </div>
+
+        {/* Desktop Side-by-Side Table (hidden md:block) */}
+        <div className="hidden md:block overflow-x-auto">
           <table className="w-full text-left border-collapse min-w-[700px]">
             <thead>
               <tr className="border-b-2 border-[#171513] bg-[#FAF7F0]">
