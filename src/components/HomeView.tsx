@@ -28,10 +28,10 @@ const FUNDAMENTALS = [
     badge: 'BÚSSOLA',
     badgeBg: 'bg-[#F4C430] text-[#171513]',
     summary:
-      'Use a bússola do jogo junto com a posição do sol no céu (ou a direção das sombras) para saber se você está no Norte ou no Sul.',
+      'Vire a câmera olhando diretamente para o Sol e confira para onde a bússola do jogo está apontando:',
     points: [
-      'Sol ao SUL (sombras apontando para o Norte) → Hemisfério Norte (Europa, EUA, Canadá, Japão, Rússia).',
-      'Sol ao NORTE (sombras apontando para o Sul) → Hemisfério Sul (Brasil, Argentina, África do Sul, Austrália, Nova Zelândia).',
+      'Mirando no Sol, bússola apontando para o SUL (S) → você está no Hemisfério Norte (Europa, EUA, Canadá, Japão, Rússia).',
+      'Mirando no Sol, bússola apontando para o NORTE (N) → você está no Hemisfério Sul (Brasil, Argentina, África do Sul, Austrália, Nova Zelândia).',
       'Atenção: perto da Linha do Equador (Colômbia, Equador, Indonésia) o sol fica quase a pino e pode variar conforme o mês.',
     ],
     visual: 'sun',
@@ -418,20 +418,26 @@ const FundamentalDiagram: React.FC<{
             {/* Left: Hemisfério Norte -> Sol ao Sul */}
             <rect x="6" y="6" width="98" height="72" fill="#FAF7F0" stroke="#171513" strokeWidth="1.2" />
             <text x="55" y="20" textAnchor="middle" fontSize="8" fontWeight="800" fill="#171513" fontFamily="monospace">
-              HEMISFÉRIO NORTE
+              OLHANDO P/ SOL
             </text>
-            <circle cx="55" cy="54" r="10" fill="#F4C430" stroke="#171513" strokeWidth="1.2" />
-            <text x="55" y="73" textAnchor="middle" fontSize="8.5" fontWeight="800" fill="#C82323" fontFamily="monospace">
-              SOL AO SUL (S)
+            <circle cx="55" cy="40" r="9" fill="#F4C430" stroke="#171513" strokeWidth="1.2" />
+            <text x="55" y="59" textAnchor="middle" fontSize="8" fontWeight="800" fill="#C82323" fontFamily="monospace">
+              BÚSSOLA = SUL (S)
+            </text>
+            <text x="55" y="72" textAnchor="middle" fontSize="8" fontWeight="800" fill="#171513" fontFamily="monospace">
+              HEMISFÉRIO NORTE
             </text>
             {/* Right: Hemisfério Sul -> Sol ao Norte */}
             <rect x="116" y="6" width="98" height="72" fill="#FAF7F0" stroke="#171513" strokeWidth="1.2" />
             <text x="165" y="20" textAnchor="middle" fontSize="8" fontWeight="800" fill="#171513" fontFamily="monospace">
-              HEMISFÉRIO SUL
+              OLHANDO P/ SOL
             </text>
-            <circle cx="165" cy="40" r="10" fill="#F4C430" stroke="#171513" strokeWidth="1.2" />
-            <text x="165" y="73" textAnchor="middle" fontSize="8.5" fontWeight="800" fill="#1D4ED8" fontFamily="monospace">
-              SOL AO NORTE (N)
+            <circle cx="165" cy="40" r="9" fill="#F4C430" stroke="#171513" strokeWidth="1.2" />
+            <text x="165" y="59" textAnchor="middle" fontSize="8" fontWeight="800" fill="#1D4ED8" fontFamily="monospace">
+              BÚSSOLA = NORTE (N)
+            </text>
+            <text x="165" y="72" textAnchor="middle" fontSize="8" fontWeight="800" fill="#171513" fontFamily="monospace">
+              HEMISFÉRIO SUL
             </text>
           </g>
         )}
