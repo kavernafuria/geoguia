@@ -318,29 +318,6 @@ export const HomeView: React.FC<HomeViewProps> = ({
         </div>
       </section>
 
-      {/* SECTION: DRINK ROYALE BANNER (SHOPEE) */}
-      <section>
-        <a
-          href="https://shopee.com.br/product/336227879/22899347329/"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="block group bg-[#FAF7F0] border-2 border-[#171513] shadow-[5px_5px_0px_#171513] hover:translate-x-[1px] hover:translate-y-[1px] hover:shadow-[3px_3px_0px_#171513] transition-all overflow-hidden"
-        >
-          <div className="px-4 py-2 bg-[#171513] text-[#F4C430] font-mono text-[11px] font-bold uppercase tracking-wider flex items-center justify-between">
-            <span>DRINK ROYALE • JOGO OFICIAL KAVERSGAMES</span>
-            <span className="text-white group-hover:text-[#F4C430] transition-colors">
-              COMPRAR NA SHOPEE ↗
-            </span>
-          </div>
-          <img
-            src="https://kaversgames.com.br/banner-drink-royale.jpg"
-            alt="Drink Royale — KaversGames na Shopee"
-            loading="lazy"
-            className="w-full h-auto block object-cover"
-          />
-        </a>
-      </section>
-
       {/* SECTION: KAVERSGAMES PORTAL BANNER */}
       <section className="bg-[#171513] text-[#FAF7F0] border-2 border-[#171513] shadow-[5px_5px_0px_#0B5D3B] p-6 sm:p-7 flex flex-col md:flex-row md:items-center justify-between gap-5">
         <div className="space-y-1.5 max-w-2xl">
