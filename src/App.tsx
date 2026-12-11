@@ -129,7 +129,7 @@ export function App() {
       {/* Masthead & Navigation */}
       <header className="sticky top-0 z-40 bg-[#FAF7F0]/95 backdrop-blur-sm border-b-2 border-[#171513]">
         <div className="max-w-7xl mx-auto px-3 sm:px-6">
-          <div className="h-16 sm:h-20 flex items-center justify-between gap-2 sm:gap-3">
+          <div className="h-14 sm:h-16 flex items-center justify-between gap-2 sm:gap-3">
             {/* Brand — Official Logo */}
             <button
               onClick={() => {
@@ -142,7 +142,7 @@ export function App() {
               <img
                 src="/logo.png"
                 alt="GeoGuia BR"
-                className="h-14 sm:h-16 md:h-[68px] w-auto object-contain transition-transform group-hover:scale-[1.03]"
+                className="h-[52px] sm:h-[60px] w-auto object-contain transition-transform group-hover:scale-[1.03]"
               />
             </button>
 
@@ -192,13 +192,10 @@ export function App() {
             {/* Search Button */}
             <button
               onClick={() => setSearchOpen(true)}
-              className="flex items-center gap-2 px-2.5 sm:px-3 py-1.5 bg-[#F3EFE6] border border-[#171513] hover:bg-[#F4C430] text-[#171513] text-xs font-mono transition-colors cursor-pointer shadow-[2px_2px_0px_#171513] active:translate-x-[1px] active:translate-y-[1px] active:shadow-none shrink-0"
+              className="flex items-center gap-2 px-3 py-1.5 bg-[#F3EFE6] border border-[#171513] hover:bg-[#F4C430] text-[#171513] text-xs font-mono transition-colors cursor-pointer shadow-[2px_2px_0px_#171513] active:translate-x-[1px] active:translate-y-[1px] active:shadow-none shrink-0"
             >
               <Search className="w-3.5 h-3.5" />
               <span>BUSCAR</span>
-              <kbd className="hidden sm:inline-block text-[10px] px-1 bg-[#FAF7F0] border border-[#171513]/40">
-                ⌘K
-              </kbd>
             </button>
           </div>
 
