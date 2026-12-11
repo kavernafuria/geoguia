@@ -129,7 +129,7 @@ export function App() {
       {/* Masthead & Navigation */}
       <header className="sticky top-0 z-40 bg-[#FAF7F0]/95 backdrop-blur-sm border-b-2 border-[#171513]">
         <div className="max-w-7xl mx-auto px-3 sm:px-6">
-          <div className="h-14 sm:h-16 flex items-center justify-between gap-2 sm:gap-3">
+          <div className="h-16 sm:h-20 flex items-center justify-between gap-2 sm:gap-3">
             {/* Brand — Official Logo */}
             <button
               onClick={() => {
@@ -142,7 +142,7 @@ export function App() {
               <img
                 src="/logo.png"
                 alt="GeoGuia BR"
-                className="h-11 sm:h-12 w-auto object-contain transition-transform group-hover:scale-[1.03]"
+                className="h-14 sm:h-16 md:h-[68px] w-auto object-contain transition-transform group-hover:scale-[1.03]"
               />
             </button>
 
