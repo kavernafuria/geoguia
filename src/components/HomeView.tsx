@@ -317,6 +317,31 @@ export const HomeView: React.FC<HomeViewProps> = ({
           />
         </div>
       </section>
+
+      {/* SECTION: KAVERSGAMES PORTAL BANNER */}
+      <section className="bg-[#171513] text-[#FAF7F0] border-2 border-[#171513] shadow-[5px_5px_0px_#0B5D3B] p-6 sm:p-7 flex flex-col md:flex-row md:items-center justify-between gap-5">
+        <div className="space-y-1.5 max-w-2xl">
+          <span className="font-mono text-[11px] font-bold uppercase tracking-widest text-[#F4C430]">
+            ECOSSISTEMA KAVERSGAMES
+          </span>
+          <h2 className="font-display text-xl sm:text-2xl font-bold text-white">
+            Conheça o portal principal da KaversGames
+          </h2>
+          <p className="text-xs sm:text-sm text-[#C9C1B2] leading-relaxed">
+            O GeoGuia BR é uma ferramenta criada pela KaversGames. Acesse nosso site principal para
+            conferir conteúdos, projetos e novidades do universo gamer.
+          </p>
+        </div>
+        <a
+          href="https://kaversgames.com.br"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex items-center justify-center gap-2 px-5 py-3 bg-[#F4C430] text-[#171513] border-2 border-[#FAF7F0] font-mono text-xs font-bold uppercase hover:bg-white transition-colors shrink-0"
+        >
+          Acessar KaversGames.com.br
+          <ArrowRight className="w-4 h-4" />
+        </a>
+      </section>
     </div>
   );
 };

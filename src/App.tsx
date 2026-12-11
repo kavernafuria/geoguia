@@ -118,8 +118,15 @@ export function App() {
     <div className="min-h-screen flex flex-col text-[#171513]">
       {/* Editorial Top Strip */}
       <div className="bg-[#171513] text-[#F3EFE6] text-[11px] font-mono tracking-wider uppercase">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 h-8 flex items-center justify-between">
-          <span>ATLAS DE CAMPO • GEOGUESSR PT-BR</span>
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 h-8 flex items-center justify-between gap-2">
+          <a
+            href="https://kaversgames.com.br"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-[#F4C430] hover:underline font-bold inline-flex items-center gap-1 truncate"
+          >
+            UM PROJETO KAVERSGAMES.COM.BR ↗
+          </a>
           <span className="hidden sm:inline text-[#C9C1B2]">
             ED. 05 — 27 DUELOS / 93 PAÍSES / 27 UFs DO BRASIL
           </span>
@@ -328,7 +335,14 @@ export function App() {
       <footer className="border-t-2 border-[#171513] bg-[#FAF7F0] py-5 px-4 sm:px-6">
         <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-xs font-mono text-[#5D574C]">
           <span>GEOGUIA BR • 27 DUELOS • 93 PAÍSES • 27 UFs DO BRASIL</span>
-          <span>PROJETO INDEPENDENTE PARA A COMUNIDADE BRASILEIRA DE GEOGUESSR</span>
+          <a
+            href="https://kaversgames.com.br"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-[#0B5D3B] font-bold hover:underline"
+          >
+            UM PROJETO KAVERSGAMES • VISITE KAVERSGAMES.COM.BR ↗
+          </a>
         </div>
       </footer>
 
