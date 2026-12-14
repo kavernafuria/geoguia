@@ -11,18 +11,28 @@ import {
   BrazilBiomeKey,
   BrazilRegion,
 } from '../data/brazilStates';
+import {
+  BRAZIL_DDDS,
+  BRAZIL_DDDS_BY_CODE,
+  BRAZIL_DDDS_BY_UF_ID,
+  DDD_FAMILIES,
+  DDD_FAMILY_BY_PREFIX,
+  DddFamilyPrefix,
+} from '../data/brazilDdds';
 import { Country, CountryCode } from '../types/geo';
+import { BrazilDddTrainer } from './BrazilDddTrainer';
 import { CountryFlag } from './CountryFlag';
 import { normalizeText } from '../utils/text';
 
 export type MapsSubTab = 'world' | 'brazil';
 type WorldLayer = 'catalog' | 'driving' | 'roadLines' | 'hemisphere' | 'script';
-type BrazilColorMode = 'region' | 'biome';
+type BrazilColorMode = 'ddd' | 'region' | 'biome';
 
 interface MapsViewProps {
   subTab?: MapsSubTab;
   onSubTabChange?: (tab: MapsSubTab) => void;
   initialBrazilUf?: string | null;
+  initialDdd?: string | null;
   onOpenCountry: (code: CountryCode) => void;
 }
 
@@ -86,6 +96,70 @@ const BIOME_COLORS: Record<BrazilBiomeKey, string> = {
   pampa: '#7C3AED',
 };
 
+const UF_DDD_FAMILY: Record<string, DddFamilyPrefix> = {
+  sp: '1x',
+  rj: '2x',
+  es: '2x',
+  mg: '3x',
+  pr: '4x',
+  sc: '4x',
+  rs: '5x',
+  df: '6x',
+  go: '6x',
+  to: '6x',
+  mt: '6x',
+  ms: '6x',
+  ac: '6x',
+  ro: '6x',
+  ba: '7x',
+  se: '7x',
+  pe: '8x',
+  al: '8x',
+  pb: '8x',
+  rn: '8x',
+  ce: '8x',
+  pi: '8x',
+  pa: '9x',
+  am: '9x',
+  rr: '9x',
+  ap: '9x',
+  ma: '9x',
+};
+
+// Posições visuais calibradas no viewBox 0 0 613 639 do @svg-maps/brazil
+const BRAZIL_UF_LABELS: Record<
+  string,
+  { x: number; y: number; shortDdd: string; compact?: boolean }
+> = {
+  am: { x: 145, y: 148, shortDdd: '92/97' },
+  rr: { x: 194, y: 58, shortDdd: '95' },
+  pa: { x: 335, y: 152, shortDdd: '91·93·94' },
+  ap: { x: 342, y: 62, shortDdd: '96' },
+  ac: { x: 64, y: 228, shortDdd: '68' },
+  ro: { x: 172, y: 256, shortDdd: '69' },
+  to: { x: 403, y: 235, shortDdd: '63' },
+  ma: { x: 448, y: 168, shortDdd: '98/99' },
+  pi: { x: 484, y: 198, shortDdd: '86/89' },
+  ce: { x: 542, y: 164, shortDdd: '85/88' },
+  rn: { x: 583, y: 173, shortDdd: '84', compact: true },
+  pb: { x: 583, y: 193, shortDdd: '83', compact: true },
+  pe: { x: 553, y: 213, shortDdd: '81/87', compact: true },
+  al: { x: 582, y: 232, shortDdd: '82', compact: true },
+  se: { x: 572, y: 249, shortDdd: '79', compact: true },
+  ba: { x: 502, y: 294, shortDdd: '71–77' },
+  mt: { x: 284, y: 286, shortDdd: '65/66' },
+  go: { x: 382, y: 344, shortDdd: '62/64' },
+  df: { x: 410, y: 329, shortDdd: '61', compact: true },
+  ms: { x: 305, y: 414, shortDdd: '67' },
+  mg: { x: 454, y: 382, shortDdd: '31–38' },
+  es: { x: 521, y: 394, shortDdd: '27/28', compact: true },
+  rj: { x: 488, y: 435, shortDdd: '21–24', compact: true },
+  sp: { x: 396, y: 445, shortDdd: '11–19' },
+  pr: { x: 354, y: 481, shortDdd: '41–46' },
+  sc: { x: 364, y: 531, shortDdd: '47–49' },
+  rs: { x: 322, y: 578, shortDdd: '51–55' },
+};
+
 function clampPan(pan: { x: number; y: number }, zoom: number, w: number, h: number) {
   const maxX = Math.max(0, (w * zoom - w) / 2);
   const maxY = Math.max(0, (h * zoom - h) / 2);
@@ -99,6 +173,7 @@ export const MapsView: React.FC<MapsViewProps> = ({
   subTab = 'world',
   onSubTabChange,
   initialBrazilUf,
+  initialDdd,
   onOpenCountry,
 }) => {
   const [internalSubTab, setInternalSubTab] = useState<MapsSubTab>(subTab);
@@ -120,12 +195,16 @@ export const MapsView: React.FC<MapsViewProps> = ({
   }>({ dragging: false, startX: 0, startY: 0, originX: 0, originY: 0, moved: false });
 
   // Brazil map state + zoom & pan
-  const [selectedUf, setSelectedUf] = useState<string>(initialBrazilUf || 'sp');
+  const [selectedUf, setSelectedUf] = useState<string>(
+    (initialDdd && BRAZIL_DDDS_BY_CODE[initialDdd]?.ufId) || initialBrazilUf || 'sp'
+  );
+  const [selectedDdd, setSelectedDdd] = useState<string | null>(initialDdd || null);
   const [dddSearch, setDddSearch] = useState<string>('');
-  const [brazilMode, setBrazilMode] = useState<BrazilColorMode>('region');
+  const [brazilMode, setBrazilMode] = useState<BrazilColorMode>('ddd');
   const [brZoom, setBrZoom] = useState<number>(1);
   const [brPan, setBrPan] = useState<{ x: number; y: number }>({ x: 0, y: 0 });
   const brSvgRef = useRef<SVGSVGElement | null>(null);
+  const brTopRef = useRef<HTMLDivElement | null>(null);
   const brDragRef = useRef<{
     dragging: boolean;
     startX: number;
@@ -140,11 +219,15 @@ export const MapsView: React.FC<MapsViewProps> = ({
   }, [subTab]);
 
   useEffect(() => {
-    if (initialBrazilUf) {
+    if (initialDdd && BRAZIL_DDDS_BY_CODE[initialDdd]) {
+      setSelectedDdd(initialDdd);
+      setSelectedUf(BRAZIL_DDDS_BY_CODE[initialDdd].ufId);
+      setInternalSubTab('brazil');
+    } else if (initialBrazilUf) {
       setSelectedUf(initialBrazilUf.toLowerCase());
       setInternalSubTab('brazil');
     }
-  }, [initialBrazilUf]);
+  }, [initialBrazilUf, initialDdd]);
 
   const setActiveSubTab = (tab: MapsSubTab) => {
     setInternalSubTab(tab);
@@ -307,32 +390,62 @@ export const MapsView: React.FC<MapsViewProps> = ({
   };
 
   // ==================== BRAZIL DDD SEARCH ====================
+  const matchedDdds = useMemo(() => {
+    const q = normalizeText(dddSearch.trim());
+    if (!q) return null;
+    const digitsOnly = q.replace(/\D/g, '');
+    return BRAZIL_DDDS.filter((d) => {
+      if (digitsOnly && d.code.startsWith(digitsOnly)) return true;
+      return (
+        normalizeText(d.area).includes(q) ||
+        normalizeText(d.cities).includes(q) ||
+        normalizeText(d.stateName).includes(q) ||
+        d.uf.toLowerCase() === q
+      );
+    });
+  }, [dddSearch]);
+
+  const matchedDddCodeSet = useMemo(() => {
+    if (!matchedDdds) return null;
+    return new Set(matchedDdds.map((d) => d.code));
+  }, [matchedDdds]);
+
   const matchingBrazilIds = useMemo(() => {
     const q = normalizeText(dddSearch.trim());
     if (!q) return null;
     const digitsOnly = q.replace(/\D/g, '');
-    return new Set(
-      BRAZIL_STATES.filter((st) => {
-        if (digitsOnly && st.ddds.some((d) => d.startsWith(digitsOnly))) return true;
-        return (
-          normalizeText(st.name).includes(q) ||
-          st.uf.toLowerCase() === q ||
-          normalizeText(st.biome).includes(q)
-        );
-      }).map((st) => st.id)
-    );
-  }, [dddSearch]);
+    const ids = new Set<string>();
+    matchedDdds?.forEach((d) => ids.add(d.ufId));
+    BRAZIL_STATES.forEach((st) => {
+      if (digitsOnly && st.ddds.some((d) => d.startsWith(digitsOnly))) {
+        ids.add(st.id);
+      } else if (
+        normalizeText(st.name).includes(q) ||
+        st.uf.toLowerCase() === q ||
+        normalizeText(st.biome).includes(q)
+      ) {
+        ids.add(st.id);
+      }
+    });
+    return ids;
+  }, [dddSearch, matchedDdds]);
 
   useEffect(() => {
+    if (matchedDdds && matchedDdds.length === 1) {
+      setSelectedUf(matchedDdds[0].ufId);
+      setSelectedDdd(matchedDdds[0].code);
+      return;
+    }
     if (matchingBrazilIds && matchingBrazilIds.size >= 1) {
       const first = Array.from(matchingBrazilIds)[0];
       if (!matchingBrazilIds.has(selectedUf)) {
         setSelectedUf(first);
       }
     }
-  }, [matchingBrazilIds, selectedUf]);
+  }, [matchedDdds, matchingBrazilIds, selectedUf]);
 
   const activeBrazilState = BRAZIL_STATES_BY_ID[selectedUf] ?? BRAZIL_STATES_BY_ID['sp'];
+  const activeStateDdds = BRAZIL_DDDS_BY_UF_ID[activeBrazilState.id] ?? [];
 
   return (
     <div className="space-y-6">
@@ -672,22 +785,32 @@ export const MapsView: React.FC<MapsViewProps> = ({
 
       {/* ==================== SUB-ABA 2: BRAZIL DDD & REGION GUESSING ==================== */}
       {internalSubTab === 'brazil' && (
-        <div className="space-y-5">
+        <div ref={brTopRef} className="space-y-6">
           {/* Toolbar */}
           <div className="bg-[#FAF7F0] border-2 border-[#171513] p-3.5 flex flex-col lg:flex-row gap-3 lg:items-center justify-between">
-            <div className="relative flex-1 max-w-md">
+            <div className="relative flex-1 max-w-lg">
               <Search className="w-4 h-4 text-[#6E675B] absolute left-3 top-1/2 -translate-y-1/2" />
               <input
                 type="text"
                 value={dddSearch}
                 onChange={(e) => setDddSearch(e.target.value)}
-                placeholder="Digite um DDD (ex.: 47, 85, 31) ou Estado (ex.: Para, Bahia, PR)..."
+                placeholder="Busque DDD (47, 77, 94), cidade (Uberlândia, Petrolina, Marabá) ou UF..."
                 className="w-full pl-9 pr-3 py-2 bg-[#F3EFE6] border border-[#171513]/40 text-sm text-[#171513] placeholder:text-[#787166] focus:outline-none focus:border-[#171513]"
               />
             </div>
 
             <div className="flex flex-wrap items-center gap-2 font-mono text-xs">
-              <span className="text-[#6E675B] font-bold uppercase">COLORAÇÃO:</span>
+              <span className="text-[#6E675B] font-bold uppercase">CAMADA:</span>
+              <button
+                onClick={() => setBrazilMode('ddd')}
+                className={`px-3 py-1.5 border border-[#171513] font-bold uppercase cursor-pointer ${
+                  brazilMode === 'ddd'
+                    ? 'bg-[#171513] text-[#F4C430]'
+                    : 'bg-[#F3EFE6] text-[#171513]'
+                }`}
+              >
+                Família DDD (1x–9x)
+              </button>
               <button
                 onClick={() => setBrazilMode('region')}
                 className={`px-3 py-1.5 border border-[#171513] font-bold uppercase cursor-pointer ${
@@ -717,7 +840,7 @@ export const MapsView: React.FC<MapsViewProps> = ({
             <div className="lg:col-span-7 bg-[#FAF7F0] border-2 border-[#171513] shadow-[5px_5px_0px_#171513] p-4">
               <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#171513]/20 pb-2.5 mb-3">
                 <span className="font-mono text-xs font-bold uppercase text-[#171513]">
-                  CLIQUE EM UMA UF (ZOOM ATÉ 4x PARA DF/SE/AL/RJ)
+                  CLIQUE EM UMA UF (ZOOM ATÉ 4x REVELA DDDs COSTEIROS/DF)
                 </span>
                 <div className="flex items-center gap-1 font-mono text-xs">
                   <button
@@ -811,10 +934,13 @@ export const MapsView: React.FC<MapsViewProps> = ({
                   const isDimmed =
                     matchingBrazilIds !== null && !matchingBrazilIds.has(loc.id);
 
+                  const dddFamily = UF_DDD_FAMILY[loc.id];
                   const baseFill = info
-                    ? brazilMode === 'region'
-                      ? REGION_COLORS[info.region]
-                      : BIOME_COLORS[info.biomeKey]
+                    ? brazilMode === 'ddd'
+                      ? DDD_FAMILY_BY_PREFIX[dddFamily]?.color ?? '#0B5D3B'
+                      : brazilMode === 'region'
+                        ? REGION_COLORS[info.region]
+                        : BIOME_COLORS[info.biomeKey]
                     : '#E5DEC9';
 
                   return (
@@ -822,13 +948,14 @@ export const MapsView: React.FC<MapsViewProps> = ({
                       key={loc.id}
                       d={loc.path}
                       fill={isSelected ? '#171513' : baseFill}
-                      fillOpacity={isDimmed ? 0.2 : isSelected ? 1 : 0.82}
+                      fillOpacity={isDimmed ? 0.18 : isSelected ? 1 : 0.85}
                       stroke={isSelected ? '#F4C430' : '#FAF7F0'}
                       strokeWidth={(isSelected ? 2.2 : 1.1) / brZoom}
                       className="cursor-pointer transition-all hover:fill-opacity-100"
                       onClick={() => {
                         if (brDragRef.current.moved) return;
                         setSelectedUf(loc.id);
+                        setSelectedDdd(null);
                       }}
                     >
                       <title>
@@ -837,27 +964,85 @@ export const MapsView: React.FC<MapsViewProps> = ({
                     </path>
                   );
                 })}
+
+                {/* UF + DDD Map Labels */}
+                {brazilMap.locations.map((loc) => {
+                  const info = BRAZIL_STATES_BY_ID[loc.id];
+                  const pos = BRAZIL_UF_LABELS[loc.id];
+                  if (!info || !pos) return null;
+                  const isSelected = loc.id === activeBrazilState.id;
+                  const isDimmed =
+                    matchingBrazilIds !== null && !matchingBrazilIds.has(loc.id);
+                  if (isDimmed) return null;
+                  if (pos.compact && brZoom < 1.75 && !isSelected) return null;
+
+                  const scale = 1 / Math.pow(brZoom, 0.72);
+                  return (
+                    <g
+                      key={`lbl-${loc.id}`}
+                      transform={`translate(${pos.x}, ${pos.y}) scale(${scale})`}
+                      className="pointer-events-none"
+                    >
+                      <text
+                        textAnchor="middle"
+                        y={brazilMode === 'ddd' ? -2 : 3}
+                        fill={isSelected ? '#F4C430' : '#FAF7F0'}
+                        stroke="#171513"
+                        strokeWidth={2.4}
+                        paintOrder="stroke"
+                        fontSize={10.5}
+                        fontWeight={800}
+                        fontFamily="monospace"
+                      >
+                        {info.uf}
+                      </text>
+                      {brazilMode === 'ddd' && (
+                        <text
+                          textAnchor="middle"
+                          y={9}
+                          fill={isSelected ? '#FAF7F0' : '#F4C430'}
+                          stroke="#171513"
+                          strokeWidth={2.2}
+                          paintOrder="stroke"
+                          fontSize={8.8}
+                          fontWeight={700}
+                          fontFamily="monospace"
+                        >
+                          {pos.shortDdd}
+                        </text>
+                      )}
+                    </g>
+                  );
+                })}
               </svg>
 
               {/* Legend */}
               <div className="mt-3 pt-3 border-t border-[#171513]/20 flex flex-wrap gap-3 text-[11px] font-mono">
-                {brazilMode === 'region'
-                  ? (Object.keys(REGION_COLORS) as BrazilRegion[]).map((reg) => (
-                      <LegendItem key={reg} color={REGION_COLORS[reg]} label={reg} />
-                    ))
-                  : [
-                      { key: 'amazonia', label: 'Amazônia' },
-                      { key: 'caatinga', label: 'Caatinga' },
-                      { key: 'cerrado', label: 'Cerrado' },
-                      { key: 'mata-atlantica', label: 'Mata Atlântica' },
-                      { key: 'pampa', label: 'Pampa' },
-                    ].map((b) => (
+                {brazilMode === 'ddd'
+                  ? DDD_FAMILIES.map((fam) => (
                       <LegendItem
-                        key={b.key}
-                        color={BIOME_COLORS[b.key as BrazilBiomeKey]}
-                        label={b.label}
+                        key={fam.prefix}
+                        color={fam.color}
+                        label={`${fam.prefix} (${fam.statesLabel.split('(')[0].trim()})`}
                       />
-                    ))}
+                    ))
+                  : brazilMode === 'region'
+                    ? (Object.keys(REGION_COLORS) as BrazilRegion[]).map((reg) => (
+                        <LegendItem key={reg} color={REGION_COLORS[reg]} label={reg} />
+                      ))
+                    : [
+                        { key: 'amazonia', label: 'Amazônia' },
+                        { key: 'caatinga', label: 'Caatinga' },
+                        { key: 'cerrado', label: 'Cerrado' },
+                        { key: 'mata-atlantica', label: 'Mata Atlântica' },
+                        { key: 'pampa', label: 'Pampa' },
+                      ].map((b) => (
+                        <LegendItem
+                          key={b.key}
+                          color={BIOME_COLORS[b.key as BrazilBiomeKey]}
+                          label={b.label}
+                        />
+                      ))}
               </div>
             </div>
 
@@ -867,7 +1052,8 @@ export const MapsView: React.FC<MapsViewProps> = ({
                 <div className="p-5 bg-[#171513] text-[#FAF7F0] flex items-center justify-between">
                   <div>
                     <div className="font-mono text-[11px] uppercase tracking-wider text-[#F4C430]">
-                      REGIÃO {activeBrazilState.region.toUpperCase()}
+                      REGIÃO {activeBrazilState.region.toUpperCase()} • FAMÍLIA{' '}
+                      {UF_DDD_FAMILY[activeBrazilState.id]}
                     </div>
                     <h2 className="font-display text-2xl font-bold mt-0.5">
                       {activeBrazilState.name} ({activeBrazilState.uf})
@@ -879,20 +1065,64 @@ export const MapsView: React.FC<MapsViewProps> = ({
                 </div>
 
                 <div className="p-5 space-y-4">
-                  {/* DDD Badges */}
+                  {/* Detailed DDD Sub-regions inside the State */}
                   <div>
                     <span className="font-mono text-[11px] font-bold uppercase text-[#6E675B] block mb-2">
-                      CÓDIGOS DDD DO ESTADO
+                      SUB-REGIÕES POR DDD ({activeStateDdds.length}{' '}
+                      {activeStateDdds.length === 1 ? 'CÓDIGO' : 'CÓDIGOS'})
                     </span>
-                    <div className="flex flex-wrap gap-2">
-                      {activeBrazilState.ddds.map((ddd) => (
-                        <span
-                          key={ddd}
-                          className="font-mono text-base font-bold px-3 py-1 bg-[#0B5D3B] text-white border border-[#171513]"
-                        >
-                          ({ddd})
-                        </span>
-                      ))}
+                    <div className="space-y-2 max-h-[290px] overflow-y-auto pr-1">
+                      {activeStateDdds.map((entry) => {
+                        const isFocused =
+                          selectedDdd === entry.code ||
+                          (matchedDddCodeSet !== null && matchedDddCodeSet.has(entry.code));
+                        return (
+                          <button
+                            key={entry.code}
+                            onClick={() =>
+                              setSelectedDdd((prev) => (prev === entry.code ? null : entry.code))
+                            }
+                            className={`w-full text-left p-2.5 border transition cursor-pointer ${
+                              isFocused
+                                ? 'bg-[#171513] text-[#FAF7F0] border-[#171513] shadow-[2px_2px_0px_#F4C430]'
+                                : 'bg-[#F3EFE6] text-[#171513] border-[#171513]/40 hover:border-[#171513]'
+                            }`}
+                          >
+                            <div className="flex items-start gap-2.5">
+                              <span
+                                className={`font-mono text-sm font-bold px-2 py-0.5 border border-[#171513] shrink-0 ${
+                                  isFocused
+                                    ? 'bg-[#F4C430] text-[#171513]'
+                                    : 'bg-[#0B5D3B] text-white'
+                                }`}
+                              >
+                                ({entry.code})
+                              </span>
+                              <div className="min-w-0 flex-1">
+                                <div className="text-xs sm:text-sm font-bold leading-snug">
+                                  {entry.area}
+                                </div>
+                                <div
+                                  className={`text-xs mt-0.5 leading-snug ${
+                                    isFocused ? 'text-[#E5DEC9]' : 'text-[#5D574C]'
+                                  }`}
+                                >
+                                  <strong>Polos:</strong> {entry.cities}
+                                </div>
+                                {entry.hint && (
+                                  <div
+                                    className={`text-[11px] mt-1 leading-snug ${
+                                      isFocused ? 'text-[#F4C430]' : 'text-[#0B5D3B]'
+                                    }`}
+                                  >
+                                    ↳ {entry.hint}
+                                  </div>
+                                )}
+                              </div>
+                            </div>
+                          </button>
+                        );
+                      })}
                     </div>
                   </div>
 
@@ -956,7 +1186,10 @@ export const MapsView: React.FC<MapsViewProps> = ({
                     return (
                       <button
                         key={st.id}
-                        onClick={() => setSelectedUf(st.id)}
+                        onClick={() => {
+                          setSelectedUf(st.id);
+                          setSelectedDdd(null);
+                        }}
                         className={`font-mono text-[11px] font-bold px-2 py-1 border border-[#171513] cursor-pointer transition ${
                           active
                             ? 'bg-[#171513] text-[#F4C430]'
@@ -973,6 +1206,16 @@ export const MapsView: React.FC<MapsViewProps> = ({
               </div>
             </div>
           </div>
+
+          {/* Complete 1x-9x Mnemonic Table + Flash Quiz Trainer */}
+          <BrazilDddTrainer
+            selectedDddCode={selectedDdd}
+            onSelectDdd={(entry) => {
+              setSelectedUf(entry.ufId);
+              setSelectedDdd(entry.code);
+              brTopRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }}
+          />
         </div>
       )}
     </div>

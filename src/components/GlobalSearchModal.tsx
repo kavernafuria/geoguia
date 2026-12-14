@@ -3,6 +3,7 @@ import { Search, X } from 'lucide-react';
 import { COUNTRIES } from '../data/countries';
 import { DUELS } from '../data/duels';
 import { BRAZIL_STATES } from '../data/brazilStates';
+import { BRAZIL_DDDS } from '../data/brazilDdds';
 import { DIAGNOSTIC_CHARS } from '../data/scripts';
 import { CLUE_CATEGORIES, ClueCategory, CountryCode } from '../types/geo';
 import { CountryFlag } from './CountryFlag';
@@ -14,7 +15,7 @@ interface GlobalSearchModalProps {
   onSelectCountry: (code: CountryCode) => void;
   onSelectDuel: (duelId: string) => void;
   onSelectCategory: (cat: ClueCategory) => void;
-  onSelectBrazilState: (ufId: string) => void;
+  onSelectBrazilState: (ufId: string, dddCode?: string) => void;
   onSelectScriptChar: (charId: string) => void;
 }
 
@@ -29,7 +30,7 @@ type SearchResult =
       title: string;
       subtitle: string;
     }
-  | { kind: 'brazil'; ufId: string; title: string; subtitle: string }
+  | { kind: 'brazil'; ufId: string; dddCode?: string; title: string; subtitle: string }
   | { kind: 'char'; charId: string; char: string; title: string; subtitle: string };
 
 export const GlobalSearchModal: React.FC<GlobalSearchModalProps> = ({
@@ -84,16 +85,32 @@ export const GlobalSearchModal: React.FC<GlobalSearchModalProps> = ({
       }
     });
 
-    // 2. Brazil UFs & DDDs
+    // 2. Brazil Specific DDDs (67 official codes + sub-regions + cities) & UFs
     const digitsOnly = q.replace(/\D/g, '');
-    const isDddQuery = q.includes('ddd') || (digitsOnly.length >= 2 && digitsOnly.length <= 2);
+    const matchedDddUfs = new Set<string>();
+    BRAZIL_DDDS.forEach((d) => {
+      const exactDdd = digitsOnly.length === 2 && d.code === digitsOnly;
+      const prefixDdd =
+        q.includes('ddd') && digitsOnly.length >= 1 && d.code.startsWith(digitsOnly);
+      const cityOrAreaHit =
+        q.length >= 3 &&
+        (normalizeText(d.cities).includes(q) || normalizeText(d.area).includes(q));
+      if (exactDdd || prefixDdd || cityOrAreaHit) {
+        matchedDddUfs.add(d.ufId);
+        list.push({
+          kind: 'brazil',
+          ufId: d.ufId,
+          dddCode: d.code,
+          title: `DDD (${d.code}) — ${d.stateName} (${d.uf}): ${d.area}`,
+          subtitle: `Polos: ${d.cities}`,
+        });
+      }
+    });
+
     BRAZIL_STATES.forEach((st) => {
-      const dddHit = digitsOnly && st.ddds.some((d) => d.startsWith(digitsOnly));
-      const textHit =
-        normalizeText(st.name).includes(q) ||
-        st.uf.toLowerCase() === q ||
-        (isDddQuery && dddHit);
-      if (dddHit || textHit) {
+      if (matchedDddUfs.has(st.id)) return;
+      const textHit = normalizeText(st.name).includes(q) || st.uf.toLowerCase() === q;
+      if (textHit) {
         list.push({
           kind: 'brazil',
           ufId: st.id,
@@ -169,7 +186,7 @@ export const GlobalSearchModal: React.FC<GlobalSearchModalProps> = ({
 
   const handleSelectItem = (item: SearchResult) => {
     if (item.kind === 'duel') onSelectDuel(item.id);
-    else if (item.kind === 'brazil') onSelectBrazilState(item.ufId);
+    else if (item.kind === 'brazil') onSelectBrazilState(item.ufId, item.dddCode);
     else if (item.kind === 'char') onSelectScriptChar(item.charId);
     else onSelectCountry(item.code);
     onClose();

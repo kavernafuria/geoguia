@@ -27,10 +27,11 @@ function readInitialUrlState() {
   const countryCode = paisParam && COUNTRIES_BY_CODE[paisParam] ? paisParam : null;
   const sub: MapsSubTab = params.get('sub') === 'brazil' ? 'brazil' : 'world';
   const uf = params.get('uf') || null;
+  const ddd = params.get('ddd') || null;
   const cat = (params.get('cat') as ClueCategory | null) || 'roadLines';
   const char = params.get('char') || null;
 
-  return { tab, duel, countryCode, sub, uf, cat, char };
+  return { tab, duel, countryCode, sub, uf, ddd, cat, char };
 }
 
 export function App() {
@@ -43,6 +44,7 @@ export function App() {
   const [catalogCategory, setCatalogCategory] = useState<ClueCategory>(initial.cat);
   const [mapsSubTab, setMapsSubTab] = useState<MapsSubTab>(initial.sub);
   const [selectedBrazilUf, setSelectedBrazilUf] = useState<string | null>(initial.uf);
+  const [selectedBrazilDdd, setSelectedBrazilDdd] = useState<string | null>(initial.ddd);
   const [selectedScriptChar, setSelectedScriptChar] = useState<string | null>(initial.char);
   const [searchOpen, setSearchOpen] = useState(false);
 
@@ -55,6 +57,7 @@ export function App() {
     if (activeTab === 'maps') {
       params.set('sub', mapsSubTab);
       if (mapsSubTab === 'brazil' && selectedBrazilUf) params.set('uf', selectedBrazilUf);
+      if (mapsSubTab === 'brazil' && selectedBrazilDdd) params.set('ddd', selectedBrazilDdd);
     }
     if (activeTab === 'catalog') params.set('cat', catalogCategory);
     if (activeTab === 'scripts' && selectedScriptChar) params.set('char', selectedScriptChar);
@@ -68,6 +71,7 @@ export function App() {
     selectedCountryCode,
     mapsSubTab,
     selectedBrazilUf,
+    selectedBrazilDdd,
     catalogCategory,
     selectedScriptChar,
   ]);
@@ -101,8 +105,9 @@ export function App() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-  const openBrazilState = (ufId: string) => {
+  const openBrazilState = (ufId: string, dddCode?: string) => {
     setSelectedBrazilUf(ufId);
+    setSelectedBrazilDdd(dddCode || null);
     setMapsSubTab('brazil');
     setActiveTab('maps');
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -128,7 +133,7 @@ export function App() {
             UM PROJETO KAVERSGAMES.COM.BR ↗
           </a>
           <span className="hidden sm:inline text-[#C9C1B2]">
-            ED. 05 — 27 DUELOS / 93 PAÍSES / 27 UFs DO BRASIL
+            ED. 06 — 27 DUELOS / 93 PAÍSES / 67 DDDs DO BRASIL
           </span>
         </div>
       </div>
@@ -301,6 +306,7 @@ export function App() {
               subTab={mapsSubTab}
               onSubTabChange={setMapsSubTab}
               initialBrazilUf={selectedBrazilUf}
+              initialDdd={selectedBrazilDdd}
               onOpenCountry={openCountry}
             />
           </Suspense>
@@ -334,7 +340,7 @@ export function App() {
       {/* Editorial Footer */}
       <footer className="border-t-2 border-[#171513] bg-[#FAF7F0] py-5 px-4 sm:px-6">
         <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-xs font-mono text-[#5D574C]">
-          <span>GEOGUIA BR • 27 DUELOS • 93 PAÍSES • 27 UFs DO BRASIL</span>
+          <span>GEOGUIA BR • 27 DUELOS • 93 PAÍSES • 27 UFs / 67 DDDs DO BRASIL</span>
           <a
             href="https://kaversgames.com.br"
             target="_blank"

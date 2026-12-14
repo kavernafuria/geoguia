@@ -302,9 +302,9 @@ export const HomeView: React.FC<HomeViewProps> = ({
           <StarterCard
             step="PASSO 2"
             flags={['BR']}
-            title="Mapa de DDDs do Brasil"
-            desc="Crave o estado brasileiro na hora usando códigos DDD, cor do solo e vegetação."
-            cta="Abrir Mapa do Brasil"
+            title="67 DDDs do Brasil + Quiz"
+            desc="Domine as famílias 1x–9x, sub-regiões por DDD, cidades-polo e treine no Quiz Relâmpago."
+            cta="Abrir Mapa & Quiz de DDDs"
             onClick={() => onGoMaps('brazil')}
           />
           <StarterCard
