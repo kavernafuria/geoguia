@@ -1,5 +1,5 @@
-import React, { useMemo, useState } from 'react';
-import { ArrowUpRight, Check, RotateCcw, AlertTriangle, Search, X } from 'lucide-react';
+import React, { useEffect, useMemo, useState } from 'react';
+import { ArrowUpRight, Check, Compass, RotateCcw, AlertTriangle, Search, X } from 'lucide-react';
 import { DUELS } from '../data/duels';
 import { COUNTRIES_BY_CODE } from '../data/countries';
 import { CountryCode, Duel } from '../types/geo';
@@ -9,6 +9,7 @@ import { normalizeText } from '../utils/text';
 
 const DUEL_CONTINENTS = [
   'Todos',
+  'Ilhas',
   'América do Sul',
   'América do Norte',
   'Europa',
@@ -19,35 +20,85 @@ const DUEL_CONTINENTS = [
 
 interface DuelsViewProps {
   selectedDuelId: string;
+  initialFilter?: string | null;
   onSelectDuel: (id: string) => void;
   onOpenCountry: (code: CountryCode) => void;
 }
 
 export const DuelsView: React.FC<DuelsViewProps> = ({
   selectedDuelId,
+  initialFilter,
   onSelectDuel,
   onOpenCountry,
 }) => {
   const [activeClues, setActiveClues] = useState<string[]>([]);
-  const [continentFilter, setContinentFilter] = useState<string>('Todos');
+  const [continentFilter, setContinentFilter] = useState<string>(initialFilter || 'Todos');
   const [duelQuery, setDuelQuery] = useState<string>('');
+
+  useEffect(() => {
+    if (initialFilter) {
+      setContinentFilter(initialFilter);
+    }
+  }, [initialFilter]);
 
   const filteredDuels = useMemo(() => {
     const q = normalizeText(duelQuery.trim());
     return DUELS.map((d, idx) => ({ duel: d, index: idx })).filter(({ duel: d }) => {
-      if (continentFilter !== 'Todos') {
+      if (continentFilter === 'Ilhas') {
+        if (!d.isIslandDuel) return false;
+      } else if (continentFilter !== 'Todos') {
         const hasContinent = d.countries.some(
           (code) => COUNTRIES_BY_CODE[code].continent === continentFilter
         );
         if (!hasContinent) return false;
       }
       if (!q) return true;
-      return (
+      const handleContinentClick = (cont: string) => {
+    setContinentFilter(cont);
+    const firstMatch = DUELS.find((d) => {
+      if (cont === 'Ilhas') return Boolean(d.isIslandDuel);
+      if (cont === 'Todos') return true;
+      return d.countries.some((c) => COUNTRIES_BY_CODE[c].continent === cont);
+    });
+    if (firstMatch && firstMatch.id !== selectedDuelId) {
+      const currentStillMatches =
+        cont === 'Todos' ||
+        (cont === 'Ilhas'
+          ? Boolean(duel.isIslandDuel)
+          : duel.countries.some((c) => COUNTRIES_BY_CODE[c].continent === cont));
+      if (!currentStillMatches) {
+        onSelectDuel(firstMatch.id);
+        setActiveClues([]);
+      }
+    }
+  };
+
+  return (
         normalizeText(d.title).includes(q) ||
         normalizeText(d.subtitle).includes(q) ||
         d.countries.some((c) => {
           const country = COUNTRIES_BY_CODE[c];
-          return (
+          const handleContinentClick = (cont: string) => {
+    setContinentFilter(cont);
+    const firstMatch = DUELS.find((d) => {
+      if (cont === 'Ilhas') return Boolean(d.isIslandDuel);
+      if (cont === 'Todos') return true;
+      return d.countries.some((c) => COUNTRIES_BY_CODE[c].continent === cont);
+    });
+    if (firstMatch && firstMatch.id !== selectedDuelId) {
+      const currentStillMatches =
+        cont === 'Todos' ||
+        (cont === 'Ilhas'
+          ? Boolean(duel.isIslandDuel)
+          : duel.countries.some((c) => COUNTRIES_BY_CODE[c].continent === cont));
+      if (!currentStillMatches) {
+        onSelectDuel(firstMatch.id);
+        setActiveClues([]);
+      }
+    }
+  };
+
+  return (
             c.toLowerCase().includes(q) ||
             normalizeText(country.name).includes(q) ||
             normalizeText(country.englishName).includes(q)
@@ -88,6 +139,26 @@ export const DuelsView: React.FC<DuelsViewProps> = ({
     [duel, activeClues]
   );
 
+  const handleContinentClick = (cont: string) => {
+    setContinentFilter(cont);
+    const firstMatch = DUELS.find((d) => {
+      if (cont === 'Ilhas') return Boolean(d.isIslandDuel);
+      if (cont === 'Todos') return true;
+      return d.countries.some((c) => COUNTRIES_BY_CODE[c].continent === cont);
+    });
+    if (firstMatch && firstMatch.id !== selectedDuelId) {
+      const currentStillMatches =
+        cont === 'Todos' ||
+        (cont === 'Ilhas'
+          ? Boolean(duel.isIslandDuel)
+          : duel.countries.some((c) => COUNTRIES_BY_CODE[c].continent === cont));
+      if (!currentStillMatches) {
+        onSelectDuel(firstMatch.id);
+        setActiveClues([]);
+      }
+    }
+  };
+
   return (
     <div className="space-y-8">
       {/* Duel Filter Bar */}
@@ -117,7 +188,7 @@ export const DuelsView: React.FC<DuelsViewProps> = ({
             {DUEL_CONTINENTS.map((cont) => (
               <button
                 key={cont}
-                onClick={() => setContinentFilter(cont)}
+                onClick={() => handleContinentClick(cont)}
                 className={`px-2.5 py-1.5 border border-[#171513] font-mono text-[11px] font-semibold uppercase whitespace-nowrap shrink-0 transition cursor-pointer ${
                   continentFilter === cont
                     ? 'bg-[#171513] text-[#FAF7F0]'
@@ -171,7 +242,27 @@ export const DuelsView: React.FC<DuelsViewProps> = ({
             <div className="hidden sm:flex flex-wrap gap-2 max-h-44 overflow-y-auto pr-1">
             {filteredDuels.map(({ duel: item, index: idx }) => {
               const isActive = item.id === duel.id;
-              return (
+              const handleContinentClick = (cont: string) => {
+    setContinentFilter(cont);
+    const firstMatch = DUELS.find((d) => {
+      if (cont === 'Ilhas') return Boolean(d.isIslandDuel);
+      if (cont === 'Todos') return true;
+      return d.countries.some((c) => COUNTRIES_BY_CODE[c].continent === cont);
+    });
+    if (firstMatch && firstMatch.id !== selectedDuelId) {
+      const currentStillMatches =
+        cont === 'Todos' ||
+        (cont === 'Ilhas'
+          ? Boolean(duel.isIslandDuel)
+          : duel.countries.some((c) => COUNTRIES_BY_CODE[c].continent === cont));
+      if (!currentStillMatches) {
+        onSelectDuel(firstMatch.id);
+        setActiveClues([]);
+      }
+    }
+  };
+
+  return (
                 <button
                   key={item.id}
                   onClick={() => handleSelectDuel(item.id)}
@@ -197,6 +288,55 @@ export const DuelsView: React.FC<DuelsViewProps> = ({
           </>
         )}
       </div>
+
+      {/* Dedicated Islands 5-Second Triage Banner */}
+      {(continentFilter === 'Ilhas' || duel.isIslandDuel) && (
+        <section className="bg-[#171513] text-[#FAF7F0] border-2 border-[#171513] shadow-[4px_4px_0px_#0B5D3B] p-4 sm:p-5 space-y-3">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#FAF7F0]/15 pb-2">
+            <span className="font-mono text-xs font-bold uppercase tracking-wider text-[#F4C430] inline-flex items-center gap-2">
+              <Compass className="w-4 h-4" />
+              MÓDULO INSULAR • CHECKLIST &ldquo;ILHA EM 5 SEGUNDOS&rdquo;
+            </span>
+            <span className="font-mono text-[10px] text-[#C9C1B2]">
+              {DUELS.filter((d) => d.isIslandDuel).length} DUELOS DE ILHAS DISPONÍVEIS
+            </span>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 text-xs">
+            <div className="bg-[#23201C] border border-[#FAF7F0]/15 p-2.5">
+              <span className="font-mono text-[10px] font-bold text-[#F4C430] block">
+                1. SOL &amp; BÚSSOLA
+              </span>
+              <span className="text-[#E5DEC9]">
+                Sol ao Norte = Reunião, NZ ou Indonésia sul. Sol ao Sul = Caribe, Ásia Norte ou Europa.
+              </span>
+            </div>
+            <div className="bg-[#23201C] border border-[#FAF7F0]/15 p-2.5">
+              <span className="font-mono text-[10px] font-bold text-[#F4C430] block">
+                2. MÃO DE DIREÇÃO
+              </span>
+              <span className="text-[#E5DEC9]">
+                Esquerda separa Chipre/Malta de Grécia/Itália e GB/IE/JP/LK/ID do restante.
+              </span>
+            </div>
+            <div className="bg-[#23201C] border border-[#FAF7F0]/15 p-2.5">
+              <span className="font-mono text-[10px] font-bold text-[#F4C430] block">
+                3. CARRO &amp; RACK
+              </span>
+              <span className="text-[#E5DEC9]">
+                Fita traseira (RE), rack prata (FO), rack preto (DO/CW), listrado (LK), barco (GL).
+              </span>
+            </div>
+            <div className="bg-[#23201C] border border-[#FAF7F0]/15 p-2.5">
+              <span className="font-mono text-[10px] font-bold text-[#F4C430] block">
+                4. VEGETAÇÃO &amp; SOLO
+              </span>
+              <span className="text-[#E5DEC9]">
+                Musgo/lava (IS) × penhasco verde (FO) × calcário amarelo (MT) × cactos (CW).
+              </span>
+            </div>
+          </div>
+        </section>
+      )}
 
       {/* Editorial Duel Header — Split 2-column layout */}
       <section className="bg-[#FAF7F0] border-2 border-[#171513] shadow-[5px_5px_0px_#171513]">
@@ -260,7 +400,27 @@ export const DuelsView: React.FC<DuelsViewProps> = ({
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
             {duel.eliminatorClues.map((clue) => {
               const checked = activeClues.includes(clue.id);
-              return (
+              const handleContinentClick = (cont: string) => {
+    setContinentFilter(cont);
+    const firstMatch = DUELS.find((d) => {
+      if (cont === 'Ilhas') return Boolean(d.isIslandDuel);
+      if (cont === 'Todos') return true;
+      return d.countries.some((c) => COUNTRIES_BY_CODE[c].continent === cont);
+    });
+    if (firstMatch && firstMatch.id !== selectedDuelId) {
+      const currentStillMatches =
+        cont === 'Todos' ||
+        (cont === 'Ilhas'
+          ? Boolean(duel.isIslandDuel)
+          : duel.countries.some((c) => COUNTRIES_BY_CODE[c].continent === cont));
+      if (!currentStillMatches) {
+        onSelectDuel(firstMatch.id);
+        setActiveClues([]);
+      }
+    }
+  };
+
+  return (
                 <button
                   key={clue.id}
                   onClick={() => toggleClue(clue.id)}
@@ -297,7 +457,27 @@ export const DuelsView: React.FC<DuelsViewProps> = ({
                 const isMatch = remainingCountries.includes(code);
                 const isWinner =
                   isMatch && remainingCountries.length === 1 && activeClues.length > 0;
-                return (
+                const handleContinentClick = (cont: string) => {
+    setContinentFilter(cont);
+    const firstMatch = DUELS.find((d) => {
+      if (cont === 'Ilhas') return Boolean(d.isIslandDuel);
+      if (cont === 'Todos') return true;
+      return d.countries.some((c) => COUNTRIES_BY_CODE[c].continent === cont);
+    });
+    if (firstMatch && firstMatch.id !== selectedDuelId) {
+      const currentStillMatches =
+        cont === 'Todos' ||
+        (cont === 'Ilhas'
+          ? Boolean(duel.isIslandDuel)
+          : duel.countries.some((c) => COUNTRIES_BY_CODE[c].continent === cont));
+      if (!currentStillMatches) {
+        onSelectDuel(firstMatch.id);
+        setActiveClues([]);
+      }
+    }
+  };
+
+  return (
                   <button
                     key={code}
                     onClick={() => onOpenCountry(code)}
@@ -372,7 +552,27 @@ export const DuelsView: React.FC<DuelsViewProps> = ({
                   const isDimmed =
                     activeClues.length > 0 && !remainingCountries.includes(code);
                   if (!cell) return null;
-                  return (
+                  const handleContinentClick = (cont: string) => {
+    setContinentFilter(cont);
+    const firstMatch = DUELS.find((d) => {
+      if (cont === 'Ilhas') return Boolean(d.isIslandDuel);
+      if (cont === 'Todos') return true;
+      return d.countries.some((c) => COUNTRIES_BY_CODE[c].continent === cont);
+    });
+    if (firstMatch && firstMatch.id !== selectedDuelId) {
+      const currentStillMatches =
+        cont === 'Todos' ||
+        (cont === 'Ilhas'
+          ? Boolean(duel.isIslandDuel)
+          : duel.countries.some((c) => COUNTRIES_BY_CODE[c].continent === cont));
+      if (!currentStillMatches) {
+        onSelectDuel(firstMatch.id);
+        setActiveClues([]);
+      }
+    }
+  };
+
+  return (
                     <div
                       key={code}
                       className={`p-3 bg-[#F3EFE6] border border-[#171513]/30 space-y-2 transition-opacity ${
@@ -395,6 +595,8 @@ export const DuelsView: React.FC<DuelsViewProps> = ({
                       {cell.svgId && (
                         <VisualClueSvg
                           svgId={cell.svgId}
+                          imageUrl={cell.imageUrl}
+                          imageCaption={cell.imageCaption}
                           alt={`${row.label} — ${country.name}`}
                           className="w-full h-24"
                         />
@@ -429,7 +631,27 @@ export const DuelsView: React.FC<DuelsViewProps> = ({
                   const country = COUNTRIES_BY_CODE[code];
                   const isDimmed =
                     activeClues.length > 0 && !remainingCountries.includes(code);
-                  return (
+                  const handleContinentClick = (cont: string) => {
+    setContinentFilter(cont);
+    const firstMatch = DUELS.find((d) => {
+      if (cont === 'Ilhas') return Boolean(d.isIslandDuel);
+      if (cont === 'Todos') return true;
+      return d.countries.some((c) => COUNTRIES_BY_CODE[c].continent === cont);
+    });
+    if (firstMatch && firstMatch.id !== selectedDuelId) {
+      const currentStillMatches =
+        cont === 'Todos' ||
+        (cont === 'Ilhas'
+          ? Boolean(duel.isIslandDuel)
+          : duel.countries.some((c) => COUNTRIES_BY_CODE[c].continent === cont));
+      if (!currentStillMatches) {
+        onSelectDuel(firstMatch.id);
+        setActiveClues([]);
+      }
+    }
+  };
+
+  return (
                     <th
                       key={code}
                       className={`p-4 border-r last:border-r-0 border-[#171513]/20 transition-opacity ${
@@ -468,7 +690,27 @@ export const DuelsView: React.FC<DuelsViewProps> = ({
                     const cell = row.values[code];
                     const isDimmed =
                       activeClues.length > 0 && !remainingCountries.includes(code);
-                    return (
+                    const handleContinentClick = (cont: string) => {
+    setContinentFilter(cont);
+    const firstMatch = DUELS.find((d) => {
+      if (cont === 'Ilhas') return Boolean(d.isIslandDuel);
+      if (cont === 'Todos') return true;
+      return d.countries.some((c) => COUNTRIES_BY_CODE[c].continent === cont);
+    });
+    if (firstMatch && firstMatch.id !== selectedDuelId) {
+      const currentStillMatches =
+        cont === 'Todos' ||
+        (cont === 'Ilhas'
+          ? Boolean(duel.isIslandDuel)
+          : duel.countries.some((c) => COUNTRIES_BY_CODE[c].continent === cont));
+      if (!currentStillMatches) {
+        onSelectDuel(firstMatch.id);
+        setActiveClues([]);
+      }
+    }
+  };
+
+  return (
                       <td
                         key={code}
                         className={`p-4 align-top border-r last:border-r-0 border-[#171513]/20 transition-opacity ${
@@ -480,6 +722,8 @@ export const DuelsView: React.FC<DuelsViewProps> = ({
                             {cell.svgId && (
                               <VisualClueSvg
                                 svgId={cell.svgId}
+                                imageUrl={cell.imageUrl}
+                                imageCaption={cell.imageCaption}
                                 alt={`${row.label} — ${COUNTRIES_BY_CODE[code].name}`}
                                 className="w-full max-w-[210px] h-24"
                               />

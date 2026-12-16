@@ -2,6 +2,7 @@ import { Duel } from '../types/geo';
 import { EXTRA_DUELS } from './duelsExtra';
 import { AFRICA_ASIA_DUELS } from './duelsAfricaAsia';
 import { GLOBAL_REST_DUELS } from './duelsGlobalRest';
+import { ISLANDS_DUELS } from './duelsIslands';
 
 const BASE_DUELS: Duel[] = [
   {
@@ -825,6 +826,7 @@ const BASE_DUELS: Duel[] = [
     title: 'Reino Unido × Irlanda',
     subtitle: 'Ilhas Britânicas • Placas, Linhas e Velocidade',
     badge: 'Clássico #10',
+    isIslandDuel: true,
     countries: ['GB', 'IE'],
     whyConfusing:
       'Mão esquerda, língua inglesa nas placas, campos verdes com muros de pedra e casas de tijolo ou estuque quase idênticas.',
@@ -894,4 +896,5 @@ export const DUELS: Duel[] = [
   ...EXTRA_DUELS,
   ...AFRICA_ASIA_DUELS,
   ...GLOBAL_REST_DUELS,
+  ...ISLANDS_DUELS,
 ];

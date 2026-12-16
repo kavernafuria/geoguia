@@ -1,26 +1,45 @@
-import React, { useMemo, useState } from 'react';
-import { ArrowUpRight, Search } from 'lucide-react';
+import React, { useEffect, useMemo, useState } from 'react';
+import { ArrowUpRight, Layers, Search, Trees } from 'lucide-react';
 import { COUNTRIES } from '../data/countries';
 import { CLUE_CATEGORIES, ClueCategory, CountryCode } from '../types/geo';
 import { VisualClueSvg } from './VisualClueSvg';
+import { VegetationView } from './VegetationView';
 import { CountryFlag } from './CountryFlag';
 import { normalizeText } from '../utils/text';
 
+export type CatalogSubTab = 'clues' | 'vegetation';
+
 interface CatalogViewProps {
   initialCategory?: ClueCategory;
+  subTab?: CatalogSubTab;
+  onSubTabChange?: (tab: CatalogSubTab) => void;
   onOpenCountry: (code: CountryCode) => void;
+  onOpenBrazilMap: () => void;
 }
 
 const CONTINENTS = ['Todos', 'Europa', 'Ásia', 'América do Sul', 'América do Norte', 'Oceania', 'África'];
 
 export const CatalogView: React.FC<CatalogViewProps> = ({
   initialCategory = 'roadLines',
+  subTab = 'clues',
+  onSubTabChange,
   onOpenCountry,
+  onOpenBrazilMap,
 }) => {
+  const [internalSubTab, setInternalSubTab] = useState<CatalogSubTab>(subTab);
   const [category, setCategory] = useState<ClueCategory>(initialCategory);
   const [continent, setContinent] = useState<string>('Todos');
   const [drivingSide, setDrivingSide] = useState<'Todas' | 'Esquerda' | 'Direita'>('Todas');
   const [query, setQuery] = useState('');
+
+  useEffect(() => {
+    setInternalSubTab(subTab);
+  }, [subTab]);
+
+  const setActiveSubTab = (next: CatalogSubTab) => {
+    setInternalSubTab(next);
+    onSubTabChange?.(next);
+  };
 
   const activeCategoryMeta = CLUE_CATEGORIES.find((c) => c.id === category)!;
 
@@ -44,40 +63,75 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
 
   return (
     <div className="space-y-6">
-      {/* Header & Category Selector */}
+      {/* Header & Sub-tab Selector */}
       <div className="space-y-4">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-2 border-b-2 border-[#171513] pb-4">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b-2 border-[#171513] pb-4">
           <div>
             <span className="font-mono text-[11px] font-bold uppercase tracking-widest text-[#0B5D3B]">
-              CATÁLOGO DE PRANCHAS VISUAIS
+              {internalSubTab === 'vegetation'
+                ? 'ATLAS BOTÂNICO COMPARATIVO'
+                : 'CATÁLOGO DE PRANCHAS VISUAIS'}
             </span>
             <h1 className="font-display text-3xl font-bold text-[#171513] tracking-tight">
-              {activeCategoryMeta.label}
+              {internalSubTab === 'vegetation'
+                ? 'Comparativo de Vegetações & Biomas'
+                : activeCategoryMeta.label}
             </h1>
           </div>
-          <p className="text-sm text-[#5D574C] max-w-md">{activeCategoryMeta.description}</p>
+
+          <div className="flex flex-wrap gap-2">
+            <button
+              onClick={() => setActiveSubTab('clues')}
+              className={`inline-flex items-center gap-2 px-3.5 py-2 border-2 border-[#171513] text-xs font-mono font-bold uppercase cursor-pointer transition-all ${
+                internalSubTab === 'clues'
+                  ? 'bg-[#171513] text-[#FAF7F0] shadow-[3px_3px_0px_#0B5D3B]'
+                  : 'bg-[#FAF7F0] text-[#171513] hover:bg-[#EAE3D2]'
+              }`}
+            >
+              <Layers className="w-3.5 h-3.5" />
+              01 Pistas &amp; Carros
+            </button>
+            <button
+              onClick={() => setActiveSubTab('vegetation')}
+              className={`inline-flex items-center gap-2 px-3.5 py-2 border-2 border-[#171513] text-xs font-mono font-bold uppercase cursor-pointer transition-all ${
+                internalSubTab === 'vegetation'
+                  ? 'bg-[#171513] text-[#FAF7F0] shadow-[3px_3px_0px_#0B5D3B]'
+                  : 'bg-[#FAF7F0] text-[#171513] hover:bg-[#EAE3D2]'
+              }`}
+            >
+              <Trees className="w-3.5 h-3.5" />
+              02 Vegetações (Novo)
+            </button>
+          </div>
         </div>
 
-        <div className="grid grid-cols-2 sm:flex sm:flex-wrap gap-2">
-          {CLUE_CATEGORIES.map((cat) => {
-            const active = cat.id === category;
-            return (
-              <button
-                key={cat.id}
-                onClick={() => setCategory(cat.id)}
-                className={`px-3 py-2 border border-[#171513] text-[11px] sm:text-xs font-mono font-semibold uppercase tracking-wide transition-all cursor-pointer text-center ${
-                  active
-                    ? 'bg-[#0B5D3B] text-white shadow-[2px_2px_0px_#171513]'
-                    : 'bg-[#FAF7F0] text-[#171513] hover:bg-[#EAE3D2]'
-                }`}
-              >
-                <span className="sm:hidden">{cat.shortLabel}</span>
-                <span className="hidden sm:inline">{cat.label}</span>
-              </button>
-            );
-          })}
-        </div>
+        {internalSubTab === 'clues' && (
+          <div className="grid grid-cols-2 sm:flex sm:flex-wrap gap-2">
+            {CLUE_CATEGORIES.map((cat) => {
+              const active = cat.id === category;
+              return (
+                <button
+                  key={cat.id}
+                  onClick={() => setCategory(cat.id)}
+                  className={`px-3 py-2 border border-[#171513] text-[11px] sm:text-xs font-mono font-semibold uppercase tracking-wide transition-all cursor-pointer text-center ${
+                    active
+                      ? 'bg-[#0B5D3B] text-white shadow-[2px_2px_0px_#171513]'
+                      : 'bg-[#FAF7F0] text-[#171513] hover:bg-[#EAE3D2]'
+                  }`}
+                >
+                  <span className="sm:hidden">{cat.shortLabel}</span>
+                  <span className="hidden sm:inline">{cat.label}</span>
+                </button>
+              );
+            })}
+          </div>
+        )}
       </div>
+
+      {internalSubTab === 'vegetation' ? (
+        <VegetationView onOpenCountry={onOpenCountry} onOpenBrazilMap={onOpenBrazilMap} />
+      ) : (
+        <>
 
       {/* Filters Toolbar */}
       <div className="bg-[#FAF7F0] border-2 border-[#171513] p-3.5 flex flex-col lg:flex-row gap-3 lg:items-center justify-between">
@@ -162,6 +216,8 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
                   <VisualClueSvg
                     svgId={clue.svgId}
                     imageUrl={clue.imageUrl}
+                    imageCaption={clue.imageCaption}
+                    imageCredit={clue.imageCredit}
                     alt={`${clue.title} — ${country.name}`}
                     className="w-full h-32"
                   />
@@ -189,6 +245,8 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
             );
           })}
         </div>
+      )}
+        </>
       )}
     </div>
   );

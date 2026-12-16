@@ -164,6 +164,8 @@ export const CountriesView: React.FC<CountriesViewProps> = ({
                   <VisualClueSvg
                     svgId={clue.svgId}
                     imageUrl={clue.imageUrl}
+                    imageCaption={clue.imageCaption}
+                    imageCredit={clue.imageCredit}
                     alt={`${cat.label} — ${country.name}`}
                     className="w-full h-28"
                   />

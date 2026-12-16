@@ -5,6 +5,7 @@ import { DUELS } from '../data/duels';
 import { BRAZIL_STATES } from '../data/brazilStates';
 import { BRAZIL_DDDS } from '../data/brazilDdds';
 import { DIAGNOSTIC_CHARS } from '../data/scripts';
+import { VEGETATION_ITEMS } from '../data/vegetation';
 import { CLUE_CATEGORIES, ClueCategory, CountryCode } from '../types/geo';
 import { CountryFlag } from './CountryFlag';
 import { normalizeText } from '../utils/text';
@@ -15,6 +16,7 @@ interface GlobalSearchModalProps {
   onSelectCountry: (code: CountryCode) => void;
   onSelectDuel: (duelId: string) => void;
   onSelectCategory: (cat: ClueCategory) => void;
+  onSelectVegetation: () => void;
   onSelectBrazilState: (ufId: string, dddCode?: string) => void;
   onSelectScriptChar: (charId: string) => void;
 }
@@ -30,6 +32,7 @@ type SearchResult =
       title: string;
       subtitle: string;
     }
+  | { kind: 'vegetation'; title: string; subtitle: string }
   | { kind: 'brazil'; ufId: string; dddCode?: string; title: string; subtitle: string }
   | { kind: 'char'; charId: string; char: string; title: string; subtitle: string };
 
@@ -39,6 +42,7 @@ export const GlobalSearchModal: React.FC<GlobalSearchModalProps> = ({
   onSelectCountry,
   onSelectDuel,
   onSelectCategory,
+  onSelectVegetation,
   onSelectBrazilState,
   onSelectScriptChar,
 }) => {
@@ -137,6 +141,22 @@ export const GlobalSearchModal: React.FC<GlobalSearchModalProps> = ({
       }
     });
 
+    // 3.5 Vegetation & Biomes
+    VEGETATION_ITEMS.forEach((veg) => {
+      if (
+        normalizeText(veg.name).includes(q) ||
+        normalizeText(veg.silhouetteCue).includes(q) ||
+        normalizeText(veg.brazilRegions).includes(q) ||
+        normalizeText(veg.lookalikeWarning).includes(q)
+      ) {
+        list.push({
+          kind: 'vegetation',
+          title: `Vegetação: ${veg.name}`,
+          subtitle: `${veg.brazilRegions} • ${veg.silhouetteCue}`,
+        });
+      }
+    });
+
     // 4. Countries & visual clues
     COUNTRIES.forEach((c) => {
       const countryMatch =
@@ -188,6 +208,7 @@ export const GlobalSearchModal: React.FC<GlobalSearchModalProps> = ({
     if (item.kind === 'duel') onSelectDuel(item.id);
     else if (item.kind === 'brazil') onSelectBrazilState(item.ufId, item.dddCode);
     else if (item.kind === 'char') onSelectScriptChar(item.charId);
+    else if (item.kind === 'vegetation') onSelectVegetation();
     else onSelectCountry(item.code);
     onClose();
   };
@@ -281,9 +302,11 @@ export const GlobalSearchModal: React.FC<GlobalSearchModalProps> = ({
                           ? 'bg-[#0B5D3B] text-white'
                           : item.kind === 'brazil'
                             ? 'bg-[#1D4ED8] text-white'
-                            : item.kind === 'char'
-                              ? 'bg-[#171513] text-[#FAF7F0]'
-                              : 'bg-[#EAE3D2] text-[#171513]'
+                            : item.kind === 'vegetation'
+                              ? 'bg-[#15803D] text-white'
+                              : item.kind === 'char'
+                                ? 'bg-[#171513] text-[#FAF7F0]'
+                                : 'bg-[#EAE3D2] text-[#171513]'
                     }`}
                   >
                     {item.kind === 'duel'
@@ -292,9 +315,11 @@ export const GlobalSearchModal: React.FC<GlobalSearchModalProps> = ({
                         ? 'País'
                         : item.kind === 'brazil'
                           ? 'Brasil / DDD'
-                          : item.kind === 'char'
-                            ? 'Letra'
-                            : 'Pista'}
+                          : item.kind === 'vegetation'
+                            ? 'Vegetação'
+                            : item.kind === 'char'
+                              ? 'Letra'
+                              : 'Pista'}
                   </span>
                 </button>
               );

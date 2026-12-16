@@ -14,10 +14,10 @@ import { CountryCode } from '../types/geo';
 import { CountryFlag } from './CountryFlag';
 
 interface HomeViewProps {
-  onGoDuels: (duelId?: string) => void;
+  onGoDuels: (duelId?: string, filter?: string) => void;
   onGoMaps: (subTab?: 'world' | 'brazil') => void;
   onGoScripts: () => void;
-  onGoCatalog: () => void;
+  onGoCatalog: (subTab?: 'clues' | 'vegetation') => void;
   onGoCountries: () => void;
 }
 
@@ -199,9 +199,9 @@ export const HomeView: React.FC<HomeViewProps> = ({
               <QuickModuleRow
                 icon={<Layers className="w-4 h-4" />}
                 num="04"
-                title="Catálogo Visual de Pistas"
-                meta="Bollards, linhas, placas e postes"
-                onClick={onGoCatalog}
+                title="Catálogo Visual & Vegetação"
+                meta="Bollards, postes, Google Car e biomas"
+                onClick={() => onGoCatalog('clues')}
               />
               <QuickModuleRow
                 icon={<Globe2 className="w-4 h-4" />}
@@ -290,7 +290,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
           <span className="font-mono text-[11px] text-[#6E675B]">CLIQUE PARA IR DIRETO</span>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
           <StarterCard
             step="PASSO 1"
             flags={['ZA', 'AU', 'NZ']}
@@ -309,11 +309,19 @@ export const HomeView: React.FC<HomeViewProps> = ({
           />
           <StarterCard
             step="PASSO 3"
-            flags={['UY', 'AR', 'CL']}
-            title="Duelo: Cone Sul (UY × AR × CL)"
-            desc="Domine Uruguai, Argentina e Chile com linhas centrais, carros e placas no eliminador."
-            cta="Abrir Cone Sul"
-            onClick={() => onGoDuels('cone-sul')}
+            flags={['MT', 'CY', 'IS', 'FO']}
+            title="Especial: Duelos nas Ilhas"
+            desc="Domine Mediterrâneo, Atlântico Norte, Caribe e Índico separando mão, carro e musgo."
+            cta="Abrir Duelos de Ilhas"
+            onClick={() => onGoDuels('ilhas-mediterraneo', 'Ilhas')}
+          />
+          <StarterCard
+            step="PASSO 4"
+            flags={['BR', 'AU', 'IT', 'IS']}
+            title="Comparativo de Vegetações"
+            desc="Palmeiras (Babaçu × Carnaúba), Araucária × Pinheiro-manso, Acácia, Baobá e Pampa."
+            cta="Comparar Vegetações"
+            onClick={() => onGoCatalog('vegetation')}
           />
         </div>
       </section>

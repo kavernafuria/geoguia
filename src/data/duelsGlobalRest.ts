@@ -141,6 +141,7 @@ export const GLOBAL_REST_DUELS: Duel[] = [
     title: 'Ilhas Faroé × Groenlândia × Curaçao × Reunião × Guam',
     subtitle: 'Ilhas & Territórios Clássicos • Metas de Carro e Clima',
     badge: 'Clássico #27',
+    isIslandDuel: true,
     countries: ['FO', 'GL', 'CW', 'RE', 'GU'],
     whyConfusing:
       'Territórios insulares icônicos que caem com frequência no GeoGuessr e têm metas de veículo/roof rack muito específicos que resolvem a rodada em segundos.',

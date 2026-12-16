@@ -1,8 +1,11 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
+import { Maximize2, X } from 'lucide-react';
 
 interface VisualClueSvgProps {
   svgId: string;
   imageUrl?: string;
+  imageCaption?: string;
+  imageCredit?: string;
   alt?: string;
   className?: string;
 }
@@ -10,23 +13,132 @@ interface VisualClueSvgProps {
 export const VisualClueSvg: React.FC<VisualClueSvgProps> = ({
   svgId,
   imageUrl,
+  imageCaption,
+  imageCredit,
   alt = 'Pista visual',
   className = 'w-full h-28',
 }) => {
-  if (imageUrl) {
+  const [imgError, setImgError] = useState(false);
+  const [viewMode, setViewMode] = useState<'photo' | 'svg'>('photo');
+  const [lightboxOpen, setLightboxOpen] = useState(false);
+
+  useEffect(() => {
+    setImgError(false);
+    setViewMode('photo');
+  }, [imageUrl]);
+
+  useEffect(() => {
+    if (!lightboxOpen) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setLightboxOpen(false);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [lightboxOpen]);
+
+  const hasValidPhoto = Boolean(imageUrl) && !imgError;
+
+  if (hasValidPhoto && viewMode === 'photo') {
     return (
-      <img
-        src={imageUrl}
-        alt={alt}
-        className={`${className} object-cover border border-[#171513]/20`}
-      />
+      <>
+        <div
+          className={`${className} relative group bg-[#171513] border border-[#171513]/30 overflow-hidden`}
+        >
+          <img
+            src={imageUrl}
+            alt={alt}
+            loading="lazy"
+            onError={() => setImgError(true)}
+            onClick={() => setLightboxOpen(true)}
+            className="w-full h-full object-cover cursor-zoom-in transition-transform duration-300 group-hover:scale-[1.03]"
+          />
+
+          <div className="absolute top-1.5 right-1.5 flex items-center gap-1">
+            <button
+              type="button"
+              onClick={(e) => {
+                e.stopPropagation();
+                setViewMode('svg');
+              }}
+              className="px-1.5 py-0.5 bg-[#171513]/85 text-[#FAF7F0] hover:bg-[#F4C430] hover:text-[#171513] font-mono text-[9px] font-bold uppercase border border-[#FAF7F0]/30 cursor-pointer"
+              title="Alternar para diagrama SVG"
+            >
+              SVG
+            </button>
+            <button
+              type="button"
+              onClick={(e) => {
+                e.stopPropagation();
+                setLightboxOpen(true);
+              }}
+              className="p-1 bg-[#171513]/85 text-[#F4C430] hover:bg-[#F4C430] hover:text-[#171513] border border-[#FAF7F0]/30 cursor-pointer"
+              title="Ampliar foto"
+            >
+              <Maximize2 className="w-3 h-3" />
+            </button>
+          </div>
+        </div>
+
+        {lightboxOpen && (
+          <div
+            className="fixed inset-0 z-50 bg-[#171513]/85 backdrop-blur-[2px] flex items-center justify-center p-4"
+            onClick={() => setLightboxOpen(false)}
+          >
+            <div
+              className="w-full max-w-3xl bg-[#FAF7F0] border-2 border-[#171513] shadow-[8px_8px_0px_#0B5D3B] overflow-hidden"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <div className="px-4 py-3 bg-[#171513] text-[#FAF7F0] flex items-center justify-between gap-3">
+                <span className="font-mono text-xs font-bold uppercase text-[#F4C430] truncate">
+                  {alt}
+                </span>
+                <button
+                  type="button"
+                  onClick={() => setLightboxOpen(false)}
+                  className="p-1 bg-[#FAF7F0] text-[#171513] hover:bg-[#F4C430] cursor-pointer"
+                  aria-label="Fechar ampliação"
+                >
+                  <X className="w-4 h-4" />
+                </button>
+              </div>
+              <div className="bg-[#0F0E0D] flex items-center justify-center max-h-[70vh]">
+                <img
+                  src={imageUrl}
+                  alt={alt}
+                  className="max-h-[70vh] w-auto max-w-full object-contain"
+                />
+              </div>
+              {(imageCaption || imageCredit) && (
+                <div className="p-3.5 bg-[#F3EFE6] border-t-2 border-[#171513] flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
+                  {imageCaption && <p className="text-[#171513] font-medium">{imageCaption}</p>}
+                  {imageCredit && (
+                    <span className="font-mono text-[10px] text-[#6E675B] shrink-0">
+                      Fonte: {imageCredit}
+                    </span>
+                  )}
+                </div>
+              )}
+            </div>
+          </div>
+        )}
+      </>
     );
   }
 
   return (
     <div
-      className={`${className} bg-[#E9E3D5] border border-[#171513]/20 flex items-center justify-center overflow-hidden p-1.5`}
+      className={`${className} relative bg-[#E9E3D5] border border-[#171513]/20 flex items-center justify-center overflow-hidden p-1.5`}
     >
+      {hasValidPhoto && viewMode === 'svg' && (
+        <button
+          type="button"
+          onClick={() => setViewMode('photo')}
+          className="absolute top-1.5 right-1.5 px-1.5 py-0.5 bg-[#0B5D3B] text-white font-mono text-[9px] font-bold uppercase border border-[#171513] cursor-pointer"
+          title="Voltar para foto real"
+        >
+          FOTO
+        </button>
+      )}
       <svg
         viewBox="0 0 180 100"
         className="w-full h-full"
@@ -1211,6 +1323,225 @@ function renderGraphic(svgId: string): React.ReactNode {
                     : svgId === 'car-jp-low'
                       ? 'LOWCAM'
                       : 'GEN 3'}
+          </text>
+        </g>
+      );
+
+    // ==================== VEGETATION & LANDSCAPE ====================
+    case 'veg-babacu':
+      return (
+        <g>
+          <rect x="0" y="0" width="180" height="72" fill="#bae6fd" />
+          <rect x="0" y="72" width="180" height="28" fill="#84cc16" />
+          {/* Tall straight trunk + upright feather shuttlecock fronds */}
+          <rect x="86" y="42" width="8" height="36" fill="#78350f" />
+          <path d="M90,44 Q64,14 48,18 M90,44 Q74,8 66,8 M90,44 Q90,6 90,6 M90,44 Q106,8 114,8 M90,44 Q116,14 132,18" stroke="#15803d" strokeWidth="4.5" fill="none" strokeLinecap="round" />
+          <text x="90" y="92" textAnchor="middle" fontSize="8.5" fontWeight="800" fill="#1e293b">
+            BABAÇU (PENACHO)
+          </text>
+        </g>
+      );
+    case 'veg-carnauba':
+      return (
+        <g>
+          <rect x="0" y="0" width="180" height="72" fill="#fef3c7" />
+          <rect x="0" y="72" width="180" height="28" fill="#d6d3d1" />
+          {/* Thin trunk + spiky fan spheres */}
+          <rect x="87" y="34" width="6" height="44" fill="#92400e" />
+          <circle cx="90" cy="30" r="17" fill="#4d7c0f" opacity="0.9" />
+          <path d="M90,30 L68,18 M90,30 L112,18 M90,30 L66,34 M90,30 L114,34 M90,30 L90,8" stroke="#84cc16" strokeWidth="2.5" />
+          <text x="90" y="92" textAnchor="middle" fontSize="8.5" fontWeight="800" fill="#1e293b">
+            CARNAÚBA (LEQUE)
+          </text>
+        </g>
+      );
+    case 'veg-palmeira-canaria':
+      return (
+        <g>
+          <rect x="0" y="0" width="180" height="72" fill="#dbeafe" />
+          <rect x="0" y="72" width="180" height="28" fill="#ca8a04" />
+          {/* Thick textured trunk + dense pineapple crown */}
+          <rect x="82" y="42" width="16" height="36" rx="2" fill="#78350f" />
+          <path d="M90,42 Q50,24 38,44 M90,42 Q56,12 52,22 M90,42 Q90,8 90,14 M90,42 Q124,12 128,22 M90,42 Q130,24 142,44" stroke="#166534" strokeWidth="5" fill="none" strokeLinecap="round" />
+          <text x="90" y="92" textAnchor="middle" fontSize="8.5" fontWeight="800" fill="#1e293b">
+            CANÁRIAS / TAMAREIRA
+          </text>
+        </g>
+      );
+    case 'veg-coqueiro':
+      return (
+        <g>
+          <rect x="0" y="0" width="180" height="72" fill="#7dd3fc" />
+          <rect x="0" y="72" width="180" height="28" fill="#22c55e" />
+          {/* Curved coconut trunk */}
+          <path d="M84,78 Q78,52 94,32" stroke="#78350f" strokeWidth="6" fill="none" />
+          <path d="M94,32 Q66,24 58,40 M94,32 Q74,14 70,22 M94,32 Q114,14 120,24 M94,32 Q122,26 128,44" stroke="#15803d" strokeWidth="4" fill="none" strokeLinecap="round" />
+          <text x="90" y="92" textAnchor="middle" fontSize="8.5" fontWeight="800" fill="#1e293b">
+            COQUEIRO / DENDEZEIRO
+          </text>
+        </g>
+      );
+    case 'veg-araucaria':
+      return (
+        <g>
+          <rect x="0" y="0" width="180" height="72" fill="#bae6fd" />
+          <rect x="0" y="72" width="180" height="28" fill="#4d7c0f" />
+          {/* Bare straight trunk + flat candelabra crown */}
+          <rect x="86" y="26" width="8" height="52" fill="#57534e" />
+          <path d="M90,34 L48,24 M90,34 L132,24 M90,26 L62,16 M90,26 L118,16" stroke="#14532d" strokeWidth="3.5" strokeLinecap="round" />
+          <ellipse cx="54" cy="22" rx="16" ry="5" fill="#166534" />
+          <ellipse cx="126" cy="22" rx="16" ry="5" fill="#166534" />
+          <ellipse cx="90" cy="14" rx="22" ry="6" fill="#15803d" />
+          <text x="90" y="92" textAnchor="middle" fontSize="8.5" fontWeight="800" fill="#fafaf9">
+            ARAUCÁRIA (TAÇA PLANA)
+          </text>
+        </g>
+      );
+    case 'veg-pinheiro-manso':
+      return (
+        <g>
+          <rect x="0" y="0" width="180" height="72" fill="#fef08a" />
+          <rect x="0" y="72" width="180" height="28" fill="#a16207" />
+          <path d="M88,78 L88,42 M88,44 L70,34 M88,44 L108,34" stroke="#78350f" strokeWidth="5" fill="none" />
+          {/* Dense rounded umbrella canopy */}
+          <ellipse cx="90" cy="28" rx="46" ry="14" fill="#15803d" />
+          <ellipse cx="90" cy="22" rx="34" ry="10" fill="#166534" />
+          <text x="90" y="92" textAnchor="middle" fontSize="8.5" fontWeight="800" fill="#fef9c3">
+            PINHEIRO MEDITERRÂNEO
+          </text>
+        </g>
+      );
+    case 'veg-taiga':
+      return (
+        <g>
+          <rect x="0" y="0" width="180" height="72" fill="#cbd5e1" />
+          <rect x="0" y="72" width="180" height="28" fill="#365314" />
+          {/* Narrow pointed boreal spruces */}
+          <polygon points="52,14 40,72 64,72" fill="#14532d" />
+          <polygon points="90,8 75,72 105,72" fill="#166534" />
+          <polygon points="128,16 116,72 140,72" fill="#14532d" />
+          <text x="90" y="92" textAnchor="middle" fontSize="8.5" fontWeight="800" fill="#f8fafc">
+            TAIGA / ESPRUCE FINO
+          </text>
+        </g>
+      );
+    case 'veg-betula':
+      return (
+        <g>
+          <rect x="0" y="0" width="180" height="72" fill="#e2e8f0" />
+          <rect x="0" y="72" width="180" height="28" fill="#65a30d" />
+          {/* White bark trunks with black marks */}
+          <rect x="54" y="22" width="8" height="54" fill="#f8fafc" stroke="#334155" strokeWidth="1" />
+          <rect x="86" y="18" width="9" height="58" fill="#f8fafc" stroke="#334155" strokeWidth="1" />
+          <rect x="118" y="24" width="8" height="52" fill="#f8fafc" stroke="#334155" strokeWidth="1" />
+          <line x1="55" y1="44" x2="61" y2="44" stroke="#0f172a" strokeWidth="2" />
+          <line x1="87" y1="38" x2="94" y2="38" stroke="#0f172a" strokeWidth="2" />
+          <line x1="87" y1="54" x2="93" y2="54" stroke="#0f172a" strokeWidth="2" />
+          <ellipse cx="90" cy="18" rx="48" ry="14" fill="#4d7c0f" opacity="0.85" />
+          <text x="90" y="92" textAnchor="middle" fontSize="8.5" fontWeight="800" fill="#f8fafc">
+            BÉTULA (TRONCO BRANCO)
+          </text>
+        </g>
+      );
+    case 'veg-eucalipto':
+      return (
+        <g>
+          <rect x="0" y="0" width="180" height="72" fill="#bae6fd" />
+          <rect x="0" y="72" width="180" height="28" fill="#b45309" />
+          <path d="M88,78 L88,36 M88,52 L66,34 M88,46 L112,30" stroke="#cbd5e1" strokeWidth="5" fill="none" strokeLinecap="round" />
+          <ellipse cx="64" cy="28" rx="18" ry="12" fill="#4d7c0f" opacity="0.8" />
+          <ellipse cx="110" cy="24" rx="22" ry="14" fill="#3f6212" opacity="0.8" />
+          <ellipse cx="88" cy="18" rx="20" ry="12" fill="#65a30d" opacity="0.75" />
+          <text x="90" y="92" textAnchor="middle" fontSize="8.5" fontWeight="800" fill="#fef3c7">
+            EUCALIPTO (CASCA CLARA)
+          </text>
+        </g>
+      );
+    case 'veg-acacia':
+      return (
+        <g>
+          <rect x="0" y="0" width="180" height="72" fill="#fde68a" />
+          <rect x="0" y="72" width="180" height="28" fill="#a16207" />
+          <path d="M90,76 L90,46 M90,46 L52,32 M90,46 L128,32" stroke="#451a03" strokeWidth="4" fill="none" />
+          <ellipse cx="90" cy="28" rx="56" ry="8" fill="#365314" />
+          <text x="90" y="92" textAnchor="middle" fontSize="8.5" fontWeight="800" fill="#fef3c7">
+            ACÁCIA (COPA RASA)
+          </text>
+        </g>
+      );
+    case 'veg-baoba':
+      return (
+        <g>
+          <rect x="0" y="0" width="180" height="72" fill="#fed7aa" />
+          <rect x="0" y="72" width="180" height="28" fill="#ca8a04" />
+          {/* Huge bottle trunk */}
+          <path d="M74,76 Q78,44 76,34 L104,34 Q102,44 106,76 Z" fill="#78350f" stroke="#451a03" strokeWidth="1.5" />
+          <path d="M80,34 L62,18 M90,34 L90,12 M100,34 L118,18" stroke="#78350f" strokeWidth="3.5" strokeLinecap="round" />
+          <ellipse cx="64" cy="18" rx="14" ry="6" fill="#4d7c0f" />
+          <ellipse cx="116" cy="18" rx="14" ry="6" fill="#4d7c0f" />
+          <text x="90" y="92" textAnchor="middle" fontSize="8.5" fontWeight="800" fill="#fef3c7">
+            BAOBÁ (TRONCO GIGANTE)
+          </text>
+        </g>
+      );
+    case 'veg-cacto':
+      return (
+        <g>
+          <rect x="0" y="0" width="180" height="72" fill="#fef08a" />
+          <rect x="0" y="72" width="180" height="28" fill="#d6d3d1" />
+          {/* Columnar cactus */}
+          <rect x="84" y="18" width="12" height="58" rx="6" fill="#15803d" stroke="#14532d" strokeWidth="1.5" />
+          <path d="M84,46 L68,46 L68,30" stroke="#15803d" strokeWidth="9" fill="none" strokeLinecap="round" strokeLinejoin="round" />
+          <path d="M96,40 L112,40 L112,26" stroke="#15803d" strokeWidth="9" fill="none" strokeLinecap="round" strokeLinejoin="round" />
+          <text x="90" y="92" textAnchor="middle" fontSize="8.5" fontWeight="800" fill="#1e293b">
+            CACTOS COLUNARES
+          </text>
+        </g>
+      );
+    case 'veg-pampa':
+      return (
+        <g>
+          <rect x="0" y="0" width="180" height="54" fill="#bae6fd" />
+          <path d="M0,56 Q90,46 180,58 L180,100 L0,100 Z" fill="#65a30d" />
+          <path d="M0,68 Q90,62 180,70 L180,100 L0,100 Z" fill="#84cc16" />
+          <text x="90" y="90" textAnchor="middle" fontSize="8.5" fontWeight="800" fill="#1e293b">
+            PAMPA (CAMPOS SEM ÁRVORES)
+          </text>
+        </g>
+      );
+    case 'veg-estepe':
+      return (
+        <g>
+          <rect x="0" y="0" width="180" height="52" fill="#93c5fd" />
+          <path d="M0,52 L42,40 L84,50 L132,38 L180,50 L180,70 L0,70 Z" fill="#a8a29e" />
+          <rect x="0" y="64" width="180" height="36" fill="#d97706" opacity="0.75" />
+          <text x="90" y="90" textAnchor="middle" fontSize="8.5" fontWeight="800" fill="#1e293b">
+            ESTEPE SECA (ÁSIA CENTRAL)
+          </text>
+        </g>
+      );
+    case 'veg-tundra-ilha':
+      return (
+        <g>
+          <rect x="0" y="0" width="180" height="48" fill="#cbd5e1" />
+          <path d="M0,48 L46,24 L94,46 L142,20 L180,46 L180,74 L0,74 Z" fill="#334155" />
+          <path d="M0,62 Q60,52 120,64 T180,60 L180,100 L0,100 Z" fill="#4d7c0f" />
+          <text x="90" y="90" textAnchor="middle" fontSize="8.5" fontWeight="800" fill="#f8fafc">
+            MUSGO &amp; PENHASCO (IS/FO)
+          </text>
+        </g>
+      );
+    case 'veg-cerrado':
+      return (
+        <g>
+          <rect x="0" y="0" width="180" height="66" fill="#bae6fd" />
+          <rect x="0" y="66" width="180" height="34" fill="#b91c1c" />
+          {/* Twisted gnarled cerrado tree + dry tall grass */}
+          <path d="M88,72 Q78,56 90,46 Q102,38 82,28 M88,48 L112,34" stroke="#451a03" strokeWidth="4.5" fill="none" strokeLinecap="round" />
+          <ellipse cx="80" cy="26" rx="18" ry="9" fill="#65a30d" />
+          <ellipse cx="112" cy="30" rx="16" ry="8" fill="#4d7c0f" />
+          <text x="90" y="92" textAnchor="middle" fontSize="8.5" fontWeight="800" fill="#fef2f2">
+            CERRADO + TERRA VERMELHA
           </text>
         </g>
       );

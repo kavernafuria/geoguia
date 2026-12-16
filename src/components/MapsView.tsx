@@ -64,6 +64,7 @@ const MICRO_TERRITORIES: { code: CountryCode; coords: [number, number] }[] = [
   { code: 'CW', coords: [-68.99, 12.1696] },
   { code: 'RE', coords: [55.5364, -21.1151] },
   { code: 'GU', coords: [144.7937, 13.4443] },
+  { code: 'MT', coords: [14.3754, 35.9375] },
 ];
 
 const REGION_PRESETS: {

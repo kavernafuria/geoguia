@@ -330,6 +330,7 @@ export const EXTRA_DUELS: Duel[] = [
     title: 'Dinamarca × Islândia',
     subtitle: 'Nórdicos Atlânticos • Terreno, Bollards e Alfabeto',
     badge: 'Clássico #16',
+    isIslandDuel: true,
     countries: ['DK', 'IS'],
     whyConfusing:
       'Idiomas escandinavos com letras semelhantes (æ, ö/ø), casas nórdicas coloridas e ausência de grandes florestas densas em várias áreas.',

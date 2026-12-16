@@ -5,6 +5,7 @@ import { EUROPE_MORE_COUNTRIES } from './countriesEuropeMore';
 import { AFRICA_COUNTRIES } from './countriesAfrica';
 import { ASIA_MORE_COUNTRIES } from './countriesAsiaMore';
 import { GLOBAL_REST_COUNTRIES } from './countriesGlobalRest';
+import { ISLANDS_MORE_COUNTRIES } from './countriesIslandsMore';
 
 const BASE_COUNTRIES: Country[] = [
   // ==================== DUELO 1: ZA x AU x NZ ====================
@@ -1118,6 +1119,7 @@ export const COUNTRIES: Country[] = [
   ...AFRICA_COUNTRIES,
   ...ASIA_MORE_COUNTRIES,
   ...GLOBAL_REST_COUNTRIES,
+  ...ISLANDS_MORE_COUNTRIES,
 ];
 
 export const COUNTRIES_BY_CODE = Object.fromEntries(

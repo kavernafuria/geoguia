@@ -91,7 +91,9 @@ export type CountryCode =
   | 'GL'
   | 'CW'
   | 'RE'
-  | 'GU';
+  | 'GU'
+  | 'MT'
+  | 'CY';
 
 export type ClueCategory =
   | 'bollards'
@@ -128,8 +130,10 @@ export interface ClueEntry {
   summary: string;
   tags: string[];
   svgId: string;
-  /** Opcional: cole aqui o caminho/URL de um print real do Street View para substituir ou complementar o SVG */
+  /** Opcional: caminho/URL de imagem real (.webp em /public/images/... ou CDN) */
   imageUrl?: string;
+  imageCaption?: string;
+  imageCredit?: string;
 }
 
 export interface MetaPoint {
@@ -169,6 +173,8 @@ export interface ComparisonCell {
   text: string;
   highlight?: boolean;
   svgId?: string;
+  imageUrl?: string;
+  imageCaption?: string;
 }
 
 export interface ComparisonRow {
@@ -190,6 +196,7 @@ export interface Duel {
   title: string;
   subtitle: string;
   badge: string;
+  isIslandDuel?: boolean;
   countries: CountryCode[];
   whyConfusing: string;
   quickRule: string;

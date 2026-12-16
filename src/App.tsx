@@ -3,7 +3,7 @@ import { Search } from 'lucide-react';
 import { ClueCategory, CountryCode } from './types/geo';
 import { COUNTRIES_BY_CODE } from './data/countries';
 import { DuelsView } from './components/DuelsView';
-import { CatalogView } from './components/CatalogView';
+import { CatalogSubTab, CatalogView } from './components/CatalogView';
 import { CountriesView } from './components/CountriesView';
 import { ScriptsView } from './components/ScriptsView';
 import { HomeView } from './components/HomeView';
@@ -26,22 +26,27 @@ function readInitialUrlState() {
   const paisParam = params.get('pais')?.toUpperCase() as CountryCode | undefined;
   const countryCode = paisParam && COUNTRIES_BY_CODE[paisParam] ? paisParam : null;
   const sub: MapsSubTab = params.get('sub') === 'brazil' ? 'brazil' : 'world';
+  const catalogSub: CatalogSubTab =
+    params.get('sub') === 'vegetation' ? 'vegetation' : 'clues';
   const uf = params.get('uf') || null;
   const ddd = params.get('ddd') || null;
   const cat = (params.get('cat') as ClueCategory | null) || 'roadLines';
   const char = params.get('char') || null;
+  const duelFilter = params.get('filtro') || null;
 
-  return { tab, duel, countryCode, sub, uf, ddd, cat, char };
+  return { tab, duel, duelFilter, countryCode, sub, catalogSub, uf, ddd, cat, char };
 }
 
 export function App() {
   const initial = readInitialUrlState();
   const [activeTab, setActiveTab] = useState<Tab>(initial.tab);
   const [selectedDuelId, setSelectedDuelId] = useState<string>(initial.duel);
+  const [duelFilter, setDuelFilter] = useState<string | null>(initial.duelFilter);
   const [selectedCountryCode, setSelectedCountryCode] = useState<CountryCode | null>(
     initial.countryCode
   );
   const [catalogCategory, setCatalogCategory] = useState<ClueCategory>(initial.cat);
+  const [catalogSubTab, setCatalogSubTab] = useState<CatalogSubTab>(initial.catalogSub);
   const [mapsSubTab, setMapsSubTab] = useState<MapsSubTab>(initial.sub);
   const [selectedBrazilUf, setSelectedBrazilUf] = useState<string | null>(initial.uf);
   const [selectedBrazilDdd, setSelectedBrazilDdd] = useState<string | null>(initial.ddd);
@@ -52,14 +57,20 @@ export function App() {
   useEffect(() => {
     const params = new URLSearchParams();
     if (activeTab !== 'home') params.set('tab', activeTab);
-    if (activeTab === 'duels' && selectedDuelId) params.set('duel', selectedDuelId);
+    if (activeTab === 'duels') {
+      if (selectedDuelId) params.set('duel', selectedDuelId);
+      if (duelFilter && duelFilter !== 'Todos') params.set('filtro', duelFilter);
+    }
     if (activeTab === 'countries' && selectedCountryCode) params.set('pais', selectedCountryCode);
     if (activeTab === 'maps') {
       params.set('sub', mapsSubTab);
       if (mapsSubTab === 'brazil' && selectedBrazilUf) params.set('uf', selectedBrazilUf);
       if (mapsSubTab === 'brazil' && selectedBrazilDdd) params.set('ddd', selectedBrazilDdd);
     }
-    if (activeTab === 'catalog') params.set('cat', catalogCategory);
+    if (activeTab === 'catalog') {
+      if (catalogSubTab === 'vegetation') params.set('sub', 'vegetation');
+      else params.set('cat', catalogCategory);
+    }
     if (activeTab === 'scripts' && selectedScriptChar) params.set('char', selectedScriptChar);
 
     const qs = params.toString();
@@ -68,11 +79,13 @@ export function App() {
   }, [
     activeTab,
     selectedDuelId,
+    duelFilter,
     selectedCountryCode,
     mapsSubTab,
     selectedBrazilUf,
     selectedBrazilDdd,
     catalogCategory,
+    catalogSubTab,
     selectedScriptChar,
   ]);
 
@@ -93,14 +106,22 @@ export function App() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-  const openDuel = (duelId: string) => {
+  const openDuel = (duelId: string, filter?: string) => {
     setSelectedDuelId(duelId);
+    if (filter) setDuelFilter(filter);
     setActiveTab('duels');
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   const openCategory = (cat: ClueCategory) => {
     setCatalogCategory(cat);
+    setCatalogSubTab('clues');
+    setActiveTab('catalog');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const openVegetation = () => {
+    setCatalogSubTab('vegetation');
     setActiveTab('catalog');
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
@@ -133,7 +154,7 @@ export function App() {
             UM PROJETO KAVERSGAMES.COM.BR ↗
           </a>
           <span className="hidden sm:inline text-[#C9C1B2]">
-            ED. 06 — 27 DUELOS / 93 PAÍSES / 67 DDDs DO BRASIL
+            ED. 07 — 30 DUELOS / 95 PAÍSES / 67 DDDs / VEGETAÇÃO
           </span>
         </div>
       </div>
@@ -260,8 +281,9 @@ export function App() {
       <main className="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 py-5 md:py-9">
         {activeTab === 'home' && (
           <HomeView
-            onGoDuels={(duelId) => {
+            onGoDuels={(duelId, filter) => {
               if (duelId) setSelectedDuelId(duelId);
+              if (filter) setDuelFilter(filter);
               setActiveTab('duels');
               window.scrollTo({ top: 0, behavior: 'smooth' });
             }}
@@ -274,7 +296,8 @@ export function App() {
               setActiveTab('scripts');
               window.scrollTo({ top: 0, behavior: 'smooth' });
             }}
-            onGoCatalog={() => {
+            onGoCatalog={(subTab) => {
+              setCatalogSubTab(subTab || 'clues');
               setActiveTab('catalog');
               window.scrollTo({ top: 0, behavior: 'smooth' });
             }}
@@ -289,6 +312,7 @@ export function App() {
         {activeTab === 'duels' && (
           <DuelsView
             selectedDuelId={selectedDuelId}
+            initialFilter={duelFilter}
             onSelectDuel={setSelectedDuelId}
             onOpenCountry={openCountry}
           />
@@ -324,7 +348,14 @@ export function App() {
           <CatalogView
             key={catalogCategory}
             initialCategory={catalogCategory}
+            subTab={catalogSubTab}
+            onSubTabChange={setCatalogSubTab}
             onOpenCountry={openCountry}
+            onOpenBrazilMap={() => {
+              setMapsSubTab('brazil');
+              setActiveTab('maps');
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+            }}
           />
         )}
 
@@ -340,7 +371,7 @@ export function App() {
       {/* Editorial Footer */}
       <footer className="border-t-2 border-[#171513] bg-[#FAF7F0] py-5 px-4 sm:px-6">
         <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-xs font-mono text-[#5D574C]">
-          <span>GEOGUIA BR • 27 DUELOS • 93 PAÍSES • 27 UFs / 67 DDDs DO BRASIL</span>
+          <span>GEOGUIA BR • 30 DUELOS • 95 PAÍSES • 67 DDDs • VEGETAÇÃO</span>
           <a
             href="https://kaversgames.com.br"
             target="_blank"
@@ -358,6 +389,7 @@ export function App() {
         onSelectCountry={openCountry}
         onSelectDuel={openDuel}
         onSelectCategory={openCategory}
+        onSelectVegetation={openVegetation}
         onSelectBrazilState={openBrazilState}
         onSelectScriptChar={openScriptChar}
       />
