@@ -26,21 +26,7 @@ Coloque em `public/images/cars/` com estes nomes:
 19. `car-jp-lowcam.webp` — Câmera baixa (Japão)
 20. `car-gl-arctic.webp` — Barco / quadriciclo / trekker ártico (Groenlândia)
 
-## Lote 2 — Comparativo de Vegetações
-Coloque em `public/images/vegetation/` com estes nomes:
-1. `veg-babacu.webp` — Palmeira Babaçu (Maranhão/Piauí)
-2. `veg-carnauba.webp` — Palmeira Carnaúba (Ceará/RN)
-3. `veg-palmeira-canaria.webp` — Palmeira-das-Canárias (Mediterrâneo)
-4. `veg-coqueiro.webp` — Coqueiro / Dendezeiro (Tropical)
-5. `veg-araucaria.webp` — Araucária em taça plana (Sul do Brasil)
-6. `veg-pinheiro-manso.webp` — Pinheiro-manso guarda-chuva (Itália/Ibéria)
-7. `veg-taiga.webp` — Espruce/Taiga estreito (Escandinávia/Canadá/Rússia)
-8. `veg-betula.webp` — Bétula tronco branco (Bálticos/Rússia/Finlândia)
-9. `veg-eucalipto.webp` — Eucalipto casca solta (Austrália/BR/PT/ZA)
-10. `veg-acacia.webp` — Acácia copa plana (Savana Africana)
-11. `veg-baoba.webp` — Baobá tronco grosso (Senegal)
-12. `veg-cacto.webp` — Cactos colunares / Mandacaru (Caatinga/MX/CW)
-13. `veg-pampa.webp` — Pampa aberto (RS/Uruguai)
-14. `veg-estepe.webp` — Estepe seca (Mongólia/Cazaquistão/Quirguistão)
-15. `veg-tundra-ilha.webp` — Musgo vulcânico / penhasco verde (Islândia/Faroé)
-16. `veg-cerrado.webp` — Cerrado retorcido com terra vermelha (Brasil)
+## Lote 2 — Comparativo de Vegetações (16/16 CONCLUÍDO via Wikimedia Commons)
+Todas as 16 fotos já estão baixadas em `public/images/vegetation/*.jpg` e conectadas com créditos em `src/data/vegetation.ts`.
+
+Para capturar os **20 Google Cars**, siga o passo a passo com links diretos em `public/images/GUIA-CARROS-STREETVIEW.md`.

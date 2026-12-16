@@ -72,6 +72,9 @@ export const VEGETATION_ITEMS: VegetationItem[] = [
     name: 'Babaçu (Penacho em "V")',
     scientificOrType: 'Palmeira de folhas longas erguidas para o alto',
     svgId: 'veg-babacu',
+    imageUrl: '/images/vegetation/veg-babacu.jpg',
+    imageCaption: 'Observe o penacho de folhas compridas apontando para cima no meio do pasto.',
+    imageCredit: 'Marcelo Cavallari / Wikimedia Commons (CC BY-SA 4.0)',
     silhouetteCue:
       'Folhas gigantes que sobem quase na vertical formando um leque/peteca aberta no topo do tronco reto. Domina pastos inteiros em grupos grandes.',
     countries: ['BR'],
@@ -85,6 +88,9 @@ export const VEGETATION_ITEMS: VegetationItem[] = [
     name: 'Carnaúba (Esfera em Leque)',
     scientificOrType: 'Palmeira fina com folhas em formato de leque/estrela',
     svgId: 'veg-carnauba',
+    imageUrl: '/images/vegetation/veg-carnauba.jpg',
+    imageCaption: 'Folhas rígidas em formato de leque formando uma copa arredondada.',
+    imageCredit: 'Tacarijus / Wikimedia Commons (CC BY 2.5)',
     silhouetteCue:
       'Tronco fino e limpo no topo, coroado por folhas rígidas em leque formando uma bola pontuda, frequentemente em terrenos alagadiços ou várzeas secas.',
     countries: ['BR'],
@@ -98,6 +104,9 @@ export const VEGETATION_ITEMS: VegetationItem[] = [
     name: 'Palmeira-das-Canárias / Tamareira',
     scientificOrType: 'Tronco grosso escamado + coroa cheia e densa',
     svgId: 'veg-palmeira-canaria',
+    imageUrl: '/images/vegetation/veg-palmeira-canaria.jpg',
+    imageCaption: 'Tronco bem grosso e dezenas de folhas arqueadas saindo em toda a volta.',
+    imageCredit: 'Frank Vincentz / Wikimedia Commons (CC BY-SA 3.0)',
     silhouetteCue:
       'Tronco muito espesso em formato de abacaxi com dezenas de folhas arqueadas saindo em todas as direções. Muito usada em avenidas e cidades secas.',
     countries: ['ES', 'PT', 'IT', 'GR', 'MT', 'CY', 'TN', 'IL', 'US'],
@@ -111,6 +120,9 @@ export const VEGETATION_ITEMS: VegetationItem[] = [
     name: 'Coqueiro / Dendezeiro Tropical',
     scientificOrType: 'Tronco fino curvado ou palmeira baixa de cacho denso',
     svgId: 'veg-coqueiro',
+    imageUrl: '/images/vegetation/veg-coqueiro.jpg',
+    imageCaption: 'Folhas pendentes longas e cachos de coco junto ao tronco fino.',
+    imageCredit: 'Thamizhpparithi Maari / Wikimedia Commons (CC BY-SA 3.0)',
     silhouetteCue:
       'Coqueiro alto com tronco levemente inclinado e folhas pendentes (litoral), ou dendezeiros em fileiras rígidas de plantação industrial.',
     countries: ['BR', 'CO', 'ID', 'MY', 'TH', 'PH', 'LK', 'DO', 'PR', 'GU', 'RE'],
@@ -126,6 +138,9 @@ export const VEGETATION_ITEMS: VegetationItem[] = [
     name: 'Araucária (Pinheiro-do-Paraná)',
     scientificOrType: 'Tronco reto liso + galhos em taça plana no topo',
     svgId: 'veg-araucaria',
+    imageUrl: '/images/vegetation/veg-araucaria.jpg',
+    imageCaption: 'Tronco reto limpo na parte de baixo e galhos subindo como candelabro no topo.',
+    imageCredit: 'Dziczka / Wikimedia Commons (CC BY-SA 3.0)',
     silhouetteCue:
       'Árvore alta com tronco totalmente pelado na base e galhos horizontais que sobem nas pontas como um candelabro ou guarda-chuva invertido plano.',
     countries: ['BR', 'AR', 'CL'],
@@ -139,6 +154,9 @@ export const VEGETATION_ITEMS: VegetationItem[] = [
     name: 'Pinheiro-Manso Mediterrâneo',
     scientificOrType: 'Tronco longo avermelhado + copa densa em guarda-chuva',
     svgId: 'veg-pinheiro-manso',
+    imageUrl: '/images/vegetation/veg-pinheiro-manso.jpg',
+    imageCaption: 'Copa única fechada e arredondada em guarda-chuva, assinatura da Itália e Ibéria.',
+    imageCredit: 'Karora / Wikimedia Commons (Domínio Público)',
     silhouetteCue:
       'Copa verde escura larga, espessa e arredondada em formato de cogumelo/guarda-chuva fechado bem acima do tronco bifurcado.',
     countries: ['IT', 'ES', 'PT', 'GR', 'FR', 'HR', 'TR', 'MT'],
@@ -152,6 +170,9 @@ export const VEGETATION_ITEMS: VegetationItem[] = [
     name: 'Taiga / Espruce Boreal',
     scientificOrType: 'Coníferas altas, finas e pontudas em cone',
     svgId: 'veg-taiga',
+    imageUrl: '/images/vegetation/veg-taiga.jpg',
+    imageCaption: 'Pinheiros estreitos e pontudos típicos das altas latitudes boreais.',
+    imageCredit: 'Bartosh Dmytro / Wikimedia Commons (CC BY 3.0)',
     silhouetteCue:
       'Árvores muito estreitas em formato de agulha/triângulo afiado com galhos curtos descendo até perto do chão, formando paredes verdes escuras.',
     countries: ['SE', 'FI', 'NO', 'CA', 'RU', 'EE', 'LV', 'US'],
@@ -165,6 +186,9 @@ export const VEGETATION_ITEMS: VegetationItem[] = [
     name: 'Bétula (Tronco Branco)',
     scientificOrType: 'Árvore fina com casca branca e manchas pretas',
     svgId: 'veg-betula',
+    imageUrl: '/images/vegetation/veg-betula.jpg',
+    imageCaption: 'Troncos finos brancos com marcas escuras, onipresentes nos Bálticos, Rússia e Finlândia.',
+    imageCredit: 'Percita / Wikimedia Commons (CC BY-SA 2.0)',
     silhouetteCue:
       'Troncos finos branco-prateados que se destacam na beira da estrada mesmo à distância, frequentemente em grupos misturados com pinheiros.',
     countries: ['RU', 'EE', 'LV', 'LT', 'FI', 'SE', 'PL', 'UA', 'CA'],
@@ -180,6 +204,9 @@ export const VEGETATION_ITEMS: VegetationItem[] = [
     name: 'Eucalipto (Casca Clara / Solta)',
     scientificOrType: 'Tronco esbranquiçado/acinzentado liso com copa rala',
     svgId: 'veg-eucalipto',
+    imageUrl: '/images/vegetation/veg-eucalipto.jpg',
+    imageCaption: 'Tronco claro descascando e folhagem rala que deixa o sol passar.',
+    imageCredit: 'gabecollett / Wikimedia Commons (CC BY-SA 4.0)',
     silhouetteCue:
       'Tronco claro que solta tiras de casca, folhas finas verde-acinzentadas que deixam passar bastante luz do sol. Pode ser nativo irregular ou plantado em linha reta.',
     countries: ['AU', 'ZA', 'PT', 'ES', 'BR', 'UY', 'CL', 'KE'],
@@ -193,6 +220,9 @@ export const VEGETATION_ITEMS: VegetationItem[] = [
     name: 'Acácia de Savana (Copa Plana)',
     scientificOrType: 'Árvore espinhosa com copa em mesa horizontal',
     svgId: 'veg-acacia',
+    imageUrl: '/images/vegetation/veg-acacia.jpg',
+    imageCaption: 'Copa achatada em formato de mesa sobre capim seco de savana.',
+    imageCredit: 'Robur.q / Wikimedia Commons (CC BY-SA 3.0)',
     silhouetteCue:
       'Galhos abertos em "V" sustentando uma copa muito fina, achatada e larga por cima, quase transparente contra o céu da savana.',
     countries: ['KE', 'BW', 'ZA', 'UG', 'NA', 'SN'],
@@ -206,6 +236,9 @@ export const VEGETATION_ITEMS: VegetationItem[] = [
     name: 'Baobá (Tronco em Garrafa)',
     scientificOrType: 'Árvore monumental com tronco cinza gigantesco',
     svgId: 'veg-baoba',
+    imageUrl: '/images/vegetation/veg-baoba.jpg',
+    imageCaption: 'Tronco cinzento extremamente grosso no Senegal.',
+    imageCredit: 'Delphine Bruyere / Wikimedia Commons (CC BY-SA 3.0)',
     silhouetteCue:
       'Tronco extremamente largo, liso e cilíndrico com galhos curtos no topo que parecem raízes apontando para o céu.',
     countries: ['SN', 'GH', 'KE'],
@@ -219,6 +252,9 @@ export const VEGETATION_ITEMS: VegetationItem[] = [
     name: 'Cactos Colunares / Mandacaru',
     scientificOrType: 'Cactos altos em formato de candelabro ou coluna',
     svgId: 'veg-cacto',
+    imageUrl: '/images/vegetation/veg-cacto.jpg',
+    imageCaption: 'Mandacaru nativo na Caatinga brasileira sob céu claro e vegetação seca.',
+    imageCredit: 'VanderGomes / Wikimedia Commons (CC BY-SA 4.0)',
     silhouetteCue:
       'Hastes verdes verticais espinhosas crescendo entre arbustos secos cinzentos e rocha exposta.',
     countries: ['BR', 'MX', 'PE', 'BO', 'AR', 'CW', 'CO'],
@@ -234,6 +270,9 @@ export const VEGETATION_ITEMS: VegetationItem[] = [
     name: 'Pampa (Campanha Aberta)',
     scientificOrType: 'Colinas suaves de gramíneas sem árvores nativas',
     svgId: 'veg-pampa',
+    imageUrl: '/images/vegetation/veg-pampa.jpg',
+    imageCaption: 'Campos abertos planos/ondulados sem árvores nativas no sul do Rio Grande do Sul.',
+    imageCredit: 'FeBozza / Wikimedia Commons (CC BY-SA 3.0)',
     silhouetteCue:
       'Horizonte vasto e suavemente ondulado coberto de capim verde/amarelado, cercas baixas de arame e pequenos capões de eucalipto plantado.',
     countries: ['BR', 'UY', 'AR'],
@@ -247,6 +286,9 @@ export const VEGETATION_ITEMS: VegetationItem[] = [
     name: 'Estepe Árida (Ásia Central)',
     scientificOrType: 'Planície seca ou vale montanhoso sem árvores',
     svgId: 'veg-estepe',
+    imageUrl: '/images/vegetation/veg-estepe.jpg',
+    imageCaption: 'Estrada de terra na estepe aberta da Mongólia com montanhas peladas ao fundo.',
+    imageCredit: 'CeeGee / Wikimedia Commons (CC BY-SA 4.0)',
     silhouetteCue:
       'Capim curto amarronzado, solo seco pedregoso/cinzento e montanhas nevadas ou peladas ao fundo sem cercas urbanas densas.',
     countries: ['MN', 'KZ', 'KG', 'RU', 'TR'],
@@ -260,6 +302,9 @@ export const VEGETATION_ITEMS: VegetationItem[] = [
     name: 'Musgo Vulcânico & Penhasco Verde',
     scientificOrType: 'Ilhas frias sem árvores sobre lava ou basalto',
     svgId: 'veg-tundra-ilha',
+    imageUrl: '/images/vegetation/veg-tundra-ilha.jpg',
+    imageCaption: 'Encostas verdes sem nenhuma árvore sobre rocha basáltica nas Ilhas Faroé.',
+    imageCredit: 'Thomas Heins / Wikimedia Commons (CC BY 4.0)',
     silhouetteCue:
       'Zero árvores altas. Grama verde-esmeralda sobre penhascos escuros (Faroé) ou tapete fofo de musgo verde-amarelado cobrindo lava preta (Islândia).',
     countries: ['IS', 'FO', 'GL', 'GB'],
@@ -273,6 +318,9 @@ export const VEGETATION_ITEMS: VegetationItem[] = [
     name: 'Cerrado Retorcido + Terra Vermelha',
     scientificOrType: 'Árvores baixas tortuosas com casca grossa e latossolo',
     svgId: 'veg-cerrado',
+    imageUrl: '/images/vegetation/veg-cerrado.jpg',
+    imageCaption: 'Campo limpo/cerrado com palmeiras buriti e gramíneas amareladas no Brasil Central.',
+    imageCredit: 'Teoneto / Wikimedia Commons (CC BY-SA 3.0)',
     silhouetteCue:
       'Árvores esparsas com troncos retorcidos e folhas duras sobre capim amarelado alto, quase sempre acompanhado por barrancos de terra muito vermelha.',
     countries: ['BR'],
