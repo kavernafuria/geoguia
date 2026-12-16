@@ -87,8 +87,20 @@ export const AFRICA_ASIA_DUELS: Duel[] = [
         label: 'Google Car & Câmera (Mata em 1s!)',
         category: 'googleCar',
         values: {
-          GH: { text: 'ROOF RACK com FITA PRETA ("Ghana Tape")', highlight: true, svgId: 'car-gh-tape' },
-          NG: { text: 'CARRO DE ESCOLTA POLICIAL atrás!', highlight: true, svgId: 'car-escort' },
+          GH: {
+            text: 'ROOF RACK com FITA PRETA ("Ghana Tape")',
+            highlight: true,
+            svgId: 'car-gh-tape',
+            imageUrl: '/images/cars/car-gh-tape.jpg',
+            imageCaption: 'Fita preta na ponta da barra dianteira direita do roof rack em Gana.',
+          },
+          NG: {
+            text: 'CARRO DE ESCOLTA POLICIAL atrás!',
+            highlight: true,
+            svgId: 'car-escort',
+            imageUrl: '/images/cars/car-ng-escort.jpg',
+            imageCaption: 'Viatura policial escoltando logo atrás da caminhonete na Nigéria.',
+          },
           SN: { text: 'RIFT NO CÉU (Gen 3) sem fita preta', highlight: true, svgId: 'car-gen3' },
         },
       },
@@ -140,7 +152,13 @@ export const AFRICA_ASIA_DUELS: Duel[] = [
         label: 'Google Car & Mão de Direção',
         category: 'googleCar',
         values: {
-          KE: { text: 'Mão Esquerda • SNORKEL PRETO no capô direito', highlight: true, svgId: 'car-snorkel' },
+          KE: {
+            text: 'Mão Esquerda • SNORKEL PRETO no capô direito',
+            highlight: true,
+            svgId: 'car-snorkel',
+            imageUrl: '/images/cars/car-ke-snorkel.jpg',
+            imageCaption: 'Snorkel preto no lado direito do carro na Mombasa Road (Quênia).',
+          },
           UG: { text: 'Mão Esquerda • Carro BRANCO sem snorkel', highlight: true, svgId: 'car-gen3' },
           RW: { text: 'MÃO DIREITA • CAMINHONETE prata (Gen 4)', highlight: true, svgId: 'car-pickup' },
           TN: { text: 'Mão Direita • Escolta branca em trechos', svgId: 'car-escort' },
@@ -267,7 +285,13 @@ export const AFRICA_ASIA_DUELS: Duel[] = [
           PH: { text: 'Mão direita + pistas de CONCRETO cinza + Inglês / Brgy.', highlight: true },
           SG: { text: 'Mão ESQUERDA + cidade impecável + placas pretas + HDB', highlight: true },
           VN: { text: 'Mão direita + acentos duplos (ệ, ồ, ữ, đ) + motos', highlight: true },
-          MN: { text: 'ROOF RACK de expedição + Yurts + Cirílico (ө, ү)', highlight: true, svgId: 'car-mn-rack' },
+          MN: {
+            text: 'ROOF RACK de expedição + Yurts + Cirílico (ө, ү)',
+            highlight: true,
+            svgId: 'car-mn-rack',
+            imageUrl: '/images/cars/car-mn-rack.jpg',
+            imageCaption: 'Rack de expedição com bolsas azuis e snorkel na Mongólia.',
+          },
         },
       },
       {
