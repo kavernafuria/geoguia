@@ -14,6 +14,7 @@ interface CatalogViewProps {
   subTab?: CatalogSubTab;
   onSubTabChange?: (tab: CatalogSubTab) => void;
   onOpenCountry: (code: CountryCode) => void;
+  onOpenDuel: (duelId: string) => void;
   onOpenBrazilMap: () => void;
 }
 
@@ -24,6 +25,7 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
   subTab = 'clues',
   onSubTabChange,
   onOpenCountry,
+  onOpenDuel,
   onOpenBrazilMap,
 }) => {
   const [internalSubTab, setInternalSubTab] = useState<CatalogSubTab>(subTab);
@@ -129,7 +131,11 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
       </div>
 
       {internalSubTab === 'vegetation' ? (
-        <VegetationView onOpenCountry={onOpenCountry} onOpenBrazilMap={onOpenBrazilMap} />
+        <VegetationView
+          onOpenCountry={onOpenCountry}
+          onOpenDuel={onOpenDuel}
+          onOpenBrazilMap={onOpenBrazilMap}
+        />
       ) : (
         <>
 

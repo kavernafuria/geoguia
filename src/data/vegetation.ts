@@ -377,3 +377,399 @@ export const BRAZIL_WORLD_MIRRORS: BrazilWorldVegetationMirror[] = [
       'Indonésia dirige na mão esquerda e tem placas de carro pretas (3 blocos). Colômbia tem carros de placa amarela e cruzeta atrás da placa. Costa Rica escreve "ALTO". No Brasil, procure terra vermelha, poste escada e português.',
   },
 ];
+
+// ==================== DUELOS DE VEGETAÇÃO & PAISAGEM ====================
+export interface VegetationDuelColumn {
+  id: string;
+  regionTitle: string;
+  subtitle: string;
+  countries: CountryCode[];
+  svgId: string;
+  imageUrl: string;
+  imageCaption: string;
+  imageCredit: string;
+  canopyAndTrunks: string;
+  groundAndRoadside: string;
+  roadTiebreaker: string;
+  relatedDuelId?: string;
+  relatedDuelLabel?: string;
+}
+
+export interface VegetationDuel {
+  id: string;
+  badge: string;
+  title: string;
+  shortTitle: string;
+  whyConfusing: string;
+  quickRule: string;
+  columns: VegetationDuelColumn[];
+}
+
+export const VEGETATION_DUELS: VegetationDuel[] = [
+  {
+    id: 'vduel-boreal-alpino',
+    badge: 'Duelo Florestal #01',
+    title: 'Canadá & Norte dos EUA × Finlândia & Suécia × Áustria & Alpes',
+    shortTitle: 'Boreal & Alpino (CA/US × FI/SE × AT/CH/DE)',
+    whyConfusing:
+      'Em estradas rurais cercadas por pinheiros altos e céu claro ou nublado, América do Norte, Escandinávia e Europa Central Alpina enganam até jogadores experientes no No-Move.',
+    quickRule:
+      'Chão limpo de musgo/mirtilo + pinheiro de tronco alaranjado no topo + bétulas brancas → Finlândia/Suécia. Mata densa e "bagunçada" misturando folha larga + vala larga com mato alto → Canadá/EUA. Floresta uniforme plantada em encosta + grama verde-limão aparada rente ao asfalto → Áustria/Alpes.',
+    columns: [
+      {
+        id: 'col-ca-us',
+        regionTitle: 'Canadá & Norte dos EUA',
+        subtitle: 'Floresta Boreal / Mista Norte-Americana',
+        countries: ['CA', 'US'],
+        svgId: 'veg-taiga',
+        imageUrl: '/images/vegetation/vduel-canada.jpg',
+        imageCaption: 'Coníferas muito pontudas (Black Spruce) misturadas com mata densa e lagos no Escudo Canadense.',
+        imageCredit: 'peupleloup / Wikimedia Commons (CC BY-SA 2.0)',
+        canopyAndTrunks:
+          'Mistura intensa e irregular de espruces muito pontudos com árvores de folha larga (bordos, choupos e carvalhos), muitas vezes com galhos secos aparentes.',
+        groundAndRoadside:
+          'Acostamento largo de cascalho seguido por uma vala larga cheia de capim alto, arbustos densos e mata fechada difícil de enxergar por dentro.',
+        roadTiebreaker:
+          'Linha central AMARELA (dupla ou tracejada) + postes de madeira rústicos com transformador cilíndrico.',
+        relatedDuelId: 'america-norte',
+        relatedDuelLabel: 'Duelo EUA × Canadá',
+      },
+      {
+        id: 'col-fi-se',
+        regionTitle: 'Finlândia & Suécia (Nórdicos)',
+        subtitle: 'Taiga Escandinava de Pinheiro & Bétula',
+        countries: ['FI', 'SE', 'NO'],
+        svgId: 'veg-betula',
+        imageUrl: '/images/vegetation/vduel-nordic.jpg',
+        imageCaption: 'Pinheiros-escoceses retos com sub-bosque baixo e limpo de musgo e mirtilo na Finlândia.',
+        imageCredit: 'PtG / Wikimedia Commons (CC BY-SA 3.0)',
+        canopyAndTrunks:
+          'Domínio de Pinheiro-escocês (tronco reto que fica alaranjado/salmão na metade superior!) misturado com muitas Bétulas de tronco branco.',
+        groundAndRoadside:
+          'Você consegue enxergar fundo dentro da floresta: chão limpo coberto por tapete baixo de musgo, líquen branco, mirtilo e rochas de granito cinza.',
+        roadTiebreaker:
+          'Linhas 100% BRANCAS na Finlândia e Suécia (tracejada curta nas bordas na Suécia; centro amarelo só na Noruega).',
+        relatedDuelId: 'nordicos',
+        relatedDuelLabel: 'Duelo Nórdicos',
+      },
+      {
+        id: 'col-alps',
+        regionTitle: 'Áustria, Suíça & Sul da Alemanha',
+        subtitle: 'Floresta Temperada / Alpina Manejada',
+        countries: ['AT', 'CH', 'DE', 'SI'],
+        svgId: 'veg-taiga',
+        imageUrl: '/images/vegetation/vduel-alps.jpg',
+        imageCaption: 'Bosque alpino austríaco com troncos uniformes, espaçados e chão verde vivo.',
+        imageCredit: 'Maria Schnitzmeier / Wikimedia Commons (CC BY-SA 3.0)',
+        canopyAndTrunks:
+          'Pinheiros/espruces muito altos, grossos e todos da mesma idade/altura (floresta manejada), alternando com faias de folha verde-clara.',
+        groundAndRoadside:
+          'Pastos alpinos verde-limão impecavelmente aparados chegando direto até a borda do asfalto, sem mato seco nem vala de cascalho larga.',
+        roadTiebreaker:
+          'Bollards europeus a cada 50 metros (preto/vermelho na Áustria, branco fino na Suíça) e ausência de linha central amarela.',
+        relatedDuelId: 'dach',
+        relatedDuelLabel: 'Duelo Alemanha × Áustria × Suíça',
+      },
+    ],
+  },
+  {
+    id: 'vduel-tropical-umido',
+    badge: 'Duelo Florestal #02',
+    title: 'Brasil (Mata Atlântica) × Andes Tropicais (CO/CR) × Sudeste Asiático (ID/MY)',
+    shortTitle: 'Tropical Úmido (BR × CO/CR × ID/MY)',
+    whyConfusing:
+      'Estradas sinuosas cercadas por paredões verdes densos, neblina, bananeiras e palmeiras parecem iguais à primeira vista em qualquer trópico úmido.',
+    quickRule:
+      'Embaúbas prateadas + barranco de barro vermelho/alaranjado → Brasil. Fileiras infinitas de dendezeiro (óleo de palma) + bambuzais na pista → Indonésia/Malásia. Encostas andinas altíssimas com pasto + palmeiras finas gigantes → Colômbia/Costa Rica.',
+    columns: [
+      {
+        id: 'col-br-atlantica',
+        regionTitle: 'Brasil (Serra do Mar & Mata Atlântica)',
+        subtitle: 'Sudeste, Sul e Litoral Leste',
+        countries: ['BR'],
+        svgId: 'veg-coqueiro',
+        imageUrl: '/images/vegetation/vduel-mata-atlantica.jpg',
+        imageCaption: 'Encostas densas e arredondadas da Serra da Graciosa (PR), clássicas da Mata Atlântica.',
+        imageCredit: 'Victor Oliveira Sartório / Wikimedia Commons (CC BY-SA 4.0)',
+        canopyAndTrunks:
+          'Mata muito variada com destaque para Embaúbas (folhas grandes em estrela com brilho prateado/branco), quaresmeiras roxas e samambaiaçus.',
+        groundAndRoadside:
+          'Cortes de estrada exibindo barrancos de barro vermelho ou alaranjado vivo, capim-colonião alto e cercas de mourão de madeira/concreto.',
+        roadTiebreaker:
+          'Costas pretas nas placas de trânsito + poste de concreto vazado ("escada") + mão direita.',
+        relatedDuelId: 'america-latina',
+        relatedDuelLabel: 'Duelo Brasil × Colômbia × México',
+      },
+      {
+        id: 'col-co-cr',
+        regionTitle: 'Colômbia, Equador & Costa Rica',
+        subtitle: 'Floresta Nublada Andina & América Central',
+        countries: ['CO', 'EC', 'CR', 'PA'],
+        svgId: 'veg-coqueiro',
+        imageUrl: '/images/vegetation/vduel-andes.jpg',
+        imageCaption: 'Vales andinos profundos na Colômbia alternando mata fechada, pasto verde em encosta e palmeiras-de-cera.',
+        imageCredit: 'Angela Calle & Daniel Di Palma / Wikimedia Commons (CC BY-SA 4.0)',
+        canopyAndTrunks:
+          'Palmeiras-de-cera altíssimas e finas saindo acima das árvores (Colômbia), cafezais em encosta íngreme e folhas gigantes ("sombrilla de pobre" na Costa Rica).',
+        groundAndRoadside:
+          'Desníveis gigantescos (abismos verdes de cordilheira jovem), pasto verde-esmeralda até o topo dos morros e solo vulcânico mais escuro.',
+        roadTiebreaker:
+          'Placas amarelas nos carros + cruzeta atrás da placa (Colômbia), caminhonete Gen 4 (Equador/Panamá) ou placa ALTO (Costa Rica).',
+        relatedDuelId: 'andinos',
+        relatedDuelLabel: 'Duelo Peru × Equador × Bolívia',
+      },
+      {
+        id: 'col-id-my',
+        regionTitle: 'Indonésia & Malásia',
+        subtitle: 'Trópico Equatorial & Óleo de Palma',
+        countries: ['ID', 'MY', 'TH', 'PH'],
+        svgId: 'veg-coqueiro',
+        imageUrl: '/images/vegetation/vduel-indonesia.jpg',
+        imageCaption: 'Estrada rural margeada por plantação densa de dendezeiros (óleo de palma) na Malásia.',
+        imageCredit: 'Ardeka Balian / Wikimedia Commons (CC BY-SA 3.0)',
+        canopyAndTrunks:
+          'Onipresença de Dendezeiros (palmeiras baixas e grossas de folhas escuras plantadas em grade), seringueiras finas alinhadas, bananeiras e touceiras enormes de bambu.',
+        groundAndRoadside:
+          'Vegetação encostada quase dentro do asfalto estreito, valetas de drenagem de concreto nas vilas e solo marrom-escuro muito úmido.',
+        roadTiebreaker:
+          'MÃO ESQUERDA (ID/MY/TH) + placas veiculares PRETAS (3 blocos brancos na Indonésia, 2 blocos na Malásia).',
+        relatedDuelId: 'sudeste-asiatico',
+        relatedDuelLabel: 'Duelo Sudeste Asiático',
+      },
+    ],
+  },
+  {
+    id: 'vduel-savanas-campos-secos',
+    badge: 'Duelo de Campos Secos #03',
+    title: 'Austrália (Bush) × África do Sul (Veld) × Península Ibérica (Montado) × Pampa',
+    shortTitle: 'Campos Secos (AU × ZA × PT/ES × UY/AR)',
+    whyConfusing:
+      'Pastos amarelados de clima semiárido/subtropical com árvores esparsas e céu azul limpo causam muita confusão entre Hemisfério Sul e sul da Europa.',
+    quickRule:
+      'Eucaliptos de casca branca/solta dominando tudo → Austrália. Capim dourado + platôs de arenito/acácias + borda amarela → África do Sul. Árvores baixas redondas escuras espaçadas (sobreiros/oliveiras) → Portugal/Espanha. Campo liso sem árvores nativas → Pampa (RS/UY/AR).',
+    columns: [
+      {
+        id: 'col-au-bush',
+        regionTitle: 'Austrália (Bush & Outback)',
+        subtitle: 'Domínio Nativo do Eucalipto',
+        countries: ['AU'],
+        svgId: 'veg-eucalipto',
+        imageUrl: '/images/vegetation/veg-eucalipto.jpg',
+        imageCaption: 'Bosque natural irregular de eucaliptos australianos com troncos claros descascando.',
+        imageCredit: 'gabecollett / Wikimedia Commons (CC BY-SA 4.0)',
+        canopyAndTrunks:
+          'Quase 100% das árvores nativas são Eucaliptos crescendo de forma torta/natural (não em fileiras plantadas), com troncos brancos/cinzas e folhas pendentes ralas.',
+        groundAndRoadside:
+          'Terra avermelhada ou arenosa, capim seco ralo e acostamento largo de terra batida sem muros.',
+        roadTiebreaker:
+          'Mão esquerda + linhas brancas + bollards brancos finos com refletor vermelho à esquerda.',
+        relatedDuelId: 'sul-mao-inglesa',
+        relatedDuelLabel: 'Duelo ZA × AU × NZ',
+      },
+      {
+        id: 'col-za-veld',
+        regionTitle: 'África do Sul & Vizinhos (Veld)',
+        subtitle: 'Highveld & Savana Austral',
+        countries: ['ZA', 'BW', 'SZ', 'LS'],
+        svgId: 'veg-acacia',
+        imageUrl: '/images/vegetation/vduel-veld.jpg',
+        imageCaption: 'Campos dourados do Highveld sul-africano com morros de arenito em mesa e linhas externas amarelas.',
+        imageCredit: 'Pavel Špindler / Wikimedia Commons (CC BY 3.0)',
+        canopyAndTrunks:
+          'No interior alto (Highveld) quase não há árvores; nas áreas baixas dominam Acácias espinhosas de copa achatada e arbustos baixos.',
+        groundAndRoadside:
+          'Capim alto dourado/alaranjado no inverno seco, cercas contínuas de fazenda e morros de topo reto ("koppies").',
+        roadTiebreaker:
+          'Mão esquerda + LINHA EXTERNA AMARELA contínua + Sol ao Norte.',
+        relatedDuelId: 'africa-austral',
+        relatedDuelLabel: 'Duelo África Austral',
+      },
+      {
+        id: 'col-pt-es-montado',
+        regionTitle: 'Portugal & Espanha (Montado / Dehesa)',
+        subtitle: 'Alentejo, Ribatejo & Extremadura',
+        countries: ['PT', 'ES'],
+        svgId: 'veg-pinheiro-manso',
+        imageUrl: '/images/vegetation/vduel-montado.jpg',
+        imageCaption: 'Dehesa/Montado ibérico: azinheiras e sobreiros redondos espalhados regularmente pelo campo.',
+        imageCredit: 'Xemenendura / Wikimedia Commons (CC BY 4.0)',
+        canopyAndTrunks:
+          'Sobreiros (tronco alaranjado quando tiram a cortiça) e azinheiras baixas de copa redonda verde-escura espalhadas como um pomar aberto, além de olivais.',
+        groundAndRoadside:
+          'Trigo/pasto baixo dourado no verão (verde na primavera), muros brancos caiados ou cercas baixas de pedra.',
+        roadTiebreaker:
+          'Mão DIREITA + Sol ao SUL + placas da UE (faixa amarela à direita nas placas antigas de Portugal).',
+        relatedDuelId: 'europa-ocidental',
+        relatedDuelLabel: 'Duelo PT × ES × FR × IT',
+      },
+      {
+        id: 'col-pampa-uy-ar',
+        regionTitle: 'Pampa (RS, Uruguai & Argentina)',
+        subtitle: 'Pradaria Subtropical Limpa',
+        countries: ['BR', 'UY', 'AR'],
+        svgId: 'veg-pampa',
+        imageUrl: '/images/vegetation/veg-pampa.jpg',
+        imageCaption: 'Horizonte totalmente plano/ondulado de gramíneas sem árvores nativas no Pampa.',
+        imageCredit: 'FeBozza / Wikimedia Commons (CC BY-SA 3.0)',
+        canopyAndTrunks:
+          'Zero árvores nativas no campo aberto — quando você vê árvores, são fileiras/blocos plantados de Eucalipto ou Pinheiro servindo de quebra-vento para o gado.',
+        groundAndRoadside:
+          'Grama baixa verde ou amarelada até o horizonte, gado bovino, açudes e cercas de 5 fios de arame.',
+        roadTiebreaker:
+          'Mão direita + Sol ao Norte (costas pretas = Brasil; carro preto + linha tracejada branca/amarela = AR/UY).',
+        relatedDuelId: 'cone-sul',
+        relatedDuelLabel: 'Duelo Uruguai × Argentina × Chile',
+      },
+    ],
+  },
+  {
+    id: 'vduel-mediterraneo',
+    badge: 'Duelo Mediterrâneo #04',
+    title: 'Itália & Ibéria × Grécia, Chipre & Turquia × Chile Central & Califórnia',
+    shortTitle: 'Mediterrâneo (IT × GR/TR × CL/US)',
+    whyConfusing:
+      'Os cinco lugares do mundo com clima mediterrâneo têm verões secos, vinhedos, encostas amareladas e arbustos duros muito parecidos.',
+    quickRule:
+      'Fileiras de ciprestes finos + pinheiro-manso em guarda-chuva → Itália. Morros brancos de calcário com arbustos baixos redondos (phrygana) + oliveiras → Grécia/Turquia/Chipre. Cordilheira seca gigante ao fundo + matorral/cactos → Chile Central (linhas brancas) ou Califórnia (centro amarelo).',
+    columns: [
+      {
+        id: 'col-it-toscana',
+        regionTitle: 'Itália (e Costa Ibérica/Francesa)',
+        subtitle: 'Ciprestes, Pinheiro-Manso & Vinhedos',
+        countries: ['IT', 'ES', 'FR'],
+        svgId: 'veg-pinheiro-manso',
+        imageUrl: '/images/vegetation/vduel-toscana.jpg',
+        imageCaption: 'Colinas cultivadas na Toscana (Itália) marcadas por fileiras de ciprestes verticais finos.',
+        imageCredit: 'kuhnmi / Wikimedia Commons (CC BY 2.0)',
+        canopyAndTrunks:
+          'Combinação clássica de Ciprestes verticais finos como lápis apontando para o céu + Pinheiros-mansos em guarda-chuva redondo + olivais.',
+        groundAndRoadside:
+          'Colinas argilosas aradas, vinhedos muito organizados e casas rurais de pedra/telha terracota no topo dos morros.',
+        roadTiebreaker:
+          'Placas de carro com DUPLA FAIXA AZUL (dianteira curta na Itália) e guard-rails europeus.',
+        relatedDuelId: 'europa-ocidental',
+        relatedDuelLabel: 'Duelo Europa Ocidental',
+      },
+      {
+        id: 'col-gr-tr',
+        regionTitle: 'Grécia, Chipre, Malta & Turquia',
+        subtitle: 'Maquis / Phrygana & Rocha Calcária',
+        countries: ['GR', 'TR', 'CY', 'MT'],
+        svgId: 'veg-palmeira-canaria',
+        imageUrl: '/images/vegetation/vduel-grecia.jpg',
+        imageCaption: 'Encosta costeira grega coberta por pequenos arbustos arredondados secos (phrygana) sobre pedra clara.',
+        imageCredit: 'Aguara / Wikimedia Commons (CC BY-SA 4.0)',
+        canopyAndTrunks:
+          'Poucas árvores altas fora dos olivais baixos e retorcidos; quando há coníferas, são pinheiros-de-alepo mais tortos e claros.',
+        groundAndRoadside:
+          'Morros muito pedregosos brancos/acinzentados salpicados por moitas baixas redondas (maquis/phrygana) que parecem almofadas secas.',
+        roadTiebreaker:
+          'Alfabeto Grego (mão direita = Grécia; mão esquerda = Chipre), pedra amarela + mão esquerda = Malta, letras ş/ğ/ı = Turquia.',
+        relatedDuelId: 'ilhas-mediterraneo',
+        relatedDuelLabel: 'Duelo Ilhas do Mediterrâneo',
+      },
+      {
+        id: 'col-cl-ca',
+        regionTitle: 'Chile Central & Califórnia (EUA)',
+        subtitle: 'Matorral Chileno & Chaparral Californiano',
+        countries: ['CL', 'US'],
+        svgId: 'veg-cacto',
+        imageUrl: '/images/vegetation/vduel-chile.jpg',
+        imageCaption: 'Matorral chileno nas encostas secas ao pé dos Andes na Região Metropolitana de Santiago.',
+        imageCredit: 'Nelson Pérez / Wikimedia Commons (CC BY-SA 3.0)',
+        canopyAndTrunks:
+          'Arbustos verde-escuros resistentes à seca espalhados em encostas secas, misturados com eucaliptos, abacateiros/vinhedos nos vales e cactos quisco (no Chile).',
+        groundAndRoadside:
+          'Montanhas muito mais altas e íngremes que no Mediterrâneo europeu (Cordilheira dos Andes ou Sierra/Coast Ranges) com capim amarelo seco.',
+        roadTiebreaker:
+          'Sol ao NORTE + linhas 100% BRANCAS no asfalto = Chile. Sol ao SUL + linha central AMARELA + placas SPEED LIMIT = Califórnia.',
+        relatedDuelId: 'cone-sul',
+        relatedDuelLabel: 'Duelo Cone Sul',
+      },
+    ],
+  },
+  {
+    id: 'vduel-frio-sem-arvores',
+    badge: 'Duelo Subártico & Ventoso #05',
+    title: 'Islândia × Ilhas Faroé × Escócia / Norte do Reino Unido × Patagônia (AR/CL)',
+    shortTitle: 'Sem Árvores (IS × FO × GB × Patagônia)',
+    whyConfusing:
+      'Quatro regiões frias e ventosas onde simplesmente não existem florestas naturais ao redor da estrada — apenas musgo, grama baixa, turfa ou arbustos rasteiros.',
+    quickRule:
+      'Lava preta + musgo fofo + bollard amarelo → Islândia. Penhascos verdes verticais no mar + roof rack → Faroé. Morros marrons/roxos de urze (heather) + muros de pedra + mão esquerda → Escócia/GB. Tufos redondos de capim amarelo seco em cascalho plano → Patagônia.',
+    columns: [
+      {
+        id: 'col-is-moss',
+        regionTitle: 'Islândia',
+        subtitle: 'Campos de Lava, Musgo & Lupinos',
+        countries: ['IS'],
+        svgId: 'veg-tundra-ilha',
+        imageUrl: '/images/vegetation/vduel-iceland.jpg',
+        imageCaption: 'Campo de lava preta coberto por musgo espesso acinzentado e bollards amarelos na Islândia.',
+        imageCredit: 'Hansueli Krapf / Wikimedia Commons (CC BY-SA 3.0)',
+        canopyAndTrunks:
+          'Praticamente zero árvores; no verão aparecem grandes tapetes de flores roxas/azuis (lupinos-do-alasca) nas margens.',
+        groundAndRoadside:
+          'Rocha vulcânica/areia preta basáltica coberta por almofadas grossas de musgo verde-acinzentado.',
+        roadTiebreaker:
+          'Bollards AMARELOS com refletor branco na beira da pista + mão direita.',
+        relatedDuelId: 'ilhas-atlantico-norte',
+        relatedDuelLabel: 'Duelo Atlântico Norte',
+      },
+      {
+        id: 'col-fo-grass',
+        regionTitle: 'Ilhas Faroé',
+        subtitle: 'Grama Subártica em Penhascos Basálticos',
+        countries: ['FO'],
+        svgId: 'veg-tundra-ilha',
+        imageUrl: '/images/vegetation/veg-tundra-ilha.jpg',
+        imageCaption: 'Paredões em degraus de basalto cobertos por grama curta contínua sem nenhuma árvore nas Faroé.',
+        imageCredit: 'Thomas Heins / Wikimedia Commons (CC BY 4.0)',
+        canopyAndTrunks:
+          'Totalmente sem árvores fora dos pequenos jardins urbanos.',
+        groundAndRoadside:
+          'Grama curta verde/amarelada cobrindo montanhas em camadas ("degraus" de basalto) que caem direto no oceano/fiordes, com muitas ovelhas soltas.',
+        roadTiebreaker:
+          'ROOF RACK prata visível no Google Car + casas com telhado de grama + mão direita.',
+        relatedDuelId: 'ilhas-atlantico-norte',
+        relatedDuelLabel: 'Duelo Atlântico Norte',
+      },
+      {
+        id: 'col-gb-moor',
+        regionTitle: 'Escócia & Terras Altas do Reino Unido',
+        subtitle: 'Moorland (Turfeiras & Urze)',
+        countries: ['GB', 'IE'],
+        svgId: 'veg-tundra-ilha',
+        imageUrl: '/images/vegetation/vduel-uk-moor.jpg',
+        imageCaption: 'Colinas arredondadas de charneca (moorland) em tons marrom-dourados e urze escura no Reino Unido.',
+        imageCredit: 'Velela / Wikimedia Commons (CC BY-SA 3.0)',
+        canopyAndTrunks:
+          'Sem árvores nos topos; nos vales baixos às vezes surgem blocos retangulares escuros de pinheiros plantados comercialmente.',
+        groundAndRoadside:
+          'Colinas suaves em tons de marrom, ferrugem e roxo-escuro (urze/heather e samambaia seca), cortadas por muros antigos de pedra seca.',
+        roadTiebreaker:
+          'MÃO ESQUERDA + estradas estreitas ("single track" com Passing Places) + placas traseiras amarelas (GB).',
+        relatedDuelId: 'ilhas-britanicas',
+        relatedDuelLabel: 'Duelo Reino Unido × Irlanda',
+      },
+      {
+        id: 'col-patagonia',
+        regionTitle: 'Patagônia (Argentina & Sul do Chile)',
+        subtitle: 'Estepe Patagônica Ventosa',
+        countries: ['AR', 'CL'],
+        svgId: 'veg-estepe',
+        imageUrl: '/images/vegetation/vduel-patagonia.jpg',
+        imageCaption: 'Estepe árida patagônica em Santa Cruz (Argentina) com tufos baixos resistentes ao vento.',
+        imageCredit: 'Mariano / Wikimedia Commons (CC BY-SA 3.0)',
+        canopyAndTrunks:
+          'Zero árvores na estepe oriental (só aparecem bosques de Nothofagus encostados nos Andes a oeste).',
+        groundAndRoadside:
+          'Solo claro de cascalho seco ("rípio") salpicado por tufos redondos e duros de capim amarelo (coirón) e arbustos espinhosos baixos.',
+        roadTiebreaker:
+          'Sol ao NORTE + retas infinitas na Ruta 3 / Ruta 40 + carro preto (AR) ou linhas brancas (CL).',
+        relatedDuelId: 'cone-sul',
+        relatedDuelLabel: 'Duelo Cone Sul',
+      },
+    ],
+  },
+];

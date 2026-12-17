@@ -5,7 +5,7 @@ import { DUELS } from '../data/duels';
 import { BRAZIL_STATES } from '../data/brazilStates';
 import { BRAZIL_DDDS } from '../data/brazilDdds';
 import { DIAGNOSTIC_CHARS } from '../data/scripts';
-import { VEGETATION_ITEMS } from '../data/vegetation';
+import { VEGETATION_DUELS, VEGETATION_ITEMS } from '../data/vegetation';
 import { CLUE_CATEGORIES, ClueCategory, CountryCode } from '../types/geo';
 import { CountryFlag } from './CountryFlag';
 import { normalizeText } from '../utils/text';
@@ -141,7 +141,26 @@ export const GlobalSearchModal: React.FC<GlobalSearchModalProps> = ({
       }
     });
 
-    // 3.5 Vegetation & Biomes
+    // 3.5 Vegetation Duels & Biomes
+    VEGETATION_DUELS.forEach((vd) => {
+      if (
+        normalizeText(vd.title).includes(q) ||
+        normalizeText(vd.quickRule).includes(q) ||
+        vd.columns.some(
+          (col) =>
+            normalizeText(col.regionTitle).includes(q) ||
+            normalizeText(col.canopyAndTrunks).includes(q) ||
+            normalizeText(col.groundAndRoadside).includes(q)
+        )
+      ) {
+        list.push({
+          kind: 'vegetation',
+          title: `Duelo de Vegetação: ${vd.title}`,
+          subtitle: vd.quickRule,
+        });
+      }
+    });
+
     VEGETATION_ITEMS.forEach((veg) => {
       if (
         normalizeText(veg.name).includes(q) ||

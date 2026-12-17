@@ -351,6 +351,7 @@ export function App() {
             subTab={catalogSubTab}
             onSubTabChange={setCatalogSubTab}
             onOpenCountry={openCountry}
+            onOpenDuel={openDuel}
             onOpenBrazilMap={() => {
               setMapsSubTab('brazil');
               setActiveTab('maps');

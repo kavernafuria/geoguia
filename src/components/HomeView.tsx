@@ -317,10 +317,10 @@ export const HomeView: React.FC<HomeViewProps> = ({
           />
           <StarterCard
             step="PASSO 4"
-            flags={['BR', 'AU', 'IT', 'IS']}
-            title="Comparativo de Vegetações"
-            desc="Palmeiras (Babaçu × Carnaúba), Araucária × Pinheiro-manso, Acácia, Baobá e Pampa."
-            cta="Comparar Vegetações"
+            flags={['CA', 'FI', 'AT', 'BR']}
+            title="Duelos de Vegetação"
+            desc="CA/EUA × Finlândia/Suécia × Áustria, Trópicos, Savanas, Mediterrâneo e 16 espécies com fotos."
+            cta="Abrir Duelos de Vegetação"
             onClick={() => onGoCatalog('vegetation')}
           />
         </div>
