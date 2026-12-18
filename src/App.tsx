@@ -1,7 +1,9 @@
 import React, { Suspense, lazy, useEffect, useState } from 'react';
 import { Search } from 'lucide-react';
-import { ClueCategory, CountryCode } from './types/geo';
+import { CLUE_CATEGORIES, ClueCategory, CountryCode } from './types/geo';
 import { COUNTRIES_BY_CODE } from './data/countries';
+import { DUELS } from './data/duels';
+import { BRAZIL_STATES_BY_ID } from './data/brazilStates';
 import { DuelsView } from './components/DuelsView';
 import { CatalogSubTab, CatalogView } from './components/CatalogView';
 import { CountriesView } from './components/CountriesView';
@@ -76,6 +78,75 @@ export function App() {
     const qs = params.toString();
     const nextUrl = qs ? `${window.location.pathname}?${qs}` : window.location.pathname;
     window.history.replaceState(null, '', nextUrl);
+
+    // Dynamic SEO: unique <title>, meta description & canonical URL for every view
+    const baseCanonical = 'https://geoguia.kaversgames.com.br';
+    const canonicalHref = qs ? `${baseCanonical}/?${qs}` : `${baseCanonical}/`;
+
+    let pageTitle =
+      'GeoGuia BR — Guia de GeoGuessr em Português, Duelos, Mapas e DDDs | KaversGames';
+    let pageDesc =
+      'Guia completo de GeoGuessr em português: 30 duelos de países parecidos, 95 países com dicas e metas, mapa e quiz dos 67 DDDs do Brasil e duelos de vegetação.';
+
+    if (activeTab === 'countries') {
+      if (selectedCountryCode && COUNTRIES_BY_CODE[selectedCountryCode]) {
+        const c = COUNTRIES_BY_CODE[selectedCountryCode];
+        pageTitle = `Dicas de ${c.name} no GeoGuessr — Placas, Postes e Meta | GeoGuia BR`;
+        pageDesc = `Como identificar ${c.name} (${c.domain}) no GeoGuessr: ${c.goldenTip}`;
+      } else {
+        pageTitle = 'Guias de 95 Países no GeoGuessr em Português | GeoGuia BR';
+        pageDesc =
+          'Fichas completas em português para 95 países do GeoGuessr: placas, linhas de estrada, bollards, postes, idiomas e Google Car.';
+      }
+    } else if (activeTab === 'duels') {
+      const currentDuel = DUELS.find((d) => d.id === selectedDuelId);
+      if (duelFilter === 'Ilhas' && !params.get('duel')) {
+        pageTitle = 'Duelos nas Ilhas no GeoGuessr — Mediterrâneo, Atlântico e Índico | GeoGuia BR';
+        pageDesc =
+          'Aprenda a diferenciar ilhas e territórios no GeoGuessr em segundos usando mão de direção, Google Car, vegetação e placas.';
+      } else if (currentDuel) {
+        pageTitle = `${currentDuel.title} no GeoGuessr — Como Diferenciar | GeoGuia BR`;
+        pageDesc = `${currentDuel.quickRule}`;
+      }
+    } else if (activeTab === 'maps') {
+      if (mapsSubTab === 'brazil') {
+        const st = selectedBrazilUf ? BRAZIL_STATES_BY_ID[selectedBrazilUf.toLowerCase()] : null;
+        if (st) {
+          pageTitle = `DDD ${st.ddds.join(', ')} — ${st.name} (${st.uf}) no GeoGuessr | GeoGuia BR`;
+          pageDesc = `Dicas de Region Guessing para ${st.name} (${st.uf}): DDDs ${st.ddds.join(', ')}, bioma ${st.biome}, solo e pistas visuais.`;
+        } else {
+          pageTitle = 'Mapa dos 67 DDDs do Brasil & Quiz para GeoGuessr | GeoGuia BR';
+          pageDesc =
+            'Mapa interativo e quiz dos 67 códigos DDD do Brasil (famílias 1x a 9x), sub-regiões, cidades-polo, solos e biomas por estado.';
+        }
+      } else {
+        pageTitle = 'Mapa-Múndi Interativo de Metas para GeoGuessr | GeoGuia BR';
+        pageDesc =
+          'Explore no mapa-múndi mão de direção, linhas de estrada, hemisférios e alfabetos dos países do GeoGuessr.';
+      }
+    } else if (activeTab === 'catalog') {
+      if (catalogSubTab === 'vegetation') {
+        pageTitle = 'Duelos de Vegetação e Biomas no GeoGuessr (Mundo e Brasil) | GeoGuia BR';
+        pageDesc =
+          'Compare florestas boreais (Canadá × Finlândia × Áustria), trópicos, savanas, Mediterrâneo e 16 espécies diagnósticas com fotos reais.';
+      } else {
+        const catMeta = CLUE_CATEGORIES.find((c) => c.id === catalogCategory);
+        pageTitle = `${catMeta ? catMeta.label : 'Catálogo Visual'} no GeoGuessr | GeoGuia BR`;
+        pageDesc = catMeta
+          ? `${catMeta.description} Compare lado a lado os 95 países no GeoGuia BR.`
+          : pageDesc;
+      }
+    } else if (activeTab === 'scripts') {
+      pageTitle = 'Identificador de Idiomas, Letras e Alfabetos no GeoGuessr | GeoGuia BR';
+      pageDesc =
+        'Descubra o país em segundos por letras exclusivas (ø, ř, ł, ї, ħ), palavras de rua e alfabetos asiáticos, cirílico, árabe e grego.';
+    }
+
+    document.title = pageTitle;
+    const descEl = document.querySelector('meta[name="description"]');
+    if (descEl) descEl.setAttribute('content', pageDesc);
+    const canonEl = document.querySelector('link[rel="canonical"]');
+    if (canonEl) canonEl.setAttribute('href', canonicalHref);
   }, [
     activeTab,
     selectedDuelId,
