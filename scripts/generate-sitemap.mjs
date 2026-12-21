@@ -41,6 +41,8 @@ const urls = [
   { loc: `${base}/?tab=catalog&amp;cat=googleCar`, priority: '0.9', changefreq: 'weekly' },
   { loc: `${base}/?tab=catalog&amp;sub=vegetation`, priority: '0.9', changefreq: 'weekly' },
   { loc: `${base}/?tab=countries`, priority: '0.9', changefreq: 'weekly' },
+  { loc: `${base}/?tab=training&amp;sub=quiz`, priority: '0.95', changefreq: 'weekly' },
+  { loc: `${base}/?tab=training&amp;sub=eliminator`, priority: '0.9', changefreq: 'weekly' },
 ];
 
 for (const d of duelIds) {

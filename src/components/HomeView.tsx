@@ -6,10 +6,9 @@ import {
   Languages,
   Layers,
   Map,
+  Sparkles,
   Swords,
 } from 'lucide-react';
-import { COUNTRIES } from '../data/countries';
-import { DUELS } from '../data/duels';
 import { CountryCode } from '../types/geo';
 import { CountryFlag } from './CountryFlag';
 
@@ -19,6 +18,7 @@ interface HomeViewProps {
   onGoScripts: () => void;
   onGoCatalog: (subTab?: 'clues' | 'vegetation') => void;
   onGoCountries: () => void;
+  onGoTraining: (subTab?: 'quiz' | 'eliminator') => void;
 }
 
 const FUNDAMENTALS = [
@@ -114,6 +114,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
   onGoScripts,
   onGoCatalog,
   onGoCountries,
+  onGoTraining,
 }) => {
   return (
     <div className="space-y-10">
@@ -155,10 +156,17 @@ export const HomeView: React.FC<HomeViewProps> = ({
                 <ArrowRight className="w-4 h-4" />
               </button>
               <button
-                onClick={() => onGoMaps('world')}
-                className="inline-flex items-center gap-2 px-4 py-2.5 bg-[#F3EFE6] text-[#171513] border-2 border-[#171513] font-mono text-xs font-bold uppercase hover:bg-[#F4C430] transition-colors cursor-pointer"
+                onClick={() => onGoTraining('quiz')}
+                className="inline-flex items-center gap-2 px-4 py-2.5 bg-[#F4C430] text-[#171513] border-2 border-[#171513] font-mono text-xs font-bold uppercase shadow-[3px_3px_0px_#171513] hover:translate-x-[1px] hover:translate-y-[1px] hover:shadow-none transition-all cursor-pointer"
               >
-                Abrir Mapa-Múndi Interativo
+                <Sparkles className="w-4 h-4" />
+                Arena de Quizzes
+              </button>
+              <button
+                onClick={() => onGoTraining('eliminator')}
+                className="inline-flex items-center gap-2 px-4 py-2.5 bg-[#F3EFE6] text-[#171513] border-2 border-[#171513] font-mono text-xs font-bold uppercase hover:bg-[#EAE3D2] transition-colors cursor-pointer"
+              >
+                Eliminador (95 Países)
               </button>
             </div>
           </div>
@@ -179,15 +187,15 @@ export const HomeView: React.FC<HomeViewProps> = ({
                 icon={<Swords className="w-4 h-4" />}
                 num="01"
                 title="Duelos de Países Confundíveis"
-                meta={`${DUELS.length} grupos + checklist eliminador`}
+                meta="30 grupos (inclui Ilhas) + eliminador"
                 onClick={() => onGoDuels()}
               />
               <QuickModuleRow
                 icon={<Map className="w-4 h-4" />}
                 num="02"
-                title="Mapas & DDDs do Brasil"
-                meta="Mapa-múndi 5 camadas + 27 UFs"
-                onClick={() => onGoMaps('world')}
+                title="Mapas & 67 DDDs do Brasil"
+                meta="Mapa-múndi 5 camadas + Quiz de DDDs"
+                onClick={() => onGoMaps('brazil')}
               />
               <QuickModuleRow
                 icon={<Languages className="w-4 h-4" />}
@@ -207,8 +215,15 @@ export const HomeView: React.FC<HomeViewProps> = ({
                 icon={<Globe2 className="w-4 h-4" />}
                 num="05"
                 title="Guias Completos por País"
-                meta={`${COUNTRIES.length} países catalogados`}
+                meta="95 países catalogados"
                 onClick={onGoCountries}
+              />
+              <QuickModuleRow
+                icon={<Sparkles className="w-4 h-4" />}
+                num="06"
+                title="Arena de Quizzes & Eliminador"
+                meta="Treino com fotos + filtro de 95 países"
+                onClick={() => onGoTraining('quiz')}
               />
             </div>
 
