@@ -551,6 +551,19 @@ export function App() {
               onSubTabChange={setTrainingSubTab}
               onOpenCountry={openCountry}
               onOpenDuel={openDuel}
+              onOpenStudyTopic={(topic) => {
+                if (topic === 'googleCar') openCategory('googleCar');
+                else if (topic === 'vegetation') openVegetation();
+                else if (topic === 'clues') openCategory('bollards');
+                else if (topic === 'scripts') {
+                  setActiveTab('scripts');
+                  window.scrollTo({ top: 0, behavior: 'smooth' });
+                } else if (topic === 'ddds') {
+                  setMapsSubTab('brazil');
+                  setActiveTab('maps');
+                  window.scrollTo({ top: 0, behavior: 'smooth' });
+                }
+              }}
             />
           </Suspense>
         )}

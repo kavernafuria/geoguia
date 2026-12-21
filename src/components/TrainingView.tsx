@@ -11,6 +11,7 @@ interface TrainingViewProps {
   onSubTabChange?: (tab: TrainingSubTab) => void;
   onOpenCountry: (code: CountryCode) => void;
   onOpenDuel: (duelId: string) => void;
+  onOpenStudyTopic?: (topic: 'googleCar' | 'vegetation' | 'clues' | 'scripts' | 'ddds') => void;
 }
 
 export const TrainingView: React.FC<TrainingViewProps> = ({
@@ -18,6 +19,7 @@ export const TrainingView: React.FC<TrainingViewProps> = ({
   onSubTabChange,
   onOpenCountry,
   onOpenDuel,
+  onOpenStudyTopic,
 }) => {
   const [internalSubTab, setInternalSubTab] = useState<TrainingSubTab>(subTab);
 
@@ -72,7 +74,10 @@ export const TrainingView: React.FC<TrainingViewProps> = ({
       </div>
 
       {internalSubTab === 'quiz' ? (
-        <TrainingQuizArena onOpenCountry={onOpenCountry} />
+        <TrainingQuizArena
+          onOpenCountry={onOpenCountry}
+          onOpenStudyTopic={onOpenStudyTopic}
+        />
       ) : (
         <GlobalEliminator onOpenCountry={onOpenCountry} onOpenDuel={onOpenDuel} />
       )}
