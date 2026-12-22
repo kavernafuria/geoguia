@@ -523,7 +523,12 @@ const BASE_DUELS: Duel[] = [
         label: 'Google Car e Placas',
         category: 'googleCar',
         values: {
-          JP: { text: 'Lowcam (câmera baixa) + kei cars amarelas', svgId: 'car-jp-low' },
+          JP: {
+            text: 'Lowcam (câmera baixa) + kei cars amarelas',
+            svgId: 'car-jp-low',
+            imageUrl: '/images/cars/car-jp-lowcam.jpg',
+            imageCaption: 'Lowcam característica do Japão com faixa branca larga e detalhe da antena.',
+          },
           KR: { text: 'Cobertura urbana Gen 3 + placas azuis de rua' },
           TW: { text: 'Gen 4 nítido + placas curtas brancas' },
         },
@@ -758,7 +763,13 @@ const BASE_DUELS: Duel[] = [
         category: 'googleCar',
         values: {
           RU: { text: 'Antena longa preta (sem carro vermelho)', highlight: true, svgId: 'car-antenna' },
-          UA: { text: 'CARRO VERMELHO + antena longa!', highlight: true, svgId: 'car-ua-red' },
+          UA: {
+            text: 'CARRO VERMELHO + antena longa!',
+            highlight: true,
+            svgId: 'car-ua-red',
+            imageUrl: '/images/cars/car-ua-red.jpg',
+            imageCaption: 'Google Car vermelho clássico da cobertura Gen 3 na Ucrânia.',
+          },
           BG: { text: 'Sem antena longa (cobertura de inverno)' },
           RS: { text: 'Sem antena visível em boa parte', highlight: true },
         },

@@ -24,7 +24,13 @@ export const GLOBAL_REST_DUELS: Duel[] = [
             imageCaption: 'Espelhos laterais visíveis junto ao roof rack prateado na Guatemala.',
           },
           CR: { text: 'Gen 4 limpo / Trekker (sem rack)', svgId: 'car-gen4' },
-          PA: { text: 'CAMINHONETE branca (Gen 4)', highlight: true, svgId: 'car-pickup' },
+          PA: {
+            text: 'CAMINHONETE borrão marrom (Gen 4) / stubby',
+            highlight: true,
+            svgId: 'car-pickup',
+            imageUrl: '/images/cars/car-pa-pickup.jpg',
+            imageCaption: 'Borrão marrom da pickup Gen 4 e antena curta Gen 3 no Panamá.',
+          },
           DO: {
             text: 'ROOF RACK c/ borrachas pretas grossas',
             highlight: true,
@@ -110,8 +116,20 @@ export const GLOBAL_REST_DUELS: Duel[] = [
         label: 'Google Car & Relevo',
         category: 'googleCar',
         values: {
-          KZ: { text: 'CAMINHONETE branca (Gen 4) • Estepe plana', highlight: true, svgId: 'car-pickup' },
-          KG: { text: 'ROOF RACK prata (Gen 3) • Montanhas gigantes', highlight: true, svgId: 'car-gt-rack' },
+          KZ: {
+            text: 'CAMINHONETE branca (Gen 4) • Estepe plana',
+            highlight: true,
+            svgId: 'car-pickup',
+            imageUrl: '/images/cars/car-kz-pickup.jpg',
+            imageCaption: 'Caminhonete branca Gen 4 com suportes pretos na caçamba no Cazaquistão.',
+          },
+          KG: {
+            text: 'ROOF RACK prata + espelhos (Gen 3) • Montanhas',
+            highlight: true,
+            svgId: 'car-gt-rack',
+            imageUrl: '/images/cars/car-kg-rack.jpg',
+            imageCaption: 'Roof rack prateado com retrovisores quadrados visíveis no Quirguistão.',
+          },
           OM: { text: 'Gen 4 • Montanhas rochosas escuras + casas brancas', svgId: 'car-gen4' },
           QA: { text: 'Gen 4 • Deserto 100% plano + Doha', svgId: 'car-gen4' },
         },
@@ -164,8 +182,19 @@ export const GLOBAL_REST_DUELS: Duel[] = [
         label: 'Veículo / Roof Rack',
         category: 'googleCar',
         values: {
-          FO: { text: 'ROOF RACK prata (Gen 3)', svgId: 'car-gt-rack' },
-          GL: { text: 'Barco / Quadriciclo / Trekker ártico', highlight: true, svgId: 'car-mn-rack' },
+          FO: {
+            text: 'ROOF RACK prata (Gen 3)',
+            svgId: 'car-gt-rack',
+            imageUrl: '/images/cars/car-fo-rack.jpg',
+            imageCaption: 'Barras prateadas do roof rack e espelho esquerdo nas Ilhas Faroé.',
+          },
+          GL: {
+            text: 'Barco / Quadriciclo / Trator / Trekker ártico',
+            highlight: true,
+            svgId: 'car-mn-rack',
+            imageUrl: '/images/cars/car-gl-arctic.jpg',
+            imageCaption: 'Veículos especiais da cobertura ártica na Groenlândia.',
+          },
           CW: {
             text: 'ROOF RACK barra preta grossa',
             highlight: true,

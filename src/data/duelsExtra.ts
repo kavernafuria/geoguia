@@ -34,8 +34,18 @@ export const EXTRA_DUELS: Duel[] = [
         label: 'Google Car & Relevo',
         category: 'googleCar',
         values: {
-          UY: { text: 'Carro PRETO (Gen 3) • Campos verdes planos', svgId: 'car-gen3' },
-          AR: { text: 'Carro PRETO (Gen 3) • Pampa/Patagônia', svgId: 'car-gen3' },
+          UY: {
+            text: 'Carro PRETO (Gen 3) • Campos verdes planos',
+            svgId: 'car-gen3',
+            imageUrl: '/images/cars/car-ar-black.jpg',
+            imageCaption: 'Borda do Google Car preto Gen 3 usado no Uruguai e na Argentina.',
+          },
+          AR: {
+            text: 'Carro PRETO (Gen 3) • Pampa/Patagônia',
+            svgId: 'car-gen3',
+            imageUrl: '/images/cars/car-ar-black.jpg',
+            imageCaption: 'Traseira do Google Car preto Gen 3 na Argentina.',
+          },
           CL: { text: 'Carro BRANCO • Andes sempre a leste', highlight: true, svgId: 'car-gen4' },
         },
       },
@@ -105,7 +115,13 @@ export const EXTRA_DUELS: Duel[] = [
         category: 'googleCar',
         values: {
           PE: { text: 'Gen 3 (preto ou branco) / Gen 4', svgId: 'car-gen3' },
-          EC: { text: 'CAMINHONETE (Gen 4) ou carro branco c/ stubby', highlight: true, svgId: 'car-pickup' },
+          EC: {
+            text: 'CAMINHONETE (Gen 4) ou carro branco c/ stubby',
+            highlight: true,
+            svgId: 'car-pickup',
+            imageUrl: '/images/cars/car-ec-pickup.jpg',
+            imageCaption: 'Caminhonete branca com trilhos pretos na caçamba na cobertura Gen 4 do Equador.',
+          },
           BO: { text: 'Só Gen 3 (carro branco) + postes tortos', svgId: 'car-gen3' },
         },
       },
@@ -219,7 +235,13 @@ export const EXTRA_DUELS: Duel[] = [
         values: {
           DE: { text: 'Gen 4 normal (muito nítido)', svgId: 'car-gen4' },
           AT: { text: 'Gen 4 normal', svgId: 'car-gen4' },
-          CH: { text: 'LOWCAM (câmera baixa!)', highlight: true, svgId: 'car-jp-low' },
+          CH: {
+            text: 'LOWCAM (câmera baixa!)',
+            highlight: true,
+            svgId: 'car-jp-low',
+            imageUrl: '/images/cars/car-ch-lowcam.jpg',
+            imageCaption: 'Lowcam suíça com borrão rebaixado ocupando quase toda a largura da pista.',
+          },
         },
       },
       {
@@ -465,8 +487,20 @@ export const EXTRA_DUELS: Duel[] = [
         category: 'googleCar',
         values: {
           GR: { text: 'Gen 4 normal • Placa UE ("GR")', svgId: 'car-gen4' },
-          AL: { text: 'RIFT NO CÉU (Gen 3) • Dupla faixa azul', highlight: true, svgId: 'plate-it' },
-          ME: { text: 'RIFT NO CÉU (Gen 3) • Faixa azul "MNE"', highlight: true, svgId: 'car-gen3' },
+          AL: {
+            text: 'RIFT NO CÉU (Gen 3) • Dupla faixa azul',
+            highlight: true,
+            svgId: 'plate-it',
+            imageUrl: '/images/cars/car-balkan-rift.jpg',
+            imageCaption: 'Sky Rift (rasgo de costura no céu) na cobertura Gen 3 da Albânia.',
+          },
+          ME: {
+            text: 'RIFT NO CÉU (Gen 3) • Faixa azul "MNE"',
+            highlight: true,
+            svgId: 'car-gen3',
+            imageUrl: '/images/cars/car-balkan-rift.jpg',
+            imageCaption: 'Sky Rift (rasgo de costura no céu) na cobertura Gen 3 de Montenegro.',
+          },
           MK: { text: 'Gen 3 sem antena • Placa "NMK" c/ selo vermelho', svgId: 'car-gen3' },
         },
       },

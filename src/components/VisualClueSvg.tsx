@@ -8,6 +8,7 @@ interface VisualClueSvgProps {
   imageCredit?: string;
   alt?: string;
   className?: string;
+  hideSpoiler?: boolean;
 }
 
 export const VisualClueSvg: React.FC<VisualClueSvgProps> = ({
@@ -17,6 +18,7 @@ export const VisualClueSvg: React.FC<VisualClueSvgProps> = ({
   imageCredit,
   alt = 'Pista visual',
   className = 'w-full h-28',
+  hideSpoiler = false,
 }) => {
   const [imgError, setImgError] = useState(false);
   const [viewMode, setViewMode] = useState<'photo' | 'svg'>('photo');
@@ -26,6 +28,12 @@ export const VisualClueSvg: React.FC<VisualClueSvgProps> = ({
     setImgError(false);
     setViewMode('photo');
   }, [imageUrl]);
+
+  useEffect(() => {
+    if (hideSpoiler && viewMode === 'svg') {
+      setViewMode('photo');
+    }
+  }, [hideSpoiler, viewMode]);
 
   useEffect(() => {
     if (!lightboxOpen) return;
@@ -38,7 +46,7 @@ export const VisualClueSvg: React.FC<VisualClueSvgProps> = ({
 
   const hasValidPhoto = Boolean(imageUrl) && !imgError;
 
-  if (hasValidPhoto && viewMode === 'photo') {
+  if (hasValidPhoto && (viewMode === 'photo' || hideSpoiler)) {
     return (
       <>
         <div
@@ -54,17 +62,19 @@ export const VisualClueSvg: React.FC<VisualClueSvgProps> = ({
           />
 
           <div className="absolute top-1.5 right-1.5 flex items-center gap-1">
-            <button
-              type="button"
-              onClick={(e) => {
-                e.stopPropagation();
-                setViewMode('svg');
-              }}
-              className="px-1.5 py-0.5 bg-[#171513]/85 text-[#FAF7F0] hover:bg-[#F4C430] hover:text-[#171513] font-mono text-[9px] font-bold uppercase border border-[#FAF7F0]/30 cursor-pointer"
-              title="Alternar para diagrama SVG"
-            >
-              SVG
-            </button>
+            {!hideSpoiler && (
+              <button
+                type="button"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  setViewMode('svg');
+                }}
+                className="px-1.5 py-0.5 bg-[#171513]/85 text-[#FAF7F0] hover:bg-[#F4C430] hover:text-[#171513] font-mono text-[9px] font-bold uppercase border border-[#FAF7F0]/30 cursor-pointer"
+                title="Alternar para diagrama SVG"
+              >
+                SVG
+              </button>
+            )}
             <button
               type="button"
               onClick={(e) => {
@@ -108,7 +118,7 @@ export const VisualClueSvg: React.FC<VisualClueSvgProps> = ({
                   className="max-h-[70vh] w-auto max-w-full object-contain"
                 />
               </div>
-              {(imageCaption || imageCredit) && (
+              {!hideSpoiler && (imageCaption || imageCredit) && (
                 <div className="p-3.5 bg-[#F3EFE6] border-t-2 border-[#171513] flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
                   {imageCaption && <p className="text-[#171513] font-medium">{imageCaption}</p>}
                   {imageCredit && (

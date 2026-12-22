@@ -209,8 +209,13 @@ const CAR_META_CODES: CountryCode[] = [
   'JP',
   'PA',
   'AR',
-  'AU',
   'CO',
+  'NA',
+  'SN',
+  'UG',
+  'RW',
+  'TN',
+  'JO',
 ];
 
 const QUESTION_COUNTS = [10, 25, 50] as const;
@@ -227,8 +232,7 @@ function buildGoogleCarQuestion(usedIds: Set<string>): QuizQuestion {
   const activePool = unused.length > 0 ? unused : pool;
 
   const withPhoto = activePool.filter((c) => Boolean(c.clues.googleCar.imageUrl));
-  const usePhotoPool = withPhoto.length > 0 && Math.random() < 0.65;
-  const sourcePool = usePhotoPool ? withPhoto : activePool;
+  const sourcePool = withPhoto.length > 0 ? withPhoto : activePool;
   const target = sourcePool[Math.floor(Math.random() * sourcePool.length)] || pool[0];
 
   const distractors = shuffle(pool.filter((c) => c.code !== target.code)).slice(0, 3);
@@ -945,6 +949,7 @@ export const TrainingQuizArena: React.FC<TrainingQuizArenaProps> = ({
                       imageCaption={question.imageCaption}
                       imageCredit={question.imageCredit}
                       alt={question.prompt}
+                      hideSpoiler={pickedId === null}
                       className="w-full h-52 sm:h-60"
                     />
                   )

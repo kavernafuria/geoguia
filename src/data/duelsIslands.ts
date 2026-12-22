@@ -99,8 +99,20 @@ export const ISLANDS_DUELS: Duel[] = [
         category: 'googleCar',
         values: {
           IS: { text: 'Gen 4 / Gen 3 limpo (sem rack)', svgId: 'car-gen4' },
-          FO: { text: 'ROOF RACK prata visível (Gen 3)', highlight: true, svgId: 'car-gt-rack' },
-          GL: { text: 'BARCO / QUADRICICLO / Trekker ártico', highlight: true, svgId: 'car-mn-rack' },
+          FO: {
+            text: 'ROOF RACK prata visível (Gen 3)',
+            highlight: true,
+            svgId: 'car-gt-rack',
+            imageUrl: '/images/cars/car-fo-rack.jpg',
+            imageCaption: 'Roof rack prateado visível nas Ilhas Faroé.',
+          },
+          GL: {
+            text: 'BARCO / QUADRICICLO / Trator ártico',
+            highlight: true,
+            svgId: 'car-mn-rack',
+            imageUrl: '/images/cars/car-gl-arctic.jpg',
+            imageCaption: 'Veículos árticos especiais da cobertura na Groenlândia.',
+          },
           IE: { text: 'Gen 3 / 4 limpo (mão esquerda)', svgId: 'car-gen4' },
           GB: { text: 'Gen 3 / 4 limpo (mão esquerda)', svgId: 'car-gen4' },
         },
@@ -192,11 +204,23 @@ export const ISLANDS_DUELS: Duel[] = [
         label: 'Postes & Google Car',
         category: 'poles',
         values: {
-          JP: { text: 'Câmera baixa (lowcam) + refletores verticais', highlight: true, svgId: 'car-jp-low' },
+          JP: {
+            text: 'Câmera baixa (lowcam) + refletores verticais',
+            highlight: true,
+            svgId: 'car-jp-low',
+            imageUrl: '/images/cars/car-jp-lowcam.jpg',
+            imageCaption: 'Lowcam japonesa com para-choque branco largo e antena.',
+          },
           TW: { text: 'Poste c/ faixas amarelas e pretas ATÉ O CHÃO', highlight: true, svgId: 'pole-tw' },
           PH: { text: 'Pista de concreto claro + postes c/ topo de aço', svgId: 'pole-wood' },
           ID: { text: 'Gen 4 / placas pretas 3 blocos + antenas', svgId: 'plate-id' },
-          LK: { text: 'CARRO LISTRADO (azul/branco/vermelho) + Cingalês', highlight: true, svgId: 'car-lk' },
+          LK: {
+            text: 'CARRO LISTRADO (azul/branco/vermelho) + Cingalês',
+            highlight: true,
+            svgId: 'car-lk',
+            imageUrl: '/images/cars/car-lk-stripes.jpg',
+            imageCaption: 'Reflexo azul, branco e vermelho ("carro francês") no Sri Lanka.',
+          },
           RE: {
             text: 'FITA PRETA TRASEIRA direita + placas UE 974',
             highlight: true,
