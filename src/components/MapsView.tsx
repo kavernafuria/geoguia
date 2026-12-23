@@ -21,6 +21,7 @@ import {
 } from '../data/brazilDdds';
 import { Country, CountryCode } from '../types/geo';
 import { BrazilDddTrainer } from './BrazilDddTrainer';
+import { CountryAutocomplete } from './CountryAutocomplete';
 import { CountryFlag } from './CountryFlag';
 import { normalizeText } from '../utils/text';
 
@@ -179,6 +180,7 @@ export const MapsView: React.FC<MapsViewProps> = ({
 }) => {
   const [internalSubTab, setInternalSubTab] = useState<MapsSubTab>(subTab);
   const [layer, setLayer] = useState<WorldLayer>('catalog');
+  const [selectedMapCountryCode, setSelectedMapCountryCode] = useState<CountryCode | null>(null);
   const [hoveredCountry, setHoveredCountry] = useState<Country | null>(null);
   const [hoveredName, setHoveredName] = useState<string | null>(null);
 
@@ -269,6 +271,8 @@ export const MapsView: React.FC<MapsViewProps> = ({
         isoNum,
         name: propsName,
         d: pathGen(feat) ?? '',
+        centroid: pathGen.centroid(feat),
+        bounds: pathGen.bounds(feat),
         country: COUNTRIES_BY_ISO_NUMERIC[isoNum],
       };
     });
@@ -308,6 +312,61 @@ export const MapsView: React.FC<MapsViewProps> = ({
     setWorldPan(clampPan(rawPan, preset.zoom, WORLD_W, WORLD_H));
   };
 
+  const handleSelectWorldCountry = (code: CountryCode | null) => {
+    setSelectedMapCountryCode(code);
+    if (!code) {
+      setWorldZoom(1);
+      setWorldPan({ x: 0, y: 0 });
+      return;
+    }
+
+    const micro = worldGeo.microMarkers.find((m) => m.code === code);
+    if (micro) {
+      const targetZoom = 2.8;
+      const rawPan = {
+        x: (WORLD_W / 2 - micro.x) * targetZoom,
+        y: (WORLD_H / 2 - micro.y) * targetZoom,
+      };
+      setWorldZoom(targetZoom);
+      setWorldPan(clampPan(rawPan, targetZoom, WORLD_W, WORLD_H));
+      return;
+    }
+
+    const matchingFeats = worldGeo.features.filter((f) => f.country?.code === code);
+    const feat = matchingFeats[0];
+    if (!feat || Number.isNaN(feat.centroid[0]) || Number.isNaN(feat.centroid[1])) {
+      return;
+    }
+
+    const bw = Math.abs(feat.bounds[1][0] - feat.bounds[0][0]);
+    const bh = Math.abs(feat.bounds[1][1] - feat.bounds[0][1]);
+    const maxDim = Math.max(bw, bh);
+
+    let targetZoom = 2.4;
+    if (bw > 320) {
+      targetZoom = 1;
+    } else if (maxDim > 140) {
+      targetZoom = 1.5;
+    } else if (maxDim > 70) {
+      targetZoom = 1.9;
+    } else if (maxDim < 28) {
+      targetZoom = 2.9;
+    }
+
+    if (targetZoom <= 1) {
+      setWorldZoom(1);
+      setWorldPan({ x: 0, y: 0 });
+      return;
+    }
+
+    const rawPan = {
+      x: (WORLD_W / 2 - feat.centroid[0]) * targetZoom,
+      y: (WORLD_H / 2 - feat.centroid[1]) * targetZoom,
+    };
+    setWorldZoom(targetZoom);
+    setWorldPan(clampPan(rawPan, targetZoom, WORLD_W, WORLD_H));
+  };
+
   const handleWorldWheel = (e: React.WheelEvent<SVGSVGElement>) => {
     e.preventDefault();
     const factor = e.deltaY < 0 ? 1.25 : 0.8;
@@ -343,6 +402,9 @@ export const MapsView: React.FC<MapsViewProps> = ({
   };
 
   const getCountryFill = (isoNum: string, country?: Country) => {
+    if (selectedMapCountryCode) {
+      return country?.code === selectedMapCountryCode ? '#0B5D3B' : '#E8E2D2';
+    }
     switch (layer) {
       case 'catalog':
         return country ? '#0B5D3B' : '#E5DEC9';
@@ -490,6 +552,27 @@ export const MapsView: React.FC<MapsViewProps> = ({
       {/* ==================== SUB-ABA 1: WORLD MAP ==================== */}
       {internalSubTab === 'world' && (
         <div className="space-y-4">
+          {/* Country Autocomplete Search Bar (Isolate single country on map) */}
+          <div className="bg-[#FAF7F0] border-2 border-[#171513] p-3.5 space-y-2 shadow-[3px_3px_0px_#171513]">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#0B5D3B]">
+                LOCALIZAR E ISOLAR PAÍS NO MAPA
+              </span>
+              {selectedMapCountryCode && (
+                <span className="font-mono text-[11px] font-bold text-[#171513] bg-[#F4C430] px-2 py-0.5 border border-[#171513]">
+                  CLIQUE NO PAÍS COLORIDO NO MAPA PARA ABRIR O GUIA
+                </span>
+              )}
+            </div>
+            <CountryAutocomplete
+              selectedCode={selectedMapCountryCode}
+              onSelect={handleSelectWorldCountry}
+              placeholder="Comece a digitar um país (ex.: Suíça, Quênia, Ilhas Faroé, Japão)..."
+              actionHint="Colorir no mapa"
+              clearLabel="Mostrar todos"
+            />
+          </div>
+
           {/* Layer selector */}
           <div className="flex items-center gap-2 overflow-x-auto pb-1 sm:pb-0 sm:flex-wrap">
             {(
@@ -503,9 +586,14 @@ export const MapsView: React.FC<MapsViewProps> = ({
             ).map((item) => (
               <button
                 key={item.id}
-                onClick={() => setLayer(item.id)}
+                onClick={() => {
+                  setLayer(item.id);
+                  if (selectedMapCountryCode) {
+                    setSelectedMapCountryCode(null);
+                  }
+                }}
                 className={`px-3 py-1.5 border border-[#171513] font-mono text-xs font-bold uppercase whitespace-nowrap shrink-0 transition cursor-pointer ${
-                  layer === item.id
+                  !selectedMapCountryCode && layer === item.id
                     ? 'bg-[#0B5D3B] text-white shadow-[2px_2px_0px_#171513]'
                     : 'bg-[#FAF7F0] text-[#171513] hover:bg-[#EAE3D2]'
                 }`}
@@ -571,43 +659,59 @@ export const MapsView: React.FC<MapsViewProps> = ({
           {/* Map Sheet */}
           <div className="bg-[#FAF7F0] border-2 border-[#171513] shadow-[5px_5px_0px_#171513]">
             {/* Fixed Inspection Bar */}
-            <div className="px-4 py-3 bg-[#EAE3D2] border-b-2 border-[#171513] min-h-[56px] flex flex-wrap items-center justify-between gap-3">
-              {hoveredCountry ? (
-                <div className="flex flex-wrap items-center gap-3 w-full justify-between">
-                  <div className="flex items-center gap-3 min-w-0">
-                    <CountryFlag code={hoveredCountry.code} name={hoveredCountry.name} size="md" />
-                    <div className="min-w-0">
-                      <div className="font-display font-bold text-sm text-[#171513] flex items-center gap-2">
-                        <span>{hoveredCountry.name}</span>
-                        <span className="font-mono text-[11px] px-1.5 py-0.5 bg-[#171513] text-[#FAF7F0]">
-                          {hoveredCountry.domain} • {hoveredCountry.phoneCode}
-                        </span>
-                        <span className="font-mono text-[11px] text-[#0B5D3B] font-bold">
-                          Mão {hoveredCountry.drivingSide}
-                        </span>
+            {(() => {
+              const inspectedCountry =
+                hoveredCountry ??
+                (selectedMapCountryCode ? COUNTRIES_BY_CODE[selectedMapCountryCode] : null);
+              return (
+                <div className="px-4 py-3 bg-[#EAE3D2] border-b-2 border-[#171513] min-h-[56px] flex flex-wrap items-center justify-between gap-3">
+                  {inspectedCountry ? (
+                    <div className="flex flex-wrap items-center gap-3 w-full justify-between">
+                      <div className="flex items-center gap-3 min-w-0">
+                        <CountryFlag
+                          code={inspectedCountry.code}
+                          name={inspectedCountry.name}
+                          size="md"
+                        />
+                        <div className="min-w-0">
+                          <div className="font-display font-bold text-sm text-[#171513] flex flex-wrap items-center gap-2">
+                            <span>{inspectedCountry.name}</span>
+                            <span className="font-mono text-[11px] px-1.5 py-0.5 bg-[#171513] text-[#FAF7F0]">
+                              {inspectedCountry.domain} • {inspectedCountry.phoneCode}
+                            </span>
+                            <span className="font-mono text-[11px] text-[#0B5D3B] font-bold">
+                              Mão {inspectedCountry.drivingSide}
+                            </span>
+                          </div>
+                          <p className="text-xs text-[#433E36] truncate max-w-2xl">
+                            {inspectedCountry.goldenTip}
+                          </p>
+                        </div>
                       </div>
-                      <p className="text-xs text-[#433E36] truncate max-w-2xl">
-                        {hoveredCountry.goldenTip}
-                      </p>
+                      <button
+                        type="button"
+                        onClick={() => onOpenCountry(inspectedCountry.code)}
+                        className="inline-flex items-center gap-1 px-3 py-1.5 bg-[#0B5D3B] text-white hover:bg-[#171513] hover:text-[#F4C430] border border-[#171513] font-mono text-[11px] font-bold uppercase shrink-0 cursor-pointer transition-colors"
+                      >
+                        ABRIR GUIA DE {inspectedCountry.name.toUpperCase()}
+                        <ArrowUpRight className="w-3.5 h-3.5" />
+                      </button>
                     </div>
-                  </div>
-                  <span className="font-mono text-[11px] font-bold uppercase text-[#0B5D3B] shrink-0">
-                    CLIQUE PARA ABRIR GUIA →
-                  </span>
+                  ) : (
+                    <div className="flex items-center justify-between w-full text-xs font-mono text-[#5D574C]">
+                      <span>
+                        {hoveredName
+                          ? `${hoveredName.toUpperCase()} — AINDA NÃO CATALOGADO NO GUIA`
+                          : 'PESQUISE UM PAÍS ACIMA OU PASSE O MOUSE • CLIQUE NO PAÍS PARA ABRIR O GUIA'}
+                      </span>
+                      <span className="hidden sm:inline font-bold text-[#171513]">
+                        {COUNTRIES.length} PAÍSES ATIVOS
+                      </span>
+                    </div>
+                  )}
                 </div>
-              ) : (
-                <div className="flex items-center justify-between w-full text-xs font-mono text-[#5D574C]">
-                  <span>
-                    {hoveredName
-                      ? `${hoveredName.toUpperCase()} — AINDA NÃO CATALOGADO NO GUIA`
-                      : 'USE SCROLL OU BOTÕES PARA ZOOM ATÉ 4x • ARRASTE PARA NAVEGAR • CLIQUE PARA ABRIR O GUIA'}
-                  </span>
-                  <span className="hidden sm:inline font-bold text-[#171513]">
-                    {COUNTRIES.length} PAÍSES ATIVOS
-                  </span>
-                </div>
-              )}
-            </div>
+              );
+            })()}
 
             {/* SVG World Map with Pan & Zoom */}
             <div className="bg-[#E6EEF2] p-2 sm:p-3 overflow-hidden">
@@ -670,6 +774,11 @@ export const MapsView: React.FC<MapsViewProps> = ({
 
                 {worldGeo.features.map((feat) => {
                   const isCataloged = Boolean(feat.country);
+                  const isSelectedTarget =
+                    Boolean(selectedMapCountryCode) &&
+                    feat.country?.code === selectedMapCountryCode;
+                  const isDimmedBySelection =
+                    Boolean(selectedMapCountryCode) && !isSelectedTarget;
                   const isHovered =
                     hoveredCountry && feat.country?.code === hoveredCountry.code;
                   return (
@@ -677,9 +786,19 @@ export const MapsView: React.FC<MapsViewProps> = ({
                       key={feat.key}
                       d={feat.d}
                       fill={getCountryFill(feat.isoNum, feat.country)}
-                      stroke="#171513"
-                      strokeWidth={(isHovered ? 1.6 : isCataloged ? 0.85 : 0.4) / worldZoom}
-                      opacity={isHovered ? 0.88 : 1}
+                      stroke={isSelectedTarget ? '#171513' : '#171513'}
+                      strokeWidth={
+                        (isSelectedTarget
+                          ? 1.9
+                          : isHovered
+                            ? 1.6
+                            : isDimmedBySelection
+                              ? 0.45
+                              : isCataloged
+                                ? 0.85
+                                : 0.4) / worldZoom
+                      }
+                      opacity={isHovered ? 0.88 : isDimmedBySelection ? 0.65 : 1}
                       className={isCataloged ? 'cursor-pointer transition-opacity' : ''}
                       onMouseEnter={() => {
                         setHoveredCountry(feat.country ?? null);
@@ -702,10 +821,14 @@ export const MapsView: React.FC<MapsViewProps> = ({
                   );
                 })}
 
-                {/* Microstates & small islands markers (SG, FO, CW, RE, GU) */}
+                {/* Microstates & small islands markers (SG, FO, CW, RE, GU, MT) */}
                 {worldGeo.microMarkers.map((m) => {
+                  const isSelectedTarget = selectedMapCountryCode === m.code;
+                  if (selectedMapCountryCode && !isSelectedTarget) {
+                    return null;
+                  }
                   const isHovered = hoveredCountry?.code === m.code;
-                  const r = (isHovered ? 6 : 4.5) / worldZoom;
+                  const r = (isSelectedTarget ? 7.5 : isHovered ? 6 : 4.5) / worldZoom;
                   return (
                     <g
                       key={m.code}
@@ -723,60 +846,127 @@ export const MapsView: React.FC<MapsViewProps> = ({
                         onOpenCountry(m.code);
                       }}
                     >
+                      {isSelectedTarget && (
+                        <circle
+                          cx={m.x}
+                          cy={m.y}
+                          r={13 / worldZoom}
+                          fill="#F4C430"
+                          fillOpacity={0.45}
+                          stroke="#171513"
+                          strokeWidth={1.1 / worldZoom}
+                        />
+                      )}
                       <circle
                         cx={m.x}
                         cy={m.y}
                         r={r}
                         fill={getCountryFill(m.country.isoNumeric, m.country)}
                         stroke="#171513"
-                        strokeWidth={1.3 / worldZoom}
+                        strokeWidth={1.4 / worldZoom}
                       />
                     </g>
                   );
                 })}
+
+                {/* Target halo & clickable pin label when a single country polygon is selected */}
+                {selectedMapCountryCode &&
+                  !worldGeo.microMarkers.some((m) => m.code === selectedMapCountryCode) &&
+                  (() => {
+                    const feat = worldGeo.features.find(
+                      (f) => f.country?.code === selectedMapCountryCode
+                    );
+                    if (
+                      !feat ||
+                      !feat.country ||
+                      Number.isNaN(feat.centroid[0]) ||
+                      Number.isNaN(feat.centroid[1])
+                    ) {
+                      return null;
+                    }
+                    return (
+                      <g
+                        className="cursor-pointer"
+                        onClick={() => {
+                          if (worldDragRef.current.moved) return;
+                          onOpenCountry(selectedMapCountryCode);
+                        }}
+                      >
+                        <circle
+                          cx={feat.centroid[0]}
+                          cy={feat.centroid[1]}
+                          r={10 / worldZoom}
+                          fill="#F4C430"
+                          fillOpacity={0.45}
+                          stroke="#171513"
+                          strokeWidth={1.2 / worldZoom}
+                        />
+                        <circle
+                          cx={feat.centroid[0]}
+                          cy={feat.centroid[1]}
+                          r={3.6 / worldZoom}
+                          fill="#F4C430"
+                          stroke="#171513"
+                          strokeWidth={1.2 / worldZoom}
+                        />
+                      </g>
+                    );
+                  })()}
               </svg>
             </div>
 
             {/* Dynamic Legend */}
             <div className="px-4 py-3 bg-[#FAF7F0] border-t-2 border-[#171513] flex flex-wrap items-center gap-x-5 gap-y-2 text-xs font-mono">
               <span className="font-bold uppercase text-[#6E675B]">LEGENDA:</span>
-              {layer === 'catalog' && (
+              {selectedMapCountryCode ? (
                 <>
-                  <LegendItem color="#0B5D3B" label="Catalogado no GeoGuia (clique abre guia)" />
-                  <LegendItem color="#E5DEC9" label="Ainda não catalogado" />
+                  <LegendItem
+                    color="#0B5D3B"
+                    label={`${COUNTRIES_BY_CODE[selectedMapCountryCode]?.name} selecionado (clique no país para abrir o guia)`}
+                  />
+                  <LegendItem color="#E8E2D2" label="Demais países (desativados no destaque)" />
                 </>
-              )}
-              {layer === 'driving' && (
+              ) : (
                 <>
-                  <LegendItem color="#C82323" label="Mão Esquerda (Catalogados)" />
-                  <LegendItem color="#E28787" label="Mão Esquerda (Outros países)" />
-                  <LegendItem color="#0B5D3B" label="Mão Direita (Catalogados)" />
-                </>
-              )}
-              {layer === 'roadLines' && (
-                <>
-                  <LegendItem color="#F4C430" label="Borda Amarela (África Austral, IE, IL, OM, QA, AE)" />
-                  <LegendItem color="#D97706" label="Centro Amarelo (Américas, Caribe, NO, KR, TW, TH, KH, PH, VN, KE)" />
-                  <LegendItem color="#1D4ED8" label="Borda Branca Padrão" />
-                  <LegendItem color="#0B5D3B" label="Borda Branca Tracejada (SE, FR, NL, DK)" />
-                </>
-              )}
-              {layer === 'hemisphere' && (
-                <>
-                  <LegendItem color="#C82323" label="Hemisfério Norte (Sol ao Sul)" />
-                  <LegendItem color="#1D4ED8" label="Hemisfério Sul (Sol ao Norte)" />
-                  <span className="text-[#171513]">--- Linha do Equador</span>
-                </>
-              )}
-              {layer === 'script' && (
-                <>
-                  <LegendItem color="#0B5D3B" label="Latino" />
-                  <LegendItem color="#C82323" label="Cirílico (RU, UA, BG, RS, MK, MN, KZ, KG)" />
-                  <LegendItem color="#0D9488" label="Árabe / Hebraico (TN, IL, JO, AE, OM, QA)" />
-                  <LegendItem color="#EA580C" label="Índico / Tibetano (IN, BD, LK, BT)" />
-                  <LegendItem color="#7C3AED" label="Grego (GR)" />
-                  <LegendItem color="#1D4ED8" label="Leste Asiático (JP, KR, TW)" />
-                  <LegendItem color="#D97706" label="Tailandês / Khmer (TH, KH)" />
+                  {layer === 'catalog' && (
+                    <>
+                      <LegendItem color="#0B5D3B" label="Catalogado no GeoGuia (clique abre guia)" />
+                      <LegendItem color="#E5DEC9" label="Ainda não catalogado" />
+                    </>
+                  )}
+                  {layer === 'driving' && (
+                    <>
+                      <LegendItem color="#C82323" label="Mão Esquerda (Catalogados)" />
+                      <LegendItem color="#E28787" label="Mão Esquerda (Outros países)" />
+                      <LegendItem color="#0B5D3B" label="Mão Direita (Catalogados)" />
+                    </>
+                  )}
+                  {layer === 'roadLines' && (
+                    <>
+                      <LegendItem color="#F4C430" label="Borda Amarela (África Austral, IE, IL, OM, QA, AE)" />
+                      <LegendItem color="#D97706" label="Centro Amarelo (Américas, Caribe, NO, KR, TW, TH, KH, PH, VN, KE)" />
+                      <LegendItem color="#1D4ED8" label="Borda Branca Padrão" />
+                      <LegendItem color="#0B5D3B" label="Borda Branca Tracejada (SE, FR, NL, DK)" />
+                    </>
+                  )}
+                  {layer === 'hemisphere' && (
+                    <>
+                      <LegendItem color="#C82323" label="Hemisfério Norte (Sol ao Sul)" />
+                      <LegendItem color="#1D4ED8" label="Hemisfério Sul (Sol ao Norte)" />
+                      <span className="text-[#171513]">--- Linha do Equador</span>
+                    </>
+                  )}
+                  {layer === 'script' && (
+                    <>
+                      <LegendItem color="#0B5D3B" label="Latino" />
+                      <LegendItem color="#C82323" label="Cirílico (RU, UA, BG, RS, MK, MN, KZ, KG)" />
+                      <LegendItem color="#0D9488" label="Árabe / Hebraico (TN, IL, JO, AE, OM, QA)" />
+                      <LegendItem color="#EA580C" label="Índico / Tibetano (IN, BD, LK, BT)" />
+                      <LegendItem color="#7C3AED" label="Grego (GR)" />
+                      <LegendItem color="#1D4ED8" label="Leste Asiático (JP, KR, TW)" />
+                      <LegendItem color="#D97706" label="Tailandês / Khmer (TH, KH)" />
+                    </>
+                  )}
                 </>
               )}
             </div>
