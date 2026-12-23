@@ -321,7 +321,7 @@ export function App() {
             UM PROJETO KAVERSGAMES.COM.BR ↗
           </a>
           <span className="hidden sm:inline text-[#C9C1B2]">
-            ED. 08 — 30 DUELOS / 95 PAÍSES / 67 DDDs / ARENA QUIZ &amp; ELIMINADOR
+            ED. 09 — 30 DUELOS / 98 PAÍSES / 67 DDDs / ARENA QUIZ &amp; ELIMINADOR
           </span>
         </div>
       </div>
@@ -548,7 +548,7 @@ export function App() {
         )}
 
         {activeTab === 'countries' && (
-          <Suspense fallback={<ModuleLoader label="GUIAS DE 95 PAÍSES" />}>
+          <Suspense fallback={<ModuleLoader label="GUIAS DE 98 PAÍSES" />}>
             <CountriesView
               selectedCountryCode={selectedCountryCode}
               onSelectCountry={setSelectedCountryCode}
@@ -586,7 +586,7 @@ export function App() {
       {/* Editorial Footer */}
       <footer className="border-t-2 border-[#171513] bg-[#FAF7F0] py-5 px-4 sm:px-6">
         <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-xs font-mono text-[#5D574C]">
-          <span>GEOGUIA BR • 30 DUELOS • 95 PAÍSES • 67 DDDs • ARENA QUIZ &amp; ELIMINADOR</span>
+          <span>GEOGUIA BR • 30 DUELOS • 98 PAÍSES • 67 DDDs • ARENA QUIZ &amp; ELIMINADOR</span>
           <a
             href="https://kaversgames.com.br"
             target="_blank"

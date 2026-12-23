@@ -484,7 +484,7 @@ export const MapsView: React.FC<MapsViewProps> = ({
         if (!country) return '#E5DEC9';
         if (country.script === 'Latino') return '#0B5D3B';
         if (country.script === 'Cirílico') return '#C82323';
-        if (country.script === 'Grego') return '#7C3AED';
+        if (country.script === 'Grego' || country.script === 'Georgiano') return '#7C3AED';
         if (country.script === 'Árabe' || country.script === 'Hebraico') return '#0D9488';
         if (
           country.script === 'Devanagari' ||
@@ -1141,7 +1141,7 @@ export const MapsView: React.FC<MapsViewProps> = ({
                       <LegendItem color="#C82323" label="Cirílico (RU, UA, BG, RS, MK, MN, KZ, KG)" />
                       <LegendItem color="#0D9488" label="Árabe / Hebraico (TN, IL, JO, AE, OM, QA)" />
                       <LegendItem color="#EA580C" label="Índico / Tibetano (IN, BD, LK, BT)" />
-                      <LegendItem color="#7C3AED" label="Grego (GR)" />
+                      <LegendItem color="#7C3AED" label="Grego / Georgiano (GR, CY, GE)" />
                       <LegendItem color="#1D4ED8" label="Leste Asiático (JP, KR, TW)" />
                       <LegendItem color="#D97706" label="Tailandês / Khmer (TH, KH)" />
                     </>

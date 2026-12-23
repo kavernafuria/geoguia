@@ -378,20 +378,21 @@ export const AFRICA_ASIA_DUELS: Duel[] = [
   },
   {
     id: 'oriente-medio-eurasia',
-    title: 'Turquia × Israel × Jordânia × Emirados Árabes',
-    subtitle: 'Oriente Médio & Eurásia • Alfabetos, Placas e Deserto',
+    title: 'Turquia × Geórgia × Israel × Jordânia × Emirados Árabes',
+    subtitle: 'Eurásia, Cáucaso & Oriente Médio • Alfabetos, Placas e Carros',
     badge: 'Clássico #24',
-    countries: ['TR', 'IL', 'JO', 'AE'],
+    countries: ['TR', 'GE', 'IL', 'JO', 'AE'],
     whyConfusing:
-      'Paisagens áridas/mediterrâneas secas, direção na mão direita, construções de pedra clara e influência do Oriente Médio.',
+      'Região de encontro entre Eurásia, Cáucaso e Oriente Médio com direção na mão direita, cada país tendo um alfabeto ou placa que mata a rodada na hora.',
     quickRule:
-      'Turco ("DUR", ğ, ş, ı) + faixa azul TR → Turquia. HEBRAICO + placas AMARELAS → Israel. Árabe + Inglês + CARRO PRETO + pedra bege → Jordânia. Árabe + Inglês + autoestradas futuristas/arranha-céus + carro branco → Emirados.',
+      'Alfabeto GEORGIANO (ქართული) + canos de gás amarelos → Geórgia. Turco ("DUR", ğ, ş, ı) + faixa azul TR → Turquia. HEBRAICO + placas AMARELAS → Israel. Árabe + Inglês + CARRO PRETO + pedra bege → Jordânia. Árabe + Inglês + autoestradas futuristas → Emirados.',
     comparisonRows: [
       {
         label: 'Idioma & Alfabeto',
         category: 'signs',
         values: {
           TR: { text: 'TURCO latino (ğ, ş, ı, "DUR")', highlight: true, svgId: 'sign-tr' },
+          GE: { text: 'GEORGIANO redondo (ა, ბ, ქ, თ) + cano amarelo', highlight: true },
           IL: { text: 'Trilíngue: HEBRAICO + Árabe + Inglês', highlight: true, svgId: 'sign-il' },
           JO: { text: 'Bilíngue: ÁRABE + INGLÊS (sem hebraico)', svgId: 'sign-ar-en' },
           AE: { text: 'Bilíngue: ÁRABE + INGLÊS (escudos E-xx)', svgId: 'sign-ar-en' },
@@ -402,6 +403,7 @@ export const AFRICA_ASIA_DUELS: Duel[] = [
         category: 'plates',
         values: {
           TR: { text: 'Branca c/ faixa azul "TR" • Gen 4', svgId: 'plate-eu' },
+          GE: { text: 'Branca c/ faixa azul "GE" • Pickup / Smallcam Gen 4', highlight: true, svgId: 'plate-eu' },
           IL: { text: 'AMARELAS c/ faixa azul "IL" • Borda amarela', highlight: true, svgId: 'plate-nl' },
           JO: {
             text: 'Brancas • CARRO PRETO (Gen 3)',
@@ -415,6 +417,13 @@ export const AFRICA_ASIA_DUELS: Duel[] = [
       },
     ],
     eliminatorClues: [
+      {
+        id: 'ge-script-yellowpipe',
+        label: 'Alfabeto Georgiano redondo (ქ, თ, ღ) ou canos de gás amarelos passando sobre os portões',
+        category: 'signs',
+        matches: ['GE'],
+        explanation: 'Alfabeto georgiano e tubulação amarela aérea de gás cravam a Geórgia.',
+      },
       {
         id: 'tr-turkish',
         label: 'Idioma turco (ğ, ş, ı sem pingo, "DUR", "Cadde") ou placa "TR"',

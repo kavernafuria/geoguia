@@ -176,7 +176,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
                 onClick={() => onGoTraining('eliminator')}
                 className="inline-flex items-center gap-2 px-4 py-2.5 bg-[#F3EFE6] text-[#171513] border-2 border-[#171513] font-mono text-xs font-bold uppercase hover:bg-[#EAE3D2] transition-colors cursor-pointer"
               >
-                Eliminador (95 Países)
+                Eliminador (98 Países)
               </button>
             </div>
           </div>
@@ -225,14 +225,14 @@ export const HomeView: React.FC<HomeViewProps> = ({
                 icon={<Globe2 className="w-4 h-4" />}
                 num="05"
                 title="Guias Completos por País"
-                meta="95 países catalogados"
+                meta="98 países catalogados"
                 onClick={onGoCountries}
               />
               <QuickModuleRow
                 icon={<Sparkles className="w-4 h-4" />}
                 num="06"
                 title="Arena de Quizzes & Eliminador"
-                meta="Treino com fotos + filtro de 95 países"
+                meta="Treino com fotos + filtro de 98 países"
                 onClick={() => onGoTraining('quiz')}
               />
             </div>

@@ -43,7 +43,7 @@ export const TrainingView: React.FC<TrainingViewProps> = ({
           <h1 className="font-display text-3xl font-bold text-[#171513] tracking-tight">
             {internalSubTab === 'quiz'
               ? 'Arena de Quizzes & Metas'
-              : 'Eliminador Global de 95 Países'}
+              : 'Eliminador Global de 98 Países'}
           </h1>
         </div>
 
@@ -68,7 +68,7 @@ export const TrainingView: React.FC<TrainingViewProps> = ({
             }`}
           >
             <Filter className="w-3.5 h-3.5" />
-            02 Eliminador (95 Países)
+            02 Eliminador (98 Países)
           </button>
         </div>
       </div>

@@ -114,7 +114,7 @@ export const GlobalEliminator: React.FC<GlobalEliminatorProps> = ({
               IDENTIFICADOR DE PAÍS • TREINO NO-MOVE
             </span>
             <h2 className="font-display text-2xl font-bold mt-0.5">
-              Eliminador Global de 95 Países
+              Eliminador Global de {COUNTRIES.length} Países
             </h2>
           </div>
 

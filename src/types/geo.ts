@@ -93,7 +93,10 @@ export type CountryCode =
   | 'RE'
   | 'GU'
   | 'MT'
-  | 'CY';
+  | 'CY'
+  | 'PY'
+  | 'BA'
+  | 'GE';
 
 export type ClueCategory =
   | 'bollards'
@@ -117,7 +120,8 @@ export type ScriptFamily =
   | 'Hangul'
   | 'Chinês'
   | 'Tailandês'
-  | 'Khmer';
+  | 'Khmer'
+  | 'Georgiano';
 
 export type RoadLineType =
   | 'borda-amarela'

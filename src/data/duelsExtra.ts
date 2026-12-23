@@ -3,14 +3,14 @@ import { Duel } from '../types/geo';
 export const EXTRA_DUELS: Duel[] = [
   {
     id: 'cone-sul',
-    title: 'Uruguai × Argentina × Chile',
-    subtitle: 'Cone Sul • Linhas, Carro e Placas',
+    title: 'Uruguai × Argentina × Chile × Paraguai',
+    subtitle: 'Cone Sul & Mercosul • Carro, Caminhonete, Linhas e Placas',
     badge: 'Clássico #11',
-    countries: ['UY', 'AR', 'CL'],
+    countries: ['UY', 'AR', 'CL', 'PY'],
     whyConfusing:
-      'Todos estão no extremo sul da América do Sul, falam espanhol, têm paisagens de pampa ou campos abertos muito semelhantes e sinalização parecida.',
+      'Vizinhos sul-americanos de língua espanhola, placas Mercosul em parte da frota e paisagens que se misturam entre pampa, campos agrícolas e interior.',
     quickRule:
-      'CARRO BRANCO + linhas 100% brancas (ou 100% amarelas) + fendas nos mastros → Chile. CARRO PRETO + ponto no meio da placa + chevron vermelho → Argentina. CARRO PRETO + linha central TRIPLA + poste tridente → Uruguai.',
+      'CAMINHONETE (pickup Gen 4) + terra vermelha + poste escada em espanhol → Paraguai. CARRO BRANCO + linhas 100% brancas + Andes a leste → Chile. CARRO PRETO + ponto no meio da placa → Argentina. CARRO PRETO + linha central TRIPLA + poste tridente → Uruguai.',
     comparisonRows: [
       {
         label: 'Linhas de Estrada',
@@ -19,6 +19,7 @@ export const EXTRA_DUELS: Duel[] = [
           UY: { text: 'Linha central TRIPLA (amarelo/branco)', highlight: true, svgId: 'road-latam' },
           AR: { text: 'Centro AMARELO + bordas brancas', svgId: 'road-latam' },
           CL: { text: 'TUDO BRANCO (ou tudo amarelo, nunca misto!)', highlight: true, svgId: 'road-au' },
+          PY: { text: 'Centro AMARELO + terra vermelha nas margens', svgId: 'road-latam' },
         },
       },
       {
@@ -28,14 +29,15 @@ export const EXTRA_DUELS: Duel[] = [
           UY: { text: 'Brancas limpas ou Mercosul (sem ponto)', svgId: 'plate-br' },
           AR: { text: 'PRETA com ponto claro no centro (ou Mercosul)', highlight: true, svgId: 'plate-ar' },
           CL: { text: 'Brancas limpas (4 letras + 2 números)', svgId: 'plate-nz' },
+          PY: { text: 'Mercosul ou branca c/ detalhe vermelho • Gs.', svgId: 'plate-br' },
         },
       },
       {
-        label: 'Google Car & Relevo',
+        label: 'Google Car & Postes',
         category: 'googleCar',
         values: {
           UY: {
-            text: 'Carro PRETO (Gen 3) • Campos verdes planos',
+            text: 'Carro PRETO (Gen 3) • Poste tridente',
             svgId: 'car-gen3',
             imageUrl: '/images/cars/car-ar-black.jpg',
             imageCaption: 'Borda do Google Car preto Gen 3 usado no Uruguai e na Argentina.',
@@ -47,23 +49,35 @@ export const EXTRA_DUELS: Duel[] = [
             imageCaption: 'Traseira do Google Car preto Gen 3 na Argentina.',
           },
           CL: { text: 'Carro BRANCO • Andes sempre a leste', highlight: true, svgId: 'car-gen4' },
+          PY: {
+            text: 'CAMINHONETE c/ stubby (Gen 4) + poste escada!',
+            highlight: true,
+            svgId: 'car-pickup',
+          },
         },
       },
     ],
     eliminatorClues: [
       {
+        id: 'py-pickup-redsoil',
+        label: 'Caminhonete (pickup) em Gen 4 + terra vermelha / poste escada + Espanhol ("Gs.")',
+        category: 'googleCar',
+        matches: ['PY'],
+        explanation: 'Pickup Gen 4 com antena curta em paisagem de terra vermelha falando espanhol crava o Paraguai.',
+      },
+      {
         id: 'cl-white-center',
         label: 'Linha central branca + Google Car branco',
         category: 'roadLines',
         matches: ['CL'],
-        explanation: 'Entre os três, o Chile usa linha central branca e carro branco.',
+        explanation: 'No grupo, o Chile usa linha central branca e carro branco.',
       },
       {
         id: 'aruy-black-car',
         label: 'Google Car preto ao olhar para baixo (Gen 3)',
         category: 'googleCar',
         matches: ['AR', 'UY'],
-        explanation: 'Elimina o Chile — sobra Argentina ou Uruguai.',
+        explanation: 'Elimina Chile e Paraguai — sobra Argentina ou Uruguai.',
       },
       {
         id: 'ar-dot-plate',
@@ -74,10 +88,10 @@ export const EXTRA_DUELS: Duel[] = [
       },
       {
         id: 'uy-clean-plate',
-        label: 'Placa branca limpa ou Mercosul sem ponto central + pastos verdes',
+        label: 'Placa branca limpa ou Mercosul sem ponto central + poste tridente',
         category: 'plates',
         matches: ['UY'],
-        explanation: 'Sem o ponto central argentino em campos verdes ondulados aponta para o Uruguai.',
+        explanation: 'Sem o ponto central argentino e com postes em tridente aponta para o Uruguai.',
       },
     ],
   },
@@ -412,22 +426,23 @@ export const EXTRA_DUELS: Duel[] = [
   },
   {
     id: 'balcas-ue',
-    title: 'Hungria × Romênia × Croácia × Eslovênia',
-    subtitle: 'Centro-Sul & Bálcãs UE • Acentos, Postes e Relevo',
+    title: 'Hungria × Romênia × Croácia × Eslovênia × Bósnia',
+    subtitle: 'Centro-Sul & Bálcãs • Acentos, Postes, Cirílico e Relevo',
     badge: 'Clássico #17',
-    countries: ['HU', 'RO', 'HR', 'SI'],
+    countries: ['HU', 'RO', 'HR', 'SI', 'BA'],
     whyConfusing:
-      'Todos usam alfabeto latino, fazem parte da União Europeia (faixa azul na placa) e compartilham arquitetura centro-europeia/balcânica.',
+      'Vizinhos centro-europeus e balcânicos com telhados cerâmicos laranjas, placas com faixa azul à esquerda e idiomas próximos.',
     quickRule:
-      'Letras "ő / ű" + "Utca" → Hungria. Postes vazados c/ BASE BRANCA + "ă, ș, ț" + "Strada" → Romênia. Letras "ć / đ" + Costa Dálmata → Croácia. Alpes verdes + č, š, ž (SEM ć/đ) + cidade amarela → Eslovênia.',
+      'Letras "ő / ű" + "Utca" → Hungria. Postes vazados c/ BASE BRANCA + "ă, ș, ț" → Romênia. Gen 4 em vales verdes + Cirílico/Latino + moeda "KM" (faixa BIH sem estrelas UE) → Bósnia. Letras "ć / đ" só em Latino + Costa Dálmata (UE) → Croácia. Alpes verdes + č, š, ž (SEM ć/đ) → Eslovênia.',
     comparisonRows: [
       {
         label: 'Idioma & Letras-Chave',
         values: {
           HU: { text: 'ő, ű (acento duplo!) • Utca / Út', highlight: true },
           RO: { text: 'ă, â, î, ș, ț • Strada (latim!)', highlight: true },
-          HR: { text: 'č, ć, đ, š, ž • Ulica / Trg', highlight: true },
+          HR: { text: 'č, ć, đ, š, ž (só Latino) • Ulica', highlight: true },
           SI: { text: 'č, š, ž (SEM ć/đ!) • Cesta / Ulica', highlight: true },
+          BA: { text: 'Latino + CIRÍLICO (norte/leste) • Moeda KM', highlight: true },
         },
       },
       {
@@ -447,12 +462,20 @@ export const EXTRA_DUELS: Duel[] = [
             imageUrl: '/images/poles/pole-ro-whitebase.jpg',
             imageCaption: 'Postes vazados romenos com a base caiada de branco.',
           },
-          HR: { text: 'Postes simples + pedra branca no litoral' },
-          SI: { text: 'Alpes verdes + placas de cidade AMARELAS' },
+          HR: { text: 'Postes simples + placa UE ("HR") + litoral rochoso' },
+          SI: { text: 'Alpes verdes + placas de cidade AMARELAS + UE ("SLO")' },
+          BA: { text: 'Vales de rios verdes + placa "BIH" (sem estrelas UE)', highlight: true },
         },
       },
     ],
     eliminatorClues: [
+      {
+        id: 'ba-bih-cyrillic',
+        label: 'Gen 4 nítida em vales montanhosos + Cirílico/Latino ou preços em "KM" (sem estrelas UE)',
+        category: 'signs',
+        matches: ['BA'],
+        explanation: 'Mistura de Latino e Cirílico em Gen 4 nítida com faixa azul BIH entrega a Bósnia e Herzegovina.',
+      },
       {
         id: 'hu-double-acute',
         label: 'Letras ő ou ű (dois tracinhos agudos) ou palavra "Utca"',
@@ -469,10 +492,10 @@ export const EXTRA_DUELS: Duel[] = [
       },
       {
         id: 'hr-cdj',
-        label: 'Letras ć ou đ em idioma eslavo latino',
+        label: 'Letras ć ou đ apenas em alfabeto latino + placa com estrelas da UE',
         category: 'signs',
         matches: ['HR'],
-        explanation: 'Separa a Croácia da Eslovênia (que não usa ć nem đ).',
+        explanation: 'Separa a Croácia da Eslovênia (sem ć/đ) e da Bósnia (fora da UE).',
       },
       {
         id: 'si-cesta-alps',

@@ -179,8 +179,8 @@ export const DIAGNOSTIC_CHARS: DiagnosticChar[] = [
     id: 'char-hr-chars',
     char: 'ć / đ',
     group: 'Europa Central & DACH',
-    countries: ['HR', 'ME', 'PL'],
-    note: 'Em idioma eslavo dos Bálcãs sem cirílico, ć e đ separam Croácia/Montenegro da Eslovênia.',
+    countries: ['HR', 'BA', 'ME', 'PL'],
+    note: 'Em idioma eslavo dos Bálcãs, ć e đ aparecem em Croácia, Bósnia e Montenegro (Eslovênia não usa!).',
   },
 
   // Europa Ocidental & LatAm
@@ -202,7 +202,7 @@ export const DIAGNOSTIC_CHARS: DiagnosticChar[] = [
     id: 'char-ntilde',
     char: 'ñ',
     group: 'Europa Ocidental & LatAm',
-    countries: ['ES', 'CO', 'MX', 'UY', 'AR', 'CL', 'PE', 'EC', 'BO', 'GT', 'CR', 'PA', 'DO', 'PR'],
+    countries: ['ES', 'CO', 'MX', 'UY', 'AR', 'CL', 'PY', 'PE', 'EC', 'BO', 'GT', 'CR', 'PA', 'DO', 'PR'],
     note: 'Assinatura universal do Espanhol (Espanha, América Latina e Caribe hispânico).',
   },
   {
@@ -260,8 +260,8 @@ export const DIAGNOSTIC_CHARS: DiagnosticChar[] = [
     id: 'char-dj',
     char: 'ђ / ћ',
     group: 'Cirílico',
-    countries: ['RS'],
-    note: 'Exclusivas do cirílico sérvio!',
+    countries: ['RS', 'BA'],
+    note: 'Exclusivas do cirílico sérvio (Sérvia e Republika Srpska na Bósnia)!',
   },
   {
     id: 'char-lj',
@@ -438,6 +438,19 @@ export const NON_LATIN_SCRIPTS: NonLatinScriptCard[] = [
     clues: [
       'Praticamente sem linhas retas — só curvas redondas.',
       'Quase sempre aparece junto com Tâmil e Inglês ("Mawatha").',
+    ],
+  },
+  {
+    id: 'georgian',
+    name: 'Georgiano / Mkhedruli (Geórgia)',
+    countries: ['GE'],
+    duelId: 'oriente-medio-eurasia',
+    sample: 'საქართველო • თბილისი • ა ბ გ ქ ღ',
+    rule3s: 'Letras redondas com ganchos e voltas que lembram pequenos corações/macarrãozinho — exclusivo da Geórgia!',
+    clues: [
+      'Não tem letras maiúsculas nem barra horizontal ligando o topo (separa de escritas indianas).',
+      'Aparece junto com inglês nas placas azuis/verdes e canos de gás amarelos nas ruas.',
+      'Placas de carro brancas com faixa azul "GE" à esquerda.',
     ],
   },
 ];

@@ -7,6 +7,7 @@ import { AFRICA_COUNTRIES } from './countriesAfrica';
 import { ASIA_MORE_COUNTRIES } from './countriesAsiaMore';
 import { GLOBAL_REST_COUNTRIES } from './countriesGlobalRest';
 import { ISLANDS_MORE_COUNTRIES } from './countriesIslandsMore';
+import { NEW_2026_COUNTRIES } from './countriesNew2026';
 
 const BASE_COUNTRIES: Country[] = [
   // ==================== DUELO 1: ZA x AU x NZ ====================
@@ -1145,6 +1146,7 @@ const RAW_COUNTRIES: Country[] = [
   ...ASIA_MORE_COUNTRIES,
   ...GLOBAL_REST_COUNTRIES,
   ...ISLANDS_MORE_COUNTRIES,
+  ...NEW_2026_COUNTRIES,
 ];
 
 export const COUNTRIES: Country[] = RAW_COUNTRIES.map((c) => ({

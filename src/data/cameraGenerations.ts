@@ -154,6 +154,7 @@ export const COUNTRY_CAMERA_GENERATIONS: Record<CountryCode, CameraGenerationId[
   PE: ['gen3', 'gen4', 'shitcam'],
   EC: ['gen3', 'gen4', 'shitcam'],
   BO: ['gen3'],
+  PY: ['gen4'],
 
   // América do Norte, Central & Caribe
   US: ['gen1', 'gen2', 'gen3', 'gen4'],
@@ -206,6 +207,7 @@ export const COUNTRY_CAMERA_GENERATIONS: Record<CountryCode, CameraGenerationId[
   MK: ['gen3'],
   MT: ['gen3'],
   CY: ['gen4', 'shitcam'],
+  BA: ['gen4'],
 
   // Ásia, Oriente Médio & Índico
   JP: ['gen1', 'gen2', 'gen3', 'gen4'],
@@ -232,4 +234,5 @@ export const COUNTRY_CAMERA_GENERATIONS: Record<CountryCode, CameraGenerationId[
   OM: ['gen4'],
   QA: ['gen4'],
   RE: ['gen3'],
+  GE: ['gen4', 'shitcam'],
 };

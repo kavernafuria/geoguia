@@ -847,6 +847,24 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://geoguia.kaversgames.com.br/?tab=countries&amp;pais=PY</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://geoguia.kaversgames.com.br/?tab=countries&amp;pais=BA</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://geoguia.kaversgames.com.br/?tab=countries&amp;pais=GE</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://geoguia.kaversgames.com.br/?tab=maps&amp;sub=brazil&amp;uf=ac</loc>
     <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
