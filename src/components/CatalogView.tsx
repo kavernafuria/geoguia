@@ -1,9 +1,10 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { ArrowLeft, ArrowUpRight, Layers, MapPin, Search, Trees } from 'lucide-react';
+import { CAMERA_GEN_BY_ID } from '../data/cameraGenerations';
 import { COUNTRIES, COUNTRIES_BY_CODE } from '../data/countries';
 import { DUELS } from '../data/duels';
 import { VEGETATION_DUELS, VEGETATION_ITEMS } from '../data/vegetation';
-import { CLUE_CATEGORIES, ClueCategory, CountryCode } from '../types/geo';
+import { CameraGenerationId, CLUE_CATEGORIES, ClueCategory, CountryCode } from '../types/geo';
 import { VisualClueSvg } from './VisualClueSvg';
 import { VegetationView } from './VegetationView';
 import { CountryAutocomplete } from './CountryAutocomplete';
@@ -18,6 +19,7 @@ interface CatalogViewProps {
   onSubTabChange?: (tab: CatalogSubTab) => void;
   onOpenCountry: (code: CountryCode) => void;
   onOpenDuel: (duelId: string) => void;
+  onOpenGenerationMap?: (gen: CameraGenerationId) => void;
   onOpenBrazilMap: () => void;
 }
 
@@ -29,6 +31,7 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
   onSubTabChange,
   onOpenCountry,
   onOpenDuel,
+  onOpenGenerationMap,
   onOpenBrazilMap,
 }) => {
   const [internalSubTab, setInternalSubTab] = useState<CatalogSubTab>(subTab);
@@ -269,7 +272,30 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
               />
             </div>
 
-            <div className="px-5 py-3 border-t border-[#171513]/20 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs bg-[#FAF7F0]">
+            <div className="px-5 py-3 border-t border-[#171513]/20 flex flex-wrap items-center gap-x-6 gap-y-2.5 text-xs bg-[#FAF7F0]">
+              {selectedCountry.cameraGenerations &&
+                selectedCountry.cameraGenerations.length > 0 && (
+                  <div className="flex flex-wrap items-center gap-1.5">
+                    <span className="font-mono font-bold uppercase text-[#6E675B]">
+                      Gerações de Câmera:
+                    </span>
+                    {selectedCountry.cameraGenerations.map((genId) => {
+                      const g = CAMERA_GEN_BY_ID[genId];
+                      return (
+                        <button
+                          key={genId}
+                          type="button"
+                          onClick={() => onOpenGenerationMap?.(genId)}
+                          title={`Filtrar países com ${g.shortLabel} no Mapa-Múndi`}
+                          className={`font-mono text-[11px] font-bold uppercase px-2 py-0.5 border border-[#171513] cursor-pointer hover:opacity-85 transition ${g.badgeBg}`}
+                        >
+                          {g.shortLabel}
+                        </button>
+                      );
+                    })}
+                  </div>
+                )}
+
               <div className="flex flex-wrap items-center gap-1.5">
                 <span className="font-mono font-bold uppercase text-[#6E675B]">
                   Palavras de rua:
@@ -600,9 +626,26 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
                             </div>
                           </div>
                         </button>
-                        <span className="font-mono text-[11px] font-bold px-1.5 py-0.5 bg-[#EAE3D2] border border-[#171513]/30 text-[#171513]">
-                          {country.domain}
-                        </span>
+                        <div className="flex flex-col items-end gap-1 shrink-0">
+                          <span className="font-mono text-[11px] font-bold px-1.5 py-0.5 bg-[#EAE3D2] border border-[#171513]/30 text-[#171513]">
+                            {country.domain}
+                          </span>
+                          {country.cameraGenerations && (
+                            <div className="flex items-center gap-0.5">
+                              {country.cameraGenerations.map((genId) => {
+                                const g = CAMERA_GEN_BY_ID[genId];
+                                return (
+                                  <span
+                                    key={genId}
+                                    className={`font-mono text-[8px] font-bold uppercase px-1 py-0.2 border border-[#171513]/50 ${g.badgeBg}`}
+                                  >
+                                    {g.shortLabel}
+                                  </span>
+                                );
+                              })}
+                            </div>
+                          )}
+                        </div>
                       </div>
 
                       {/* Technical Diagram */}

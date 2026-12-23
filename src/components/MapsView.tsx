@@ -4,6 +4,7 @@ import { geoNaturalEarth1, geoPath } from 'd3-geo';
 import { feature } from 'topojson-client';
 import worldTopology from 'world-atlas/countries-110m.json';
 import brazilMap from '@svg-maps/brazil';
+import { CAMERA_GEN_BY_ID, CAMERA_GENERATIONS } from '../data/cameraGenerations';
 import { COUNTRIES, COUNTRIES_BY_CODE, COUNTRIES_BY_ISO_NUMERIC } from '../data/countries';
 import {
   BRAZIL_STATES,
@@ -19,19 +20,21 @@ import {
   DDD_FAMILY_BY_PREFIX,
   DddFamilyPrefix,
 } from '../data/brazilDdds';
-import { Country, CountryCode } from '../types/geo';
+import { CameraGenerationId, Country, CountryCode } from '../types/geo';
 import { BrazilDddTrainer } from './BrazilDddTrainer';
 import { CountryAutocomplete } from './CountryAutocomplete';
 import { CountryFlag } from './CountryFlag';
 import { normalizeText } from '../utils/text';
 
 export type MapsSubTab = 'world' | 'brazil';
-type WorldLayer = 'catalog' | 'driving' | 'roadLines' | 'hemisphere' | 'script';
+type WorldLayer = 'catalog' | 'generations' | 'driving' | 'roadLines' | 'hemisphere' | 'script';
+type GenerationFilter = 'all' | CameraGenerationId | 'gen3_only';
 type BrazilColorMode = 'ddd' | 'region' | 'biome';
 
 interface MapsViewProps {
   subTab?: MapsSubTab;
   onSubTabChange?: (tab: MapsSubTab) => void;
+  initialGeneration?: CameraGenerationId | 'all' | null;
   initialBrazilUf?: string | null;
   initialDdd?: string | null;
   onOpenCountry: (code: CountryCode) => void;
@@ -174,12 +177,16 @@ function clampPan(pan: { x: number; y: number }, zoom: number, w: number, h: num
 export const MapsView: React.FC<MapsViewProps> = ({
   subTab = 'world',
   onSubTabChange,
+  initialGeneration,
   initialBrazilUf,
   initialDdd,
   onOpenCountry,
 }) => {
   const [internalSubTab, setInternalSubTab] = useState<MapsSubTab>(subTab);
-  const [layer, setLayer] = useState<WorldLayer>('catalog');
+  const [layer, setLayer] = useState<WorldLayer>(initialGeneration ? 'generations' : 'catalog');
+  const [genFilter, setGenFilter] = useState<GenerationFilter>(
+    initialGeneration && initialGeneration !== 'all' ? initialGeneration : 'all'
+  );
   const [selectedMapCountryCode, setSelectedMapCountryCode] = useState<CountryCode | null>(null);
   const [hoveredCountry, setHoveredCountry] = useState<Country | null>(null);
   const [hoveredName, setHoveredName] = useState<string | null>(null);
@@ -220,6 +227,15 @@ export const MapsView: React.FC<MapsViewProps> = ({
   useEffect(() => {
     setInternalSubTab(subTab);
   }, [subTab]);
+
+  useEffect(() => {
+    if (initialGeneration) {
+      setInternalSubTab('world');
+      setLayer('generations');
+      setSelectedMapCountryCode(null);
+      setGenFilter(initialGeneration);
+    }
+  }, [initialGeneration]);
 
   useEffect(() => {
     if (initialDdd && BRAZIL_DDDS_BY_CODE[initialDdd]) {
@@ -401,6 +417,29 @@ export const MapsView: React.FC<MapsViewProps> = ({
     return `${cx - w / 2} ${cy - h / 2} ${w} ${h}`;
   };
 
+  const countryMatchesGenFilter = (country: Country | undefined, filter: GenerationFilter) => {
+    if (!country || !country.cameraGenerations) return false;
+    const gens = country.cameraGenerations;
+    if (filter === 'all') return gens.length > 0;
+    if (filter === 'gen3_only') {
+      return gens.includes('gen3') && !gens.includes('gen4');
+    }
+    return gens.includes(filter);
+  };
+
+  const genCounts = useMemo(() => {
+    return {
+      gen4: COUNTRIES.filter((c) => c.cameraGenerations?.includes('gen4')).length,
+      gen3: COUNTRIES.filter((c) => c.cameraGenerations?.includes('gen3')).length,
+      gen3_only: COUNTRIES.filter(
+        (c) => c.cameraGenerations?.includes('gen3') && !c.cameraGenerations?.includes('gen4')
+      ).length,
+      gen2: COUNTRIES.filter((c) => c.cameraGenerations?.includes('gen2')).length,
+      shitcam: COUNTRIES.filter((c) => c.cameraGenerations?.includes('shitcam')).length,
+      gen1: COUNTRIES.filter((c) => c.cameraGenerations?.includes('gen1')).length,
+    };
+  }, []);
+
   const getCountryFill = (isoNum: string, country?: Country) => {
     if (selectedMapCountryCode) {
       return country?.code === selectedMapCountryCode ? '#0B5D3B' : '#E8E2D2';
@@ -408,6 +447,21 @@ export const MapsView: React.FC<MapsViewProps> = ({
     switch (layer) {
       case 'catalog':
         return country ? '#0B5D3B' : '#E5DEC9';
+      case 'generations': {
+        if (!country || !country.cameraGenerations) return '#E8E2D2';
+        const gens = country.cameraGenerations;
+        if (genFilter === 'all') {
+          if (gens.includes('shitcam')) return '#C82323';
+          if (gens.includes('gen2')) return '#D97706';
+          if (gens.includes('gen4')) return '#1D4ED8';
+          return '#0B5D3B';
+        }
+        if (genFilter === 'gen3_only') {
+          return gens.includes('gen3') && !gens.includes('gen4') ? '#0F766E' : '#E8E2D2';
+        }
+        if (!gens.includes(genFilter)) return '#E8E2D2';
+        return CAMERA_GEN_BY_ID[genFilter].color;
+      }
       case 'driving': {
         if (country) {
           return country.drivingSide === 'Esquerda' ? '#C82323' : '#0B5D3B';
@@ -578,6 +632,7 @@ export const MapsView: React.FC<MapsViewProps> = ({
             {(
               [
                 { id: 'catalog', label: `Catalogados (${COUNTRIES.length})` },
+                { id: 'generations', label: 'Gerações de Câmera' },
                 { id: 'driving', label: 'Mão de Direção' },
                 { id: 'roadLines', label: 'Linhas de Estrada' },
                 { id: 'hemisphere', label: 'Hemisfério / Sol' },
@@ -602,6 +657,85 @@ export const MapsView: React.FC<MapsViewProps> = ({
               </button>
             ))}
           </div>
+
+          {/* Camera Generations Sub-Filter Bar */}
+          {layer === 'generations' && !selectedMapCountryCode && (
+            <div className="bg-[#FAF7F0] border-2 border-[#171513] p-3.5 space-y-2.5 shadow-[3px_3px_0px_#171513]">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#0B5D3B]">
+                  FILTRAR PAÍSES POR GERAÇÃO DE CÂMERA
+                </span>
+                <span className="font-mono text-[10px] uppercase text-[#6E675B]">
+                  SELECIONE UMA GERAÇÃO PARA COLORIR SOMENTE OS PAÍSES QUE A POSSUEM
+                </span>
+              </div>
+
+              <div className="flex flex-wrap gap-1.5">
+                {(
+                  [
+                    { id: 'all', label: 'Panorama Geral', activeBg: 'bg-[#171513] text-[#F4C430]' },
+                    {
+                      id: 'gen4',
+                      label: `Gen 4 (${genCounts.gen4})`,
+                      activeBg: 'bg-[#1D4ED8] text-white',
+                    },
+                    {
+                      id: 'gen3',
+                      label: `Gen 3 (${genCounts.gen3})`,
+                      activeBg: 'bg-[#0B5D3B] text-white',
+                    },
+                    {
+                      id: 'gen3_only',
+                      label: `Só Gen 3 • Sem Gen 4! (${genCounts.gen3_only})`,
+                      activeBg: 'bg-[#0F766E] text-white',
+                    },
+                    {
+                      id: 'gen2',
+                      label: `Gen 2 (${genCounts.gen2})`,
+                      activeBg: 'bg-[#D97706] text-white',
+                    },
+                    {
+                      id: 'shitcam',
+                      label: `Shitcam (${genCounts.shitcam})`,
+                      activeBg: 'bg-[#C82323] text-white',
+                    },
+                    {
+                      id: 'gen1',
+                      label: `Gen 1 Rara (${genCounts.gen1})`,
+                      activeBg: 'bg-[#6D28D9] text-white',
+                    },
+                  ] as const
+                ).map((btn) => {
+                  const active = genFilter === btn.id;
+                  return (
+                    <button
+                      key={btn.id}
+                      type="button"
+                      onClick={() => setGenFilter(btn.id)}
+                      className={`px-2.5 py-1.5 border border-[#171513] font-mono text-xs font-bold uppercase cursor-pointer transition ${
+                        active
+                          ? `${btn.activeBg} shadow-[2px_2px_0px_#171513]`
+                          : 'bg-[#F3EFE6] text-[#171513] hover:bg-[#EAE3D2]'
+                      }`}
+                    >
+                      {btn.label}
+                    </button>
+                  );
+                })}
+              </div>
+
+              {genFilter !== 'all' && (
+                <div className="p-2.5 bg-[#F4C430]/35 border border-[#171513]/40 text-xs text-[#171513] flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                  <span>
+                    <strong className="font-mono uppercase">Dica Eliminatória: </strong>
+                    {genFilter === 'gen3_only'
+                      ? 'Estes países NÃO têm cobertura oficial em Gen 4! Se a imagem estiver em Gen 4 super nítida (ou caminhonete moderna), descarte todos eles imediatamente.'
+                      : CAMERA_GENERATIONS.find((g) => g.id === genFilter)?.killerRule}
+                  </span>
+                </div>
+              )}
+            </div>
+          )}
 
           {/* Regional Quick-Focus & Zoom Toolbar */}
           <div className="bg-[#FAF7F0] border-2 border-[#171513] px-3 sm:px-3.5 py-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
@@ -682,6 +816,18 @@ export const MapsView: React.FC<MapsViewProps> = ({
                             <span className="font-mono text-[11px] text-[#0B5D3B] font-bold">
                               Mão {inspectedCountry.drivingSide}
                             </span>
+                            {inspectedCountry.cameraGenerations &&
+                              inspectedCountry.cameraGenerations.map((gId) => {
+                                const g = CAMERA_GEN_BY_ID[gId];
+                                return (
+                                  <span
+                                    key={gId}
+                                    className={`font-mono text-[10px] font-bold uppercase px-1.5 py-0.2 border border-[#171513] ${g.badgeBg}`}
+                                  >
+                                    {g.shortLabel}
+                                  </span>
+                                );
+                              })}
                           </div>
                           <p className="text-xs text-[#433E36] truncate max-w-2xl">
                             {inspectedCountry.goldenTip}
@@ -827,6 +973,14 @@ export const MapsView: React.FC<MapsViewProps> = ({
                   if (selectedMapCountryCode && !isSelectedTarget) {
                     return null;
                   }
+                  if (
+                    !selectedMapCountryCode &&
+                    layer === 'generations' &&
+                    genFilter !== 'all' &&
+                    !countryMatchesGenFilter(m.country, genFilter)
+                  ) {
+                    return null;
+                  }
                   const isHovered = hoveredCountry?.code === m.code;
                   const r = (isSelectedTarget ? 7.5 : isHovered ? 6 : 4.5) / worldZoom;
                   return (
@@ -932,6 +1086,31 @@ export const MapsView: React.FC<MapsViewProps> = ({
                     <>
                       <LegendItem color="#0B5D3B" label="Catalogado no GeoGuia (clique abre guia)" />
                       <LegendItem color="#E5DEC9" label="Ainda não catalogado" />
+                    </>
+                  )}
+                  {layer === 'generations' && genFilter === 'all' && (
+                    <>
+                      <LegendItem color="#C82323" label="Possui Shitcam (IN, NG, KH, EC, PE, LK, BD...)" />
+                      <LegendItem color="#D97706" label="Possui Gen 2 (ZA, AU, BR, US, CA, EU Ocidental, JP...)" />
+                      <LegendItem color="#1D4ED8" label="Possui Gen 4 (sem Gen 2 / Shitcam)" />
+                      <LegendItem color="#0B5D3B" label="Apenas Gen 3 Clássica (BO, UA, GH, KG, BW, FO...)" />
+                    </>
+                  )}
+                  {layer === 'generations' && genFilter !== 'all' && (
+                    <>
+                      <LegendItem
+                        color={
+                          genFilter === 'gen3_only'
+                            ? '#0F766E'
+                            : CAMERA_GEN_BY_ID[genFilter].color
+                        }
+                        label={
+                          genFilter === 'gen3_only'
+                            ? `Países SÓ com Gen 3 / Sem Gen 4 (${genCounts.gen3_only} países)`
+                            : `Países com ${CAMERA_GEN_BY_ID[genFilter].shortLabel} (${genCounts[genFilter]} países)`
+                        }
+                      />
+                      <LegendItem color="#E8E2D2" label="Sem essa geração (ou não catalogado)" />
                     </>
                   )}
                   {layer === 'driving' && (

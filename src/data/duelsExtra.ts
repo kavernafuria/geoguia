@@ -96,8 +96,19 @@ export const EXTRA_DUELS: Duel[] = [
         label: 'Mastros & Placas de Trânsito',
         category: 'signs',
         values: {
-          PE: { text: 'Mastro LISTRADO preto e branco + "Jr."', highlight: true, svgId: 'sign-pe' },
-          EC: { text: 'Mastro cinza comum + escudos "E-xx"', svgId: 'sign-co' },
+          PE: {
+            text: 'Mastro LISTRADO preto e branco + "Jr."',
+            highlight: true,
+            svgId: 'sign-pe',
+            imageUrl: '/images/poles/pole-pe-striped.jpg',
+            imageCaption: 'Mastro de placa pintado em listras pretas e brancas no Peru.',
+          },
+          EC: {
+            text: 'Poste cilíndrico / escada + escudos "E-xx"',
+            svgId: 'sign-co',
+            imageUrl: '/images/poles/pole-ec-concrete.jpg',
+            imageCaption: 'Postes equatorianos de concreto sem as listras do Peru.',
+          },
           BO: { text: 'Mastro comum + muros políticos pintados', svgId: 'sign-co' },
         },
       },
@@ -423,8 +434,19 @@ export const EXTRA_DUELS: Duel[] = [
         label: 'Postes & Infraestrutura',
         category: 'poles',
         values: {
-          HU: { text: 'Postes de concreto vazados', svgId: 'pole-pl' },
-          RO: { text: 'Postes vazados c/ BASE PINTADA DE BRANCO', highlight: true, svgId: 'pole-pl' },
+          HU: {
+            text: 'Postes de concreto vazados largos',
+            svgId: 'pole-pl',
+            imageUrl: '/images/poles/pole-hu-holey.jpg',
+            imageCaption: 'Poste de concreto vazado largo na Hungria.',
+          },
+          RO: {
+            text: 'Postes vazados c/ BASE PINTADA DE BRANCO',
+            highlight: true,
+            svgId: 'pole-pl',
+            imageUrl: '/images/poles/pole-ro-whitebase.jpg',
+            imageCaption: 'Postes vazados romenos com a base caiada de branco.',
+          },
           HR: { text: 'Postes simples + pedra branca no litoral' },
           SI: { text: 'Alpes verdes + placas de cidade AMARELAS' },
         },

@@ -63,10 +63,13 @@ export const ASIA_MORE_COUNTRIES: Country[] = [
         svgId: 'plate-za',
       },
       poles: {
-        title: 'Postes de concreto e ferro + fiação intensa',
-        summary: 'Cidades densas e rodovias com muitos anúncios pintados nos muros.',
+        title: 'Postes de concreto com suporte metálico em "V"',
+        summary: 'Poste reto de concreto claro com braços metálicos abertos em V ou tridente no topo.',
         tags: ['concreto', 'urbano'],
         svgId: 'pole-wood',
+        imageUrl: '/images/poles/pole-in-trident.jpg',
+        imageCaption: 'Poste indiano clássico de concreto com suporte superior em formato de V.',
+        imageCredit: 'Plonk It / Google Street View',
       },
       googleCar: {
         title: 'SHITCAM (grande borrão circular embaixo)',
@@ -214,10 +217,13 @@ export const ASIA_MORE_COUNTRIES: Country[] = [
         svgId: 'plate-gb',
       },
       poles: {
-        title: 'Postes de concreto + coqueiros e tuk-tuks vermelhos',
-        summary: 'Vegetação equatorial super densa e tuk-tuks vermelhos/verdes por toda parte.',
-        tags: ['coqueiros', 'tuk-tuk'],
+        title: 'Postes de concreto com furinhos ou vazados só embaixo',
+        summary: 'Postes quadrados com pequenos furos redondos ou aberturas apenas na metade inferior.',
+        tags: ['coqueiros', 'tuk-tuk', 'vazado'],
         svgId: 'pole-wood',
+        imageUrl: '/images/poles/pole-lk-concrete.jpg',
+        imageCaption: 'Postes típicos do Sri Lanka: furinhos circulares ou aberturas só na metade de baixo.',
+        imageCredit: 'Plonk It / Google Street View',
       },
       googleCar: {
         title: 'CARRO LISTRADO azul/branco/vermelho (Gen 3)',

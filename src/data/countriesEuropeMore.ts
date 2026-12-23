@@ -633,10 +633,13 @@ export const EUROPE_MORE_COUNTRIES: Country[] = [
         svgId: 'plate-be',
       },
       poles: {
-        title: 'Postes de concreto e iluminação contínua em rodovias',
-        summary: 'Muitas casas de tijolo vermelho/marrom enfileiradas direto na calçada.',
+        title: 'Postes de concreto estilo "waffle" e iluminação em rodovias',
+        summary: 'Postes com retângulos rebaixados semelhantes aos franceses e casas de tijolo escuro.',
         tags: ['tijolo', 'iluminação'],
         svgId: 'pole-wood',
+        imageUrl: '/images/poles/pole-fr-waffle.jpg',
+        imageCaption: 'Postes de concreto com gomos rebaixados comuns na Bélgica e na França.',
+        imageCredit: 'Plonk It / Google Street View',
       },
       googleCar: {
         title: 'Gen 4 predominante',
@@ -950,10 +953,13 @@ export const EUROPE_MORE_COUNTRIES: Country[] = [
         svgId: 'plate-eu',
       },
       poles: {
-        title: 'Postes de concreto vazados ("holey poles")',
-        summary: 'Postes retangulares com furos no meio em áreas urbanas e rurais.',
+        title: 'Postes de concreto vazados largos ("holey poles")',
+        summary: 'Postes retangulares largos com aberturas grandes no meio (sem a pintura branca romena).',
         tags: ['vazado', 'concreto'],
         svgId: 'pole-pl',
+        imageUrl: '/images/poles/pole-hu-holey.jpg',
+        imageCaption: 'Poste vazado largo húngaro e poste rural de madeira.',
+        imageCredit: 'Plonk It / Google Street View',
       },
       googleCar: {
         title: 'Gen 3 / Gen 4',
@@ -1030,10 +1036,13 @@ export const EUROPE_MORE_COUNTRIES: Country[] = [
         svgId: 'plate-eu',
       },
       poles: {
-        title: 'Postes vazados com BASE BRANCA',
-        summary: 'Postes furados com a parte de baixo pintada de branco.',
+        title: 'Postes vazados com BASE PINTADA DE BRANCO',
+        summary: 'Postes furados de concreto com a metade inferior caiada de branco (e etiqueta amarela).',
         tags: ['vazado', 'base branca'],
         svgId: 'pole-pl',
+        imageUrl: '/images/poles/pole-ro-whitebase.jpg',
+        imageCaption: 'Postes vazados romenos com a clássica pintura branca na parte inferior.',
+        imageCredit: 'Plonk It / Google Street View',
       },
       googleCar: {
         title: 'Gen 3 / Gen 4',

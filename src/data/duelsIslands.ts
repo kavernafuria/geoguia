@@ -211,7 +211,13 @@ export const ISLANDS_DUELS: Duel[] = [
             imageUrl: '/images/cars/car-jp-lowcam.jpg',
             imageCaption: 'Lowcam japonesa com para-choque branco largo e antena.',
           },
-          TW: { text: 'Poste c/ faixas amarelas e pretas ATÉ O CHÃO', highlight: true, svgId: 'pole-tw' },
+          TW: {
+            text: 'Poste c/ faixas amarelas e pretas ATÉ O CHÃO',
+            highlight: true,
+            svgId: 'pole-tw',
+            imageUrl: '/images/poles/pole-tw-stripes.jpg',
+            imageCaption: 'Faixas diagonais amarelas e pretas pintadas até a base em Taiwan.',
+          },
           PH: { text: 'Pista de concreto claro + postes c/ topo de aço', svgId: 'pole-wood' },
           ID: { text: 'Gen 4 / placas pretas 3 blocos + antenas', svgId: 'plate-id' },
           LK: {

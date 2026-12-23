@@ -1,6 +1,6 @@
 import React, { Suspense, lazy, useEffect, useState } from 'react';
 import { Search } from 'lucide-react';
-import { CLUE_CATEGORIES, ClueCategory, CountryCode } from './types/geo';
+import { CameraGenerationId, CLUE_CATEGORIES, ClueCategory, CountryCode } from './types/geo';
 import { HomeView } from './components/HomeView';
 import type { MapsSubTab } from './components/MapsView';
 import type { CatalogSubTab } from './components/CatalogView';
@@ -83,6 +83,7 @@ export function App() {
   const [catalogSubTab, setCatalogSubTab] = useState<CatalogSubTab>(initial.catalogSub);
   const [trainingSubTab, setTrainingSubTab] = useState<TrainingSubTab>(initial.trainingSub);
   const [mapsSubTab, setMapsSubTab] = useState<MapsSubTab>(initial.sub);
+  const [selectedMapGen, setSelectedMapGen] = useState<CameraGenerationId | 'all' | null>(null);
   const [selectedBrazilUf, setSelectedBrazilUf] = useState<string | null>(initial.uf);
   const [selectedBrazilDdd, setSelectedBrazilDdd] = useState<string | null>(initial.ddd);
   const [selectedScriptChar, setSelectedScriptChar] = useState<string | null>(initial.char);
@@ -293,6 +294,13 @@ export function App() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
+  const openWorldGenerationMap = (gen: CameraGenerationId | 'all' = 'all') => {
+    setMapsSubTab('world');
+    setSelectedMapGen(gen);
+    setActiveTab('maps');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
   const openScriptChar = (charId: string) => {
     setSelectedScriptChar(charId);
     setActiveTab('scripts');
@@ -461,15 +469,18 @@ export function App() {
               window.scrollTo({ top: 0, behavior: 'smooth' });
             }}
             onGoMaps={(subTab) => {
+              setSelectedMapGen(null);
               if (subTab) setMapsSubTab(subTab);
               setActiveTab('maps');
               window.scrollTo({ top: 0, behavior: 'smooth' });
             }}
+            onGoGenerationMap={(gen) => openWorldGenerationMap(gen || 'all')}
             onGoScripts={() => {
               setActiveTab('scripts');
               window.scrollTo({ top: 0, behavior: 'smooth' });
             }}
-            onGoCatalog={(subTab) => {
+            onGoCatalog={(subTab, cat) => {
+              if (cat) setCatalogCategory(cat);
               setCatalogSubTab(subTab || 'clues');
               setActiveTab('catalog');
               window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -499,6 +510,7 @@ export function App() {
             <MapsView
               subTab={mapsSubTab}
               onSubTabChange={setMapsSubTab}
+              initialGeneration={selectedMapGen}
               initialBrazilUf={selectedBrazilUf}
               initialDdd={selectedBrazilDdd}
               onOpenCountry={openCountry}
@@ -525,6 +537,7 @@ export function App() {
               onSubTabChange={setCatalogSubTab}
               onOpenCountry={openCountry}
               onOpenDuel={openDuel}
+              onOpenGenerationMap={openWorldGenerationMap}
               onOpenBrazilMap={() => {
                 setMapsSubTab('brazil');
                 setActiveTab('maps');
@@ -540,6 +553,7 @@ export function App() {
               selectedCountryCode={selectedCountryCode}
               onSelectCountry={setSelectedCountryCode}
               onOpenDuel={openDuel}
+              onOpenGenerationMap={openWorldGenerationMap}
             />
           </Suspense>
         )}

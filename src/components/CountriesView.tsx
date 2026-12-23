@@ -1,8 +1,9 @@
 import React, { useMemo, useState } from 'react';
 import { ArrowLeft, ArrowUpRight, Search } from 'lucide-react';
+import { CAMERA_GEN_BY_ID } from '../data/cameraGenerations';
 import { COUNTRIES, COUNTRIES_BY_CODE } from '../data/countries';
 import { DUELS } from '../data/duels';
-import { CLUE_CATEGORIES, CountryCode } from '../types/geo';
+import { CameraGenerationId, CLUE_CATEGORIES, CountryCode } from '../types/geo';
 import { VisualClueSvg } from './VisualClueSvg';
 import { CountryFlag } from './CountryFlag';
 import { normalizeText } from '../utils/text';
@@ -11,12 +12,14 @@ interface CountriesViewProps {
   selectedCountryCode: CountryCode | null;
   onSelectCountry: (code: CountryCode | null) => void;
   onOpenDuel: (duelId: string) => void;
+  onOpenGenerationMap?: (gen: CameraGenerationId) => void;
 }
 
 export const CountriesView: React.FC<CountriesViewProps> = ({
   selectedCountryCode,
   onSelectCountry,
   onOpenDuel,
+  onOpenGenerationMap,
 }) => {
   const [search, setSearch] = useState('');
   const [continent, setContinent] = useState('Todos');
@@ -111,8 +114,30 @@ export const CountriesView: React.FC<CountriesViewProps> = ({
             <SpecCell label="Idiomas" value={country.languages.slice(0, 2).join(', ')} />
           </div>
 
-          {/* Street terms & characters */}
-          <div className="px-6 py-3.5 border-t border-[#171513]/20 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs bg-[#FAF7F0]">
+          {/* Street terms, characters & camera generations */}
+          <div className="px-6 py-3.5 border-t border-[#171513]/20 flex flex-wrap items-center gap-x-6 gap-y-2.5 text-xs bg-[#FAF7F0]">
+            {country.cameraGenerations && country.cameraGenerations.length > 0 && (
+              <div className="flex flex-wrap items-center gap-1.5">
+                <span className="font-mono font-bold uppercase text-[#6E675B]">
+                  Gerações de Câmera:
+                </span>
+                {country.cameraGenerations.map((genId) => {
+                  const g = CAMERA_GEN_BY_ID[genId];
+                  return (
+                    <button
+                      key={genId}
+                      type="button"
+                      onClick={() => onOpenGenerationMap?.(genId)}
+                      title={`Ver todos os países com ${g.shortLabel} no Mapa-Múndi`}
+                      className={`font-mono text-[11px] font-bold uppercase px-2 py-0.5 border border-[#171513] cursor-pointer hover:opacity-85 transition ${g.badgeBg}`}
+                    >
+                      {g.shortLabel}
+                    </button>
+                  );
+                })}
+              </div>
+            )}
+
             <div className="flex flex-wrap items-center gap-1.5">
               <span className="font-mono font-bold uppercase text-[#6E675B]">Palavras de rua:</span>
               {country.streetWords.map((w) => (
@@ -295,6 +320,22 @@ export const CountriesView: React.FC<CountriesViewProps> = ({
               <p className="text-xs text-[#433E36] leading-relaxed line-clamp-3">
                 {country.goldenTip}
               </p>
+
+              {country.cameraGenerations && country.cameraGenerations.length > 0 && (
+                <div className="flex flex-wrap items-center gap-1 pt-0.5">
+                  {country.cameraGenerations.map((genId) => {
+                    const g = CAMERA_GEN_BY_ID[genId];
+                    return (
+                      <span
+                        key={genId}
+                        className={`font-mono text-[9px] font-bold uppercase px-1.5 py-0.5 border border-[#171513]/60 ${g.badgeBg}`}
+                      >
+                        {g.shortLabel}
+                      </span>
+                    );
+                  })}
+                </div>
+              )}
             </div>
 
             <div className="px-5 py-2.5 bg-[#F3EFE6] border-t border-[#171513]/20 flex items-center justify-between font-mono text-[11px] text-[#5D574C]">

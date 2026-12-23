@@ -1,4 +1,5 @@
 import { Country } from '../types/geo';
+import { COUNTRY_CAMERA_GENERATIONS } from './cameraGenerations';
 import { EXTRA_COUNTRIES } from './countriesExtra';
 import { SOUTH_AMERICA_COUNTRIES } from './countriesSouthAmerica';
 import { EUROPE_MORE_COUNTRIES } from './countriesEuropeMore';
@@ -157,9 +158,12 @@ const BASE_COUNTRIES: Country[] = [
       },
       poles: {
         title: 'Postes Stobie (SA) e postes metálicos/madeira',
-        summary: 'Postes Stobie (aço + concreto) indicam South Australia; placas de rua brancas ou verdes.',
+        summary: 'Postes Stobie (duas vigas de aço recheadas com concreto) cravam South Australia.',
         tags: ['stobie', 'concreto', 'madeira'],
         svgId: 'pole-stobie',
+        imageUrl: '/images/poles/pole-au-stobie.jpg',
+        imageCaption: 'Clássico Stobie Pole (aço nas bordas e concreto no meio), exclusivo do estado de South Australia.',
+        imageCredit: 'Plonk It / Google Street View',
       },
       googleCar: {
         title: 'Gen 3 / Gen 4 (antena longa em áreas remotas)',
@@ -323,6 +327,9 @@ const BASE_COUNTRIES: Country[] = [
         summary: 'Postes de concreto retangulares com furos/degraus vazados são a assinatura visual do Brasil.',
         tags: ['escada', 'concreto vazado', 'costas pretas'],
         svgId: 'pole-br',
+        imageUrl: '/images/poles/pole-br-ladder.jpg',
+        imageCaption: 'Poste brasileiro de concreto vazado ("escada"), muitas vezes com a base pintada de branco.',
+        imageCredit: 'Plonk It / Google Street View',
       },
       googleCar: {
         title: 'Gen 3 / Gen 4 (antena curta em partes)',
@@ -399,10 +406,13 @@ const BASE_COUNTRIES: Country[] = [
         svgId: 'plate-co',
       },
       poles: {
-        title: 'Cruzeta metálica + postes cilíndricos',
-        summary: 'Além da cruzeta atrás das placas, postes cilíndricos de concreto com suportes metálicos são muito comuns.',
+        title: 'Cruzeta metálica atrás da placa ("Colombian Cross")',
+        summary: 'Suporte em cruz atrás das placas de trânsito e postes cilíndricos de concreto.',
         tags: ['cruzeta', 'concreto'],
         svgId: 'pole-co',
+        imageUrl: '/images/poles/pole-co-cross.jpg',
+        imageCaption: 'A famosa "Colombian Cross": cruzeta metálica no verso das placas rodoviárias da Colômbia.',
+        imageCredit: 'Plonk It / Google Street View',
       },
       googleCar: {
         title: 'Antena curta (stubby) em Gen 3',
@@ -486,6 +496,9 @@ const BASE_COUNTRIES: Country[] = [
         summary: 'Postes de concreto de 8 faces (octogonais) são uma das marcas mais confiáveis do México.',
         tags: ['octogonal', 'concreto'],
         svgId: 'pole-mx',
+        imageUrl: '/images/poles/pole-mx-octo.jpg',
+        imageCaption: 'Poste de concreto octogonal (8 lados planos), onipresente nas cidades e estradas do México.',
+        imageCredit: 'Plonk It / Google Street View',
       },
       googleCar: {
         title: 'Gen 3 / Gen 4 (antena curta em Gen 3)',
@@ -560,9 +573,12 @@ const BASE_COUNTRIES: Country[] = [
       },
       poles: {
         title: 'Postes de madeira com transformadores cilíndricos',
-        summary: 'Postes de madeira escuros muito comuns; placas de rua geralmente verdes.',
+        summary: 'Postes de madeira escuros com cruzeta e transformador cilíndrico tipo "lata" pendurado.',
         tags: ['madeira', 'placa verde'],
         svgId: 'pole-wood',
+        imageUrl: '/images/poles/pole-us-wood.jpg',
+        imageCaption: 'Poste de madeira americano com cruzeta superior e transformador cilíndrico cinza.',
+        imageCredit: 'Plonk It / Google Street View',
       },
       googleCar: {
         title: 'Gen 4 predominante',
@@ -635,9 +651,12 @@ const BASE_COUNTRIES: Country[] = [
       },
       poles: {
         title: 'Postes de madeira + vegetação de coníferas',
-        summary: 'Postes de madeira semelhantes aos EUA, cercados por pinheiros/abetos e bétulas brancas.',
+        summary: 'Postes de madeira com cruzeta e transformador cilíndrico semelhantes aos dos EUA.',
         tags: ['madeira', 'pinheiros'],
         svgId: 'pole-wood',
+        imageUrl: '/images/poles/pole-us-wood.jpg',
+        imageCaption: 'Postes de madeira norte-americanos com cruzeta e transformador cilíndrico.',
+        imageCredit: 'Plonk It / Google Street View',
       },
       googleCar: {
         title: 'Gen 3 / Gen 4',
@@ -948,9 +967,12 @@ const BASE_COUNTRIES: Country[] = [
       },
       poles: {
         title: 'Postes de concreto vazados ("holey poles")',
-        summary: 'Postes de concreto furados de cima a baixo (às vezes em formato A) são onipresentes.',
+        summary: 'Postes de concreto furados de cima a baixo (às vezes duplos em formato "A") são onipresentes.',
         tags: ['vazado', 'concreto'],
         svgId: 'pole-pl',
+        imageUrl: '/images/poles/pole-pl-holey.jpg',
+        imageCaption: 'Clássicos "holey poles" poloneses (simples e em formato "A") sem a base branca romena.',
+        imageCredit: 'Plonk It / Google Street View',
       },
       googleCar: {
         title: 'Gen 3 / Gen 4',
@@ -1114,7 +1136,7 @@ const BASE_COUNTRIES: Country[] = [
   },
 ];
 
-export const COUNTRIES: Country[] = [
+const RAW_COUNTRIES: Country[] = [
   ...BASE_COUNTRIES,
   ...EXTRA_COUNTRIES,
   ...SOUTH_AMERICA_COUNTRIES,
@@ -1124,6 +1146,11 @@ export const COUNTRIES: Country[] = [
   ...GLOBAL_REST_COUNTRIES,
   ...ISLANDS_MORE_COUNTRIES,
 ];
+
+export const COUNTRIES: Country[] = RAW_COUNTRIES.map((c) => ({
+  ...c,
+  cameraGenerations: c.cameraGenerations ?? COUNTRY_CAMERA_GENERATIONS[c.code],
+}));
 
 export const COUNTRIES_BY_CODE = Object.fromEntries(
   COUNTRIES.map((c) => [c.code, c])

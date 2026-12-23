@@ -153,9 +153,27 @@ const BASE_DUELS: Duel[] = [
         label: 'Postes e Verso das Placas',
         category: 'poles',
         values: {
-          BR: { text: 'Poste "escada" vazado + COSTAS PRETAS', highlight: true, svgId: 'pole-br' },
-          CO: { text: 'CRUZETA metálica atrás das placas', highlight: true, svgId: 'pole-co' },
-          MX: { text: 'Poste de concreto OCTOGONAL', highlight: true, svgId: 'pole-mx' },
+          BR: {
+            text: 'Poste "escada" vazado + COSTAS PRETAS',
+            highlight: true,
+            svgId: 'pole-br',
+            imageUrl: '/images/poles/pole-br-ladder.jpg',
+            imageCaption: 'Poste brasileiro de concreto vazado ("escada").',
+          },
+          CO: {
+            text: 'CRUZETA metálica atrás das placas',
+            highlight: true,
+            svgId: 'pole-co',
+            imageUrl: '/images/poles/pole-co-cross.jpg',
+            imageCaption: 'Cruzeta metálica ("Colombian Cross") atrás da placa na Colômbia.',
+          },
+          MX: {
+            text: 'Poste de concreto OCTOGONAL',
+            highlight: true,
+            svgId: 'pole-mx',
+            imageUrl: '/images/poles/pole-mx-octo.jpg',
+            imageCaption: 'Poste octogonal (8 faces) típico do México.',
+          },
         },
       },
       {
@@ -514,9 +532,25 @@ const BASE_DUELS: Duel[] = [
         label: 'Postes de Energia',
         category: 'poles',
         values: {
-          JP: { text: 'Placas verticais amarelas/pretas' },
-          KR: { text: 'Faixas horizontais pretas/amarelas' },
-          TW: { text: 'Faixas DIAGONAIS até o chão!', highlight: true, svgId: 'pole-tw' },
+          JP: {
+            text: 'Placas verticais amarelas/pretas',
+            svgId: 'pole-wood',
+            imageUrl: '/images/poles/pole-jp-vertical.jpg',
+            imageCaption: 'Placas refletivas verticais e pinos laterais nos postes do Japão.',
+          },
+          KR: {
+            text: 'Faixas diagonais ACIMA da base',
+            svgId: 'pole-wood',
+            imageUrl: '/images/poles/pole-kr-diagonal.jpg',
+            imageCaption: 'Faixa amarela/preta sul-coreana parando acima do chão.',
+          },
+          TW: {
+            text: 'Faixas DIAGONAIS até o chão!',
+            highlight: true,
+            svgId: 'pole-tw',
+            imageUrl: '/images/poles/pole-tw-stripes.jpg',
+            imageCaption: 'Pintura diagonal amarela e preta descendo até encostar no chão em Taiwan.',
+          },
         },
       },
       {
@@ -623,9 +657,21 @@ const BASE_DUELS: Duel[] = [
         label: 'Postes de Energia',
         category: 'poles',
         values: {
-          TH: { text: 'QUADRADOS de concreto com furos', highlight: true, svgId: 'pole-th' },
+          TH: {
+            text: 'QUADRADOS de concreto com furos',
+            highlight: true,
+            svgId: 'pole-th',
+            imageUrl: '/images/poles/pole-th-square.jpg',
+            imageCaption: 'Poste quadrado de concreto com fileira de furos na Tailândia.',
+          },
           ID: { text: 'Metálicos finos sem etiqueta preta' },
-          MY: { text: 'ETIQUETA PRETA c/ código branco', highlight: true, svgId: 'pole-my' },
+          MY: {
+            text: 'ETIQUETA PRETA c/ código branco',
+            highlight: true,
+            svgId: 'pole-my',
+            imageUrl: '/images/poles/pole-my-sticker.jpg',
+            imageCaption: 'Etiqueta preta com código branco nos postes da Malásia.',
+          },
           KH: { text: 'Concreto simples fino' },
         },
       },

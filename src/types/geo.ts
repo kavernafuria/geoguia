@@ -125,6 +125,8 @@ export type RoadLineType =
   | 'borda-branca'
   | 'tracejada-curta';
 
+export type CameraGenerationId = 'gen1' | 'gen2' | 'gen3' | 'gen4' | 'shitcam';
+
 export interface ClueEntry {
   title: string;
   summary: string;
@@ -153,6 +155,7 @@ export interface Country {
   duelId: string;
   script: ScriptFamily;
   roadLineType: RoadLineType;
+  cameraGenerations?: CameraGenerationId[];
   // GeoTips quick facts
   drivingSide: 'Esquerda' | 'Direita';
   domain: string;

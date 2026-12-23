@@ -72,6 +72,9 @@ export const SOUTH_AMERICA_COUNTRIES: Country[] = [
         summary: 'Postes de madeira ou concreto com cruzeta de 3 pontas em forma de tridente e cercas de campo.',
         tags: ['tridente', 'madeira', 'concreto'],
         svgId: 'pole-wood',
+        imageUrl: '/images/poles/pole-uy-trident.jpg',
+        imageCaption: 'Poste uruguaio em tridente (3 isoladores verticais alinhados no topo).',
+        imageCredit: 'Plonk It / Google Street View',
       },
       googleCar: {
         title: 'Carro preto (Gen 3) / Gen 4',
@@ -150,10 +153,13 @@ export const SOUTH_AMERICA_COUNTRIES: Country[] = [
         svgId: 'plate-ar',
       },
       poles: {
-        title: 'Postes de madeira / concreto simples',
-        summary: 'Postes de madeira em zonas rurais e postes de concreto finos nas cidades.',
+        title: 'Postes de concreto com braços alternados ou duplo H',
+        summary: 'Postes cilíndricos de concreto com suportes triangulares alternados muito típicos na Argentina.',
         tags: ['madeira', 'concreto'],
         svgId: 'pole-wood',
+        imageUrl: '/images/poles/pole-ar-concrete.jpg',
+        imageCaption: 'Postes argentinos de concreto com braços alternados e estrutura dupla.',
+        imageCredit: 'Plonk It / Google Street View',
       },
       googleCar: {
         title: 'Carro preto (Gen 3) / Gen 4',
@@ -232,10 +238,13 @@ export const SOUTH_AMERICA_COUNTRIES: Country[] = [
         svgId: 'plate-nz',
       },
       poles: {
-        title: 'Postes de concreto com cruzeta/braços curtos',
-        summary: 'Postes cilíndricos de concreto ou madeira; muitas casas baixas com muro na frente.',
+        title: 'Postes de concreto com laços ("raquetes") nos cabos',
+        summary: 'Postes retangulares/cilíndricos de concreto frequentemente acompanhados de sobras de cabo em formato de raquete.',
         tags: ['concreto', 'andes'],
         svgId: 'pole-wood',
+        imageUrl: '/images/poles/pole-cl-loop.jpg',
+        imageCaption: 'Poste chileno de concreto com os característicos laços em formato de raquete nos fios.',
+        imageCredit: 'Plonk It / Google Street View',
       },
       googleCar: {
         title: 'Carro branco (Gen 3 / Gen 4)',
@@ -313,10 +322,13 @@ export const SOUTH_AMERICA_COUNTRIES: Country[] = [
         svgId: 'plate-mx',
       },
       poles: {
-        title: 'Mastro preto/branco + casas de tijolo sem reboco',
-        summary: 'Construções de tijolo aparente com vergalhões no teto são extremamente comuns nas cidades.',
+        title: 'Mastro listrado preto/branco + tijolo aparente',
+        summary: 'Quase toda placa rodoviária peruana usa poste pintado em listras pretas e brancas.',
         tags: ['listrado', 'tijolo'],
         svgId: 'pole-pe',
+        imageUrl: '/images/poles/pole-pe-striped.jpg',
+        imageCaption: 'Mastro de placa pintado em listras pretas e brancas, marca registrada das rodovias do Peru.',
+        imageCredit: 'Plonk It / Google Street View',
       },
       googleCar: {
         title: 'Gen 3 (carro preto ou branco) / Gen 4',
@@ -398,10 +410,13 @@ export const SOUTH_AMERICA_COUNTRIES: Country[] = [
         svgId: 'plate-ec',
       },
       poles: {
-        title: 'Postes de concreto com transformadores cilíndricos',
-        summary: 'Postes cinza cilíndricos ou retangulares sem listras pretas/brancas do Peru.',
+        title: 'Postes cilíndricos e postes escada de concreto',
+        summary: 'Postes cinza cilíndricos ou em escada rasa (sem as listras pretas/brancas do Peru).',
         tags: ['concreto'],
         svgId: 'pole-wood',
+        imageUrl: '/images/poles/pole-ec-concrete.jpg',
+        imageCaption: 'Poste cilíndrico liso e poste em escada típicos da rede elétrica do Equador.',
+        imageCredit: 'Plonk It / Google Street View',
       },
       googleCar: {
         title: 'CAMINHONETE (Gen 4) ou carro branco c/ antena curta (Gen 3)',

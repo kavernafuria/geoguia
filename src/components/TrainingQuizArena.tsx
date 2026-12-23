@@ -338,6 +338,19 @@ function buildVisualClueQuestion(usedIds: Set<string>): QuizQuestion {
   ];
   const chosenCat = cats[Math.floor(Math.random() * cats.length)];
 
+  // Se houver 6+ países com foto real exclusiva nessa categoria (ex.: Postes!), prioriza fotos reais!
+  const byPhoto = new Map<string, typeof COUNTRIES>();
+  COUNTRIES.forEach((c) => {
+    const img = c.clues[chosenCat.id].imageUrl;
+    if (img) {
+      if (!byPhoto.has(img)) byPhoto.set(img, []);
+      byPhoto.get(img)!.push(c);
+    }
+  });
+  const uniquePhotoCountries = Array.from(byPhoto.entries())
+    .filter(([, list]) => list.length === 1)
+    .map(([, list]) => list[0]);
+
   const bySvg = new Map<string, typeof COUNTRIES>();
   COUNTRIES.forEach((c) => {
     const svg = c.clues[chosenCat.id].svgId;
@@ -349,14 +362,26 @@ function buildVisualClueQuestion(usedIds: Set<string>): QuizQuestion {
     .filter(([, list]) => list.length <= 2)
     .map(([, list]) => list[0]);
 
-  const basePool = uniqueSvgCountries.length >= 6 ? uniqueSvgCountries : COUNTRIES;
+  const basePool =
+    uniquePhotoCountries.length >= 6
+      ? uniquePhotoCountries
+      : uniqueSvgCountries.length >= 6
+        ? uniqueSvgCountries
+        : COUNTRIES;
   const unused = basePool.filter((c) => !usedIds.has(`clue-${chosenCat.id}-${c.code}`));
   const pool = unused.length > 0 ? unused : basePool;
   const target = pool[Math.floor(Math.random() * pool.length)] || basePool[0];
   const targetSvg = target.clues[chosenCat.id].svgId;
+  const targetImg = target.clues[chosenCat.id].imageUrl;
 
   const distractors = shuffle(
-    basePool.filter((c) => c.code !== target.code && c.clues[chosenCat.id].svgId !== targetSvg)
+    basePool.filter(
+      (c) =>
+        c.code !== target.code &&
+        (targetImg
+          ? c.clues[chosenCat.id].imageUrl !== targetImg
+          : c.clues[chosenCat.id].svgId !== targetSvg)
+    )
   ).slice(0, 3);
 
   const options: QuizOption[] = shuffle([target, ...distractors]).map((c) => ({

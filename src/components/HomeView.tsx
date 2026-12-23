@@ -1,22 +1,27 @@
-import React from 'react';
+import React, { useState } from 'react';
 import {
   ArrowRight,
+  Camera,
   Compass,
   Globe2,
   Languages,
   Layers,
   Map,
+  Maximize2,
   Sparkles,
   Swords,
+  X,
 } from 'lucide-react';
-import { CountryCode } from '../types/geo';
+import { CAMERA_GENERATIONS } from '../data/cameraGenerations';
+import { CameraGenerationId, CountryCode } from '../types/geo';
 import { CountryFlag } from './CountryFlag';
 
 interface HomeViewProps {
   onGoDuels: (duelId?: string, filter?: string) => void;
   onGoMaps: (subTab?: 'world' | 'brazil') => void;
+  onGoGenerationMap: (gen?: CameraGenerationId | 'all') => void;
   onGoScripts: () => void;
-  onGoCatalog: (subTab?: 'clues' | 'vegetation') => void;
+  onGoCatalog: (subTab?: 'clues' | 'vegetation', category?: 'poles' | 'googleCar') => void;
   onGoCountries: () => void;
   onGoTraining: (subTab?: 'quiz' | 'eliminator') => void;
 }
@@ -111,11 +116,16 @@ const FUNDAMENTALS = [
 export const HomeView: React.FC<HomeViewProps> = ({
   onGoDuels,
   onGoMaps,
+  onGoGenerationMap,
   onGoScripts,
   onGoCatalog,
   onGoCountries,
   onGoTraining,
 }) => {
+  const [zoomImage, setZoomImage] = useState<{ src: string; title: string; caption: string } | null>(
+    null
+  );
+
   return (
     <div className="space-y-10">
       {/* HERO EDITORIAL — CAPA DO ATLAS */}
@@ -193,9 +203,9 @@ export const HomeView: React.FC<HomeViewProps> = ({
               <QuickModuleRow
                 icon={<Map className="w-4 h-4" />}
                 num="02"
-                title="Mapas & 67 DDDs do Brasil"
-                meta="Mapa-múndi 5 camadas + Quiz de DDDs"
-                onClick={() => onGoMaps('brazil')}
+                title="Mapas, Gerações & 67 DDDs"
+                meta="6 camadas (inclui Gen 1–4/Shitcam) + DDDs"
+                onClick={() => onGoGenerationMap('all')}
               />
               <QuickModuleRow
                 icon={<Languages className="w-4 h-4" />}
@@ -290,6 +300,220 @@ export const HomeView: React.FC<HomeViewProps> = ({
           ))}
         </div>
       </section>
+
+      {/* SECTION: GERAÇÕES DE CÂMERA DO GOOGLE STREET VIEW */}
+      <section className="space-y-5">
+        <div className="border-b-2 border-[#171513] pb-3 flex flex-col md:flex-row md:items-end justify-between gap-3">
+          <div>
+            <span className="font-mono text-[11px] font-bold uppercase tracking-widest text-[#0B5D3B] inline-flex items-center gap-1.5">
+              <Camera className="w-3.5 h-3.5" />
+              LEITURA DE CÂMERA • FILTRO DE 1 SEGUNDO
+            </span>
+            <h2 className="font-display text-2xl sm:text-3xl font-bold text-[#171513] tracking-tight">
+              Como Diferenciar as Gerações de Imagem (Gen 1 a Gen 4 + Shitcam)
+            </h2>
+          </div>
+          <button
+            onClick={() => onGoGenerationMap('all')}
+            className="inline-flex items-center gap-2 px-3.5 py-2 bg-[#171513] text-[#F4C430] hover:bg-[#0B5D3B] hover:text-white border-2 border-[#171513] font-mono text-xs font-bold uppercase cursor-pointer transition-colors self-start md:self-auto"
+          >
+            Filtrar Gerações no Mapa-Múndi
+            <ArrowRight className="w-3.5 h-3.5" />
+          </button>
+        </div>
+
+        {/* Intro + 4-in-1 Same Street Comparison Banner */}
+        <div className="bg-[#FAF7F0] border-2 border-[#171513] shadow-[5px_5px_0px_#171513] grid grid-cols-1 lg:grid-cols-12 overflow-hidden">
+          <div className="lg:col-span-5 p-5 sm:p-6 border-b-2 lg:border-b-0 lg:border-r-2 border-[#171513] flex flex-col justify-between gap-4">
+            <div className="space-y-3">
+              <span className="font-mono text-[10px] font-bold uppercase px-2 py-0.5 bg-[#F4C430] border border-[#171513] text-[#171513]">
+                POR QUE ISSO IMPORTA?
+              </span>
+              <h3 className="font-display text-xl font-bold text-[#171513] leading-snug">
+                Nem todo país recebeu todas as câmeras do Google.
+              </h3>
+              <p className="text-xs sm:text-sm text-[#433E36] leading-relaxed">
+                Desde 2007, o Google atualizou suas câmeras quatro vezes (<strong>Gen 1 a Gen 4</strong>), além de
+                usar uma câmera compacta terceirizada em alguns países (apelidada de <strong>Shitcam</strong>).
+              </p>
+              <p className="text-xs sm:text-sm text-[#433E36] leading-relaxed">
+                Reconhecer a geração pela <strong>nitidez, cor do céu e formato do borrão embaixo do carro</strong> permite
+                descartar dezenas de países instantaneamente: por exemplo, <strong>Bolívia, Ucrânia, Gana e Quirguistão não têm Gen 4</strong>, enquanto
+                <strong> Gen 2 na África só existe na África do Sul</strong> e <strong>Gen 2 na América do Sul só existe no Brasil</strong>!
+              </p>
+            </div>
+
+            <div className="flex flex-wrap gap-2 pt-1">
+              <button
+                onClick={() =>
+                  setZoomImage({
+                    src: '/images/generations/gen-compare-4.jpg',
+                    title: 'A Mesma Rua em Gen 1, Gen 2, Gen 3 e Gen 4',
+                    caption:
+                      'Compare na mesma paisagem como mudam a resolução, o contraste das sombras e o azul do céu da Gen 1 (2007) até a Gen 4 (atual).',
+                  })
+                }
+                className="inline-flex items-center gap-1.5 px-3 py-2 bg-[#F3EFE6] hover:bg-[#F4C430] border border-[#171513] font-mono text-[11px] font-bold uppercase text-[#171513] cursor-pointer transition"
+              >
+                <Maximize2 className="w-3.5 h-3.5" />
+                Ampliar Comparativo 4 em 1
+              </button>
+              <button
+                onClick={() => onGoCatalog('clues', 'poles')}
+                className="inline-flex items-center gap-1.5 px-3 py-2 bg-[#0B5D3B] text-white hover:bg-[#171513] hover:text-[#F4C430] border border-[#171513] font-mono text-[11px] font-bold uppercase cursor-pointer transition"
+              >
+                Ver Fotos Reais de Postes →
+              </button>
+            </div>
+          </div>
+
+          <div
+            onClick={() =>
+              setZoomImage({
+                src: '/images/generations/gen-compare-4.jpg',
+                title: 'A Mesma Rua em Gen 1, Gen 2, Gen 3 e Gen 4',
+                caption:
+                  'Compare na mesma paisagem como mudam a resolução, o contraste das sombras e o azul do céu da Gen 1 (2007) até a Gen 4 (atual).',
+              })
+            }
+            className="lg:col-span-7 relative bg-[#171513] group cursor-zoom-in overflow-hidden min-h-[220px]"
+          >
+            <img
+              src="/images/generations/gen-compare-4.jpg"
+              alt="Comparativo Gen 1, Gen 2, Gen 3 e Gen 4 na mesma rua"
+              loading="lazy"
+              className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
+            />
+            <div className="absolute top-2.5 right-2.5 px-2 py-1 bg-[#171513]/85 text-[#F4C430] border border-[#FAF7F0]/30 font-mono text-[10px] font-bold uppercase inline-flex items-center gap-1">
+              <Maximize2 className="w-3 h-3" />
+              Clique para ampliar
+            </div>
+          </div>
+        </div>
+
+        {/* 5 Individual Generation Cards */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+          {CAMERA_GENERATIONS.map((gen) => (
+            <article
+              key={gen.id}
+              className="bg-[#FAF7F0] border-2 border-[#171513] flex flex-col justify-between hover:shadow-[4px_4px_0px_#171513] transition-all"
+            >
+              <div className="p-4 sm:p-5 space-y-3">
+                <div className="flex items-center justify-between gap-2">
+                  <span
+                    className={`font-mono text-xs font-bold uppercase px-2.5 py-0.5 border border-[#171513] ${gen.badgeBg}`}
+                  >
+                    {gen.shortLabel}
+                  </span>
+                  <span className="font-mono text-[11px] font-semibold text-[#6E675B]">
+                    {gen.years}
+                  </span>
+                </div>
+
+                <h3 className="font-display text-lg font-bold text-[#171513] leading-snug">
+                  {gen.title}
+                </h3>
+
+                {/* Clickable Generation Photo */}
+                <div
+                  onClick={() =>
+                    setZoomImage({
+                      src: gen.imageUrl,
+                      title: gen.title,
+                      caption: gen.imageCaption,
+                    })
+                  }
+                  className="relative h-36 bg-[#171513] border border-[#171513]/30 overflow-hidden group cursor-zoom-in"
+                >
+                  <img
+                    src={gen.imageUrl}
+                    alt={gen.title}
+                    loading="lazy"
+                    className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+                  />
+                  <span className="absolute bottom-1.5 right-1.5 p-1 bg-[#171513]/85 text-[#F4C430] border border-[#FAF7F0]/30">
+                    <Maximize2 className="w-3 h-3" />
+                  </span>
+                </div>
+
+                <p className="text-xs text-[#433E36] leading-relaxed">{gen.summary}</p>
+
+                <ul className="space-y-1.5 pt-2 border-t border-[#171513]/15">
+                  {gen.cues.map((cue, idx) => (
+                    <li
+                      key={idx}
+                      className="text-xs text-[#2E2A25] leading-snug flex items-start gap-1.5"
+                    >
+                      <span className="font-mono font-bold text-[#0B5D3B]">▸</span>
+                      <span>{cue}</span>
+                    </li>
+                  ))}
+                </ul>
+
+                <div className="p-2.5 bg-[#F4C430]/35 border border-[#171513]/40 text-xs text-[#171513] leading-snug">
+                  <strong className="font-mono text-[10px] uppercase block text-[#171513]">
+                    REGRA ELIMINATÓRIA:
+                  </strong>
+                  {gen.killerRule}
+                </div>
+              </div>
+
+              <div className="px-4 py-3 bg-[#F3EFE6] border-t border-[#171513]/20 flex items-center justify-between gap-2">
+                <div className="flex items-center gap-1 overflow-hidden">
+                  {gen.highlightCountries.slice(0, 6).map((c) => (
+                    <CountryFlag key={c} code={c} size="xs" />
+                  ))}
+                </div>
+                <button
+                  onClick={() => onGoGenerationMap(gen.id)}
+                  className="font-mono text-[11px] font-bold uppercase text-[#0B5D3B] hover:text-[#171513] inline-flex items-center gap-1 shrink-0 cursor-pointer"
+                >
+                  Ver no Mapa <ArrowRight className="w-3.5 h-3.5" />
+                </button>
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      {zoomImage && (
+        <div
+          className="fixed inset-0 z-50 bg-[#171513]/85 backdrop-blur-[2px] flex items-center justify-center p-4"
+          onClick={() => setZoomImage(null)}
+        >
+          <div
+            className="w-full max-w-4xl bg-[#FAF7F0] border-2 border-[#171513] shadow-[8px_8px_0px_#0B5D3B] overflow-hidden"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="px-4 py-3 bg-[#171513] text-[#FAF7F0] flex items-center justify-between gap-3">
+              <span className="font-mono text-xs font-bold uppercase text-[#F4C430] truncate">
+                {zoomImage.title}
+              </span>
+              <button
+                type="button"
+                onClick={() => setZoomImage(null)}
+                className="p-1 bg-[#FAF7F0] text-[#171513] hover:bg-[#F4C430] cursor-pointer"
+                aria-label="Fechar ampliação"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+            <div className="bg-[#0F0E0D] flex items-center justify-center max-h-[72vh]">
+              <img
+                src={zoomImage.src}
+                alt={zoomImage.title}
+                className="max-h-[72vh] w-auto max-w-full object-contain"
+              />
+            </div>
+            <div className="p-3.5 bg-[#F3EFE6] border-t-2 border-[#171513] flex items-center justify-between gap-2 text-xs">
+              <p className="text-[#171513] font-medium">{zoomImage.caption}</p>
+              <span className="font-mono text-[10px] text-[#6E675B] shrink-0">
+                Fonte: Plonk It / Google Street View
+              </span>
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* SECTION: ATALHOS POPULARES PARA COMEÇAR A ESTUDAR */}
       <section className="bg-[#FAF7F0] border-2 border-[#171513] p-6 space-y-4">
