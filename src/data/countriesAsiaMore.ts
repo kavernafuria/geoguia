@@ -357,10 +357,12 @@ export const ASIA_MORE_COUNTRIES: Country[] = [
         svgId: 'road-latam',
       },
       bollards: {
-        title: 'Marcos quilométricos amarelos ("KM")',
-        summary: 'Marcos de concreto amarelos baixos marcando a distância até Manila.',
+        title: 'Marcos quilométricos amarelos ("K")',
+        summary: 'Marcos de concreto amarelos baixos marcando a distância até Manila (ex.: K 130).',
         tags: ['amarelo'],
         svgId: 'bollard-za',
+        imageUrl: '/images/bollards/bollard-ph.jpg',
+        imageCaption: 'Marco quilométrico filipino de concreto pintado de amarelo com placa branca "K" indicando a quilometragem.',
       },
       signs: {
         title: 'Inglês + Tagalog ("Barangay / Brgy.")',
@@ -505,9 +507,11 @@ export const ASIA_MORE_COUNTRIES: Country[] = [
       },
       bollards: {
         title: 'Postes brancos com topo VERMELHO',
-        summary: 'Balizadores de concreto brancos baixos com a ponta pintada de vermelho.',
+        summary: 'Balizadores de concreto brancos baixos com a ponta piramidal pintada de vermelho.',
         tags: ['topo vermelho', 'branco'],
         svgId: 'bollard-za',
+        imageUrl: '/images/bollards/bollard-vn.jpg',
+        imageCaption: 'Balizador de concreto vietnamita branco com topo vermelho pintado.',
       },
       signs: {
         title: 'Vietnamita (ệ, ồ, ữ, đ) + placas azuis de rua',

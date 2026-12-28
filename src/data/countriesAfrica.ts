@@ -804,9 +804,11 @@ export const AFRICA_COUNTRIES: Country[] = [
       },
       bollards: {
         title: 'Marcos de concreto brancos com topo vermelho',
-        summary: 'Marcos quilométricos baixos estilo francês (branco + topo vermelho).',
+        summary: 'Marcos quilométricos baixos estilo francês (branco + topo vermelho) com texto em árabe e francês.',
         tags: ['vermelho', 'branco'],
         svgId: 'bollard-fr',
+        imageUrl: '/images/bollards/bollard-tn.jpg',
+        imageCaption: 'Marco quilométrico tunisiano branco com topo vermelho e inscrição bilíngue (árabe + francês).',
       },
       signs: {
         title: 'Bilíngue ÁRABE + FRANCÊS',

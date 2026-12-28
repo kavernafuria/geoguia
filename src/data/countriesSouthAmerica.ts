@@ -50,10 +50,12 @@ export const SOUTH_AMERICA_COUNTRIES: Country[] = [
         svgId: 'road-latam',
       },
       bollards: {
-        title: 'Marcos de concreto brancos / amarelos simples',
-        summary: 'Poucos bollards europeus; marcos quilométricos baixos em concreto branco.',
+        title: 'Marcos de concreto brancos em série',
+        summary: 'Marcos baixos de concreto totalmente brancos alinhados nas curvas e pontes das rotas uruguaias.',
         tags: ['branco', 'simples'],
         svgId: 'bollard-mx',
+        imageUrl: '/images/bollards/bollard-uy.jpg',
+        imageCaption: 'Balizadores uruguaios de concreto totalmente brancos alinhados à beira da rodovia.',
       },
       signs: {
         title: 'PARE + Velocidade redonda (não retangular)',
@@ -135,10 +137,12 @@ export const SOUTH_AMERICA_COUNTRIES: Country[] = [
         svgId: 'road-latam',
       },
       bollards: {
-        title: 'Marcos brancos "KM" / refletores simples',
-        summary: 'Marcos quilométricos baixos brancos com numeração da Ruta Nacional (RN) ou Provincial (RP).',
+        title: 'Marcos de Ruta Nacional (RN) branco e preto',
+        summary: 'Marcos quilométricos com faixa preta superior indicando a Ruta Nacional (RN) e número do km em branco.',
         tags: ['branco', 'ruta'],
         svgId: 'bollard-mx',
+        imageUrl: '/images/bollards/bollard-ar.jpg',
+        imageCaption: 'Marco quilométrico argentino com faixa preta superior "RN" e quilometragem em fundo branco.',
       },
       signs: {
         title: 'PARE + Estrela amarela / losangos',
@@ -220,10 +224,12 @@ export const SOUTH_AMERICA_COUNTRIES: Country[] = [
         svgId: 'road-au',
       },
       bollards: {
-        title: 'Balizadores brancos com refletor vermelho/laranja',
-        summary: 'Postes planos ou cilíndricos brancos com refletor na margem das rodovias.',
-        tags: ['branco', 'refletor'],
+        title: 'Branco com faixa preta inclinada e refletor branco/amarelo',
+        summary: 'Balizadores brancos de topo chanfrado com faixa preta diagonal e refletor branco (frente) ou amarelo (verso).',
+        tags: ['branco', 'preto', 'amarelo'],
         svgId: 'bollard-au',
+        imageUrl: '/images/bollards/bollard-cl.jpg',
+        imageCaption: 'Bollard chileno branco com faixa preta inclinada e refletor branco (frente) ou amarelo (verso).',
       },
       signs: {
         title: 'PARE + Velocidade redonda + placas "Ruta CH"',
@@ -304,10 +310,12 @@ export const SOUTH_AMERICA_COUNTRIES: Country[] = [
         svgId: 'road-latam',
       },
       bollards: {
-        title: 'Marcos de concreto listrados preto/branco',
-        summary: 'Marcos quilométricos baixos em preto e branco ou branco/vermelho.',
-        tags: ['preto e branco'],
+        title: 'Marco de concreto triangular com refletor laranja',
+        summary: 'Balizadores de concreto cinza/branco de seção triangular com dois refletores laranjas verticais.',
+        tags: ['laranja', 'concreto'],
         svgId: 'bollard-za',
+        imageUrl: '/images/bollards/bollard-pe.jpg',
+        imageCaption: 'Bollard peruano de concreto de seção triangular com refletores laranjas verticais.',
       },
       signs: {
         title: 'PARE + Mastro da placa LISTRADO preto/branco',

@@ -551,10 +551,12 @@ export const EUROPE_MORE_COUNTRIES: Country[] = [
         svgId: 'road-se',
       },
       bollards: {
-        title: 'Branco com faixa vermelha inclinada / refletor vermelho',
-        summary: 'Balizadores brancos baixos com faixa vermelha diagonal ou refletor vermelho/branco.',
+        title: 'Branco reto com refletor vermelho vertical fino',
+        summary: 'Balizadores brancos baixos de topo arredondado com refletor vermelho vertical fino.',
         tags: ['vermelho', 'branco'],
         svgId: 'bollard-pl',
+        imageUrl: '/images/bollards/bollard-nl.jpg',
+        imageCaption: 'Bollard holandês branco de topo arredondado com refletor vermelho vertical.',
       },
       signs: {
         title: 'Placas direcionais AZUIS + Holandês (Straat, Weg)',
@@ -630,10 +632,12 @@ export const EUROPE_MORE_COUNTRIES: Country[] = [
         svgId: 'road-fi',
       },
       bollards: {
-        title: 'Brancos ou laranjas em rodovias',
-        summary: 'Balizadores brancos com refletor amarelo/branco ou marcadores amarelos em curvas.',
+        title: 'Branco com refletor laranja/branco ou preto c/ listras vermelhas',
+        summary: 'Balizadores brancos com refletor retangular laranja/branco (ou pretos urbanos com duas listras vermelhas).',
         tags: ['branco', 'laranja'],
         svgId: 'bollard-es',
+        imageUrl: '/images/bollards/bollard-be.jpg',
+        imageCaption: 'Bollards belgas: brancos com refletor laranja/branco e versão urbana preta com duas faixas vermelhas.',
       },
       signs: {
         title: 'Bilíngue / Holandês + Francês + placa de pedestre laranja/azul',
@@ -871,10 +875,12 @@ export const EUROPE_MORE_COUNTRIES: Country[] = [
         svgId: 'road-fi',
       },
       bollards: {
-        title: 'TOTALMENTE AMARELO com faixa preta',
+        title: 'TOTALMENTE AMARELO com refletor prateado no topo',
         summary: 'Postes balizadores finos e amarelos brilhantes — assinatura inconfundível da Islândia.',
-        tags: ['amarelo', 'preto'],
+        tags: ['amarelo', 'prata'],
         svgId: 'bollard-is',
+        imageUrl: '/images/bollards/bollard-is.jpg',
+        imageCaption: 'Bollard islandês totalmente amarelo com faixa refletiva prateada inclinada no topo.',
       },
       signs: {
         title: 'Aviso AMARELO + letras þ e ð',
@@ -1039,10 +1045,12 @@ export const EUROPE_MORE_COUNTRIES: Country[] = [
         svgId: 'road-fi',
       },
       bollards: {
-        title: 'Marcos quilométricos vermelhos e brancos',
-        summary: 'Marcos de concreto baixos com topo vermelho (DJ/DN) e refletores simples.',
+        title: 'Branco fino com refletor vermelho retangular',
+        summary: 'Balizadores brancos estreitos com refletor retangular vermelho no topo (além de marcos quilométricos vermelhos/brancos).',
         tags: ['vermelho', 'branco'],
         svgId: 'bollard-za',
+        imageUrl: '/images/bollards/bollard-ro.jpg',
+        imageCaption: 'Bollard romeno branco fino com refletor retangular vermelho vertical.',
       },
       signs: {
         title: 'Aviso branco + Romeno (ă, ș, ț, Strada)',
@@ -1272,10 +1280,12 @@ export const EUROPE_MORE_COUNTRIES: Country[] = [
         svgId: 'road-fi',
       },
       bollards: {
-        title: 'Postes simples / placas chevron pretas e amarelas',
-        summary: 'Poucos bollards padronizados; curvas marcadas com chevrons amarelos/pretos.',
-        tags: ['amarelo', 'simples'],
+        title: 'Branco com faixa preta inclinada e refletor vermelho/branco',
+        summary: 'Balizadores brancos com faixa preta diagonal envolvendo um refletor vermelho (frente) ou branco (verso).',
+        tags: ['preto', 'vermelho', 'branco'],
         svgId: 'bollard-za',
+        imageUrl: '/images/bollards/bollard-gr.jpg',
+        imageCaption: 'Bollard grego branco com faixa preta inclinada e refletor vermelho (frente) ou branco (verso).',
       },
       signs: {
         title: 'ALFABETO GREGO + placas azuis (texto amarelo + branco)',

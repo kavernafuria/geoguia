@@ -395,10 +395,12 @@ const BASE_COUNTRIES: Country[] = [
         svgId: 'road-latam',
       },
       bollards: {
-        title: 'Marcos quilométricos brancos com topo preto/vermelho',
-        summary: 'Em rodovias há marcos de concreto brancos/amarelos com numeração PR (Punto de Referencia).',
+        title: 'Marcos quilométricos brancos com placa verde PR',
+        summary: 'Em rodovias há marcos de concreto brancos/pretos acompanhados de placa verde vertical com numeração PR (Punto de Referencia).',
         tags: ['branco', 'pr'],
         svgId: 'bollard-co',
+        imageUrl: '/images/bollards/bollard-co.jpg',
+        imageCaption: 'Marco quilométrico de concreto branco com base preta e placa verde vertical "Pr" na Colômbia.',
       },
       signs: {
         title: 'PARE + Cruzeta atrás da placa',

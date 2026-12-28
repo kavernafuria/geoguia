@@ -311,10 +311,12 @@ export const EXTRA_COUNTRIES: Country[] = [
         svgId: 'road-latam',
       },
       bollards: {
-        title: 'Marcos de concreto brancos com topo preto/vermelho',
-        summary: 'Marcos quilométricos brancos baixos e tachões nas rodovias principais.',
-        tags: ['branco', 'marco'],
+        title: 'Marcos de concreto brancos ou postes listrados P&B',
+        summary: 'Marcos quilométricos brancos baixos e balizadores listrados preto/branco em estradas secundárias.',
+        tags: ['branco', 'preto', 'marco'],
         svgId: 'bollard-za',
+        imageUrl: '/images/bollards/bollard-th.jpg',
+        imageCaption: 'Balizador tailandês escuro com três faixas refletivas brancas em rodovias do interior.',
       },
       signs: {
         title: 'Placas brancas/azuis em Tailandês + número de rota',
@@ -556,9 +558,11 @@ export const EXTRA_COUNTRIES: Country[] = [
       },
       bollards: {
         title: 'Marcos de concreto vermelhos e brancos',
-        summary: 'Marcos quilométricos baixos pintados de branco com topo vermelho.',
+        summary: 'Marcos quilométricos baixos listrados vermelho/branco ou brancos com topo vermelho.',
         tags: ['vermelho', 'branco'],
         svgId: 'bollard-za',
+        imageUrl: '/images/bollards/bollard-kh.jpg',
+        imageCaption: 'Balizadores cambojanos de concreto com faixas vermelhas e brancas ou topo vermelho.',
       },
       signs: {
         title: 'Placas azuis bilíngues (Khmer + Inglês)',
@@ -637,10 +641,12 @@ export const EXTRA_COUNTRIES: Country[] = [
         svgId: 'road-fi',
       },
       bollards: {
-        title: 'Branco com faixa preta e refletor',
-        summary: 'Balizadores brancos com topo preto inclinado e pequeno refletor.',
+        title: 'Branco com faixa preta inclinada e refletor',
+        summary: 'Balizadores brancos cilíndricos ou planos com faixa preta inclinada e refletor branco.',
         tags: ['branco', 'topo preto'],
         svgId: 'bollard-se',
+        imageUrl: '/images/bollards/bollard-pt.jpg',
+        imageCaption: 'Bollard português branco com faixa preta diagonal e refletor branco.',
       },
       signs: {
         title: 'Aviso branco + setas direcionais azuis/brancas',
@@ -1142,10 +1148,12 @@ export const EXTRA_COUNTRIES: Country[] = [
         svgId: 'road-fi',
       },
       bollards: {
-        title: 'Brancos com refletor vermelho/laranja',
-        summary: 'Balizadores brancos com topo inclinado ou refletores simples.',
-        tags: ['branco'],
+        title: 'Branco com faixa preta e refletor vermelho/branco fino',
+        summary: 'Balizadores brancos com faixa preta horizontal e tira refletora fina vermelha (frente) ou branca (verso).',
+        tags: ['branco', 'preto', 'vermelho'],
         svgId: 'bollard-ru',
+        imageUrl: '/images/bollards/bollard-bg.jpg',
+        imageCaption: 'Bollard búlgaro branco com faixa preta e tira refletora vertical vermelha (frente) ou branca (verso).',
       },
       signs: {
         title: 'Aviso branco + placas bilíngues (Cirílico + Latino)',
@@ -1222,10 +1230,12 @@ export const EXTRA_COUNTRIES: Country[] = [
         svgId: 'road-fi',
       },
       bollards: {
-        title: 'Brancos simples ou pretos/brancos',
-        summary: 'Balizadores brancos retos com refletor pequeno vermelho/branco.',
-        tags: ['branco'],
+        title: 'Branco c/ faixa preta inclinada ou topo preto',
+        summary: 'Balizadores brancos com faixa preta inclinada ou topo preto e refletor vermelho (frente) / branco (verso).',
+        tags: ['branco', 'preto', 'vermelho'],
         svgId: 'bollard-ru',
+        imageUrl: '/images/bollards/bollard-rs.jpg',
+        imageCaption: 'Bollards sérvios (frente com refletor vermelho, verso com refletor branco).',
       },
       signs: {
         title: 'Placas amarelas de cidade + mistura Cirílico/Latino',
@@ -1303,10 +1313,12 @@ export const EXTRA_COUNTRIES: Country[] = [
         svgId: 'road-au',
       },
       bollards: {
-        title: 'Postes pretos baixos com refletor vermelho/branco',
-        summary: 'Bollards urbanos iluminados e postes pretos baixos com refletor na margem.',
-        tags: ['preto', 'refletor'],
+        title: 'Poste preto/branco baixo com refletor vermelho ou branco',
+        summary: 'Bollards pretos com faixa central branca larga e refletor vermelho (esquerda) ou branco (direita).',
+        tags: ['preto', 'branco', 'refletor'],
         svgId: 'bollard-au',
+        imageUrl: '/images/bollards/bollard-gb.jpg',
+        imageCaption: 'Bollard britânico preto com corpo central branco e refletor vermelho (frente) ou branco (verso).',
       },
       signs: {
         title: 'Velocidade em MPH + só Inglês',
@@ -1383,10 +1395,12 @@ export const EXTRA_COUNTRIES: Country[] = [
         svgId: 'road-ie',
       },
       bollards: {
-        title: 'Postes brancos com faixa laranja/amarela',
-        summary: 'Balizadores brancos com refletor amarelo/laranja na margem.',
-        tags: ['amarelo', 'branco'],
+        title: 'Postes VERDES cilíndricos com faixas brancas',
+        summary: 'Balizadores cilíndricos verdes com uma ou duas faixas refletivas brancas — muito típicos na Irlanda.',
+        tags: ['verde', 'branco'],
         svgId: 'bollard-za',
+        imageUrl: '/images/bollards/bollard-ie.jpg',
+        imageCaption: 'Bollards irlandeses verdes cilíndricos com faixas refletivas brancas.',
       },
       signs: {
         title: 'Bilíngue (Gaélico itálico + Inglês) + KM/H + Losango amarelo',

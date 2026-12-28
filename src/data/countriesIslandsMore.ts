@@ -129,10 +129,12 @@ export const ISLANDS_MORE_COUNTRIES: Country[] = [
         svgId: 'road-au',
       },
       bollards: {
-        title: 'Brancos ou metálicos simples',
-        summary: 'Balizadores brancos baixos ou refletores em guard-rails metálicos.',
-        tags: ['branco', 'simples'],
+        title: 'Branco chanfrado com refletor vermelho/branco',
+        summary: 'Balizadores brancos de topo chanfrado com refletor quadrado vermelho (frente) e branco (verso).',
+        tags: ['branco', 'vermelho'],
         svgId: 'bollard-au',
+        imageUrl: '/images/bollards/bollard-cy.jpg',
+        imageCaption: 'Bollard cipriota branco com topo chanfrado e refletor retangular vermelho (frente) e branco (verso).',
       },
       signs: {
         title: 'Bilíngue GREGO + INGLÊS',
