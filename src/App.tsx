@@ -2,6 +2,7 @@ import React, { Suspense, lazy, useEffect, useState } from 'react';
 import { Search } from 'lucide-react';
 import { CameraGenerationId, CLUE_CATEGORIES, ClueCategory, CountryCode } from './types/geo';
 import { HomeView } from './components/HomeView';
+import { trackPageView } from './utils/analytics';
 import type { MapsSubTab } from './components/MapsView';
 import type { CatalogSubTab } from './components/CatalogView';
 import type { TrainingSubTab } from './components/TrainingView';
@@ -127,6 +128,7 @@ export function App() {
       if (descEl) descEl.setAttribute('content', desc);
       const canonEl = document.querySelector('link[rel="canonical"]');
       if (canonEl) canonEl.setAttribute('href', canonicalHref);
+      trackPageView(nextUrl, title);
     };
 
     const defaultTitle =
