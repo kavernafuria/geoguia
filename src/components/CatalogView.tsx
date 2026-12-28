@@ -63,6 +63,7 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
     return [...COUNTRIES]
       .sort((a, b) => a.name.localeCompare(b.name, 'pt-BR'))
       .filter((country) => {
+        if (category === 'bollards' && !country.clues.bollards.imageUrl) return false;
         if (continent !== 'Todos' && country.continent !== continent) return false;
         if (drivingSide !== 'Todas' && country.drivingSide !== drivingSide) return false;
         if (!q) return true;
@@ -592,6 +593,19 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
               </span>
             </div>
           </div>
+
+          {/* Bollards Curated Notice */}
+          {category === 'bollards' && (
+            <div className="bg-[#EFE9DC] border border-[#171513]/30 px-3.5 py-2 text-xs text-[#433E36] flex flex-wrap items-center justify-between gap-2">
+              <span>
+                <strong className="font-mono uppercase text-[#0B5D3B]">Curadoria visual:</strong>{' '}
+                exibindo apenas países que possuem bollard ou marco quilométrico característico no Street View (com foto real).
+              </span>
+              <span className="font-mono text-[10px] uppercase text-[#6E675B]">
+                Países sem bollard padrão continuam na busca acima
+              </span>
+            </div>
+          )}
 
           {/* Plates Grid */}
           {filteredCountries.length === 0 ? (
