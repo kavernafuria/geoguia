@@ -721,9 +721,12 @@ export const EXTRA_COUNTRIES: Country[] = [
       },
       bollards: {
         title: 'Brancos com refletor amarelo/laranja (ou guard-rails)',
-        summary: 'Postes brancos com faixa escura no topo e refletores amarelos/brancos.',
+        summary: 'Postes brancos com faixa escura inclinada, refletor amarelo na frente e 2 bolinhas brancas atrás.',
         tags: ['laranja', 'amarelo'],
         svgId: 'bollard-es',
+        imageUrl: '/images/bollards/bollard-es.jpg',
+        imageCaption: 'Bollard espanhol com refletor amarelo retangular na frente e 2 bolinhas brancas no verso.',
+        imageCredit: 'Plonk It / Google Street View',
       },
       signs: {
         title: 'Pedestre com 8 LISTRAS + Aviso branco',
@@ -804,9 +807,12 @@ export const EXTRA_COUNTRIES: Country[] = [
       },
       bollards: {
         title: 'CILÍNDRICO branco com faixa vermelha',
-        summary: 'Poste cilíndrico branco com anel vermelho — marca registrada da França.',
+        summary: 'Poste cilíndrico branco com ponta cônica e anel vermelho — marca registrada da França.',
         tags: ['cilíndrico', 'vermelho', 'branco'],
         svgId: 'bollard-fr',
+        imageUrl: '/images/bollards/bollard-fr.jpg',
+        imageCaption: 'Clássico bollard cilíndrico francês com topo pontudo e anel vermelho (ou cinza).',
+        imageCredit: 'Plonk It / Google Street View',
       },
       signs: {
         title: 'Aviso branco + placas de direção em grupo',
@@ -885,10 +891,13 @@ export const EXTRA_COUNTRIES: Country[] = [
         svgId: 'road-fi',
       },
       bollards: {
-        title: 'Branco com topo preto reto + refletor pequeno',
-        summary: 'Poste branco com faixa preta no topo e pequeno refletor vertical.',
+        title: 'Branco com topo preto inclinado + refletor vertical',
+        summary: 'Poste branco com capuz preto cobrindo toda a ponta superior e refletor vermelho/branco.',
         tags: ['topo preto', 'refletor pequeno'],
         svgId: 'bollard-it',
+        imageUrl: '/images/bollards/bollard-it.jpg',
+        imageCaption: 'Bollard italiano com topo totalmente preto e refletor retangular vermelho ou branco.',
+        imageCredit: 'Plonk It / Google Street View',
       },
       signs: {
         title: 'Aviso branco + verso com adesivo de homologação',
@@ -968,9 +977,12 @@ export const EXTRA_COUNTRIES: Country[] = [
       },
       bollards: {
         title: 'Branco com faixa preta inclinada',
-        summary: 'Poste branco com faixa preta diagonal no topo e pequeno refletor.',
+        summary: 'Poste branco reto/achatado com faixa preta diagonal ou topo preto e pequeno refletor vermelho/branco.',
         tags: ['faixa preta', 'branco'],
         svgId: 'bollard-ru',
+        imageUrl: '/images/bollards/bollard-ru.jpg',
+        imageCaption: 'Principais modelos de bollards brancos com faixa preta na Rússia.',
+        imageCredit: 'Plonk It / Google Street View',
       },
       signs: {
         title: 'Aviso branco + placas azuis de cidade',

@@ -48,8 +48,20 @@ const BASE_DUELS: Duel[] = [
         category: 'bollards',
         values: {
           ZA: { text: 'Pouco padronizados / faixas amarelas', svgId: 'bollard-za' },
-          AU: { text: 'Branco fino + pequeno refletor vermelho/branco', highlight: true, svgId: 'bollard-au' },
-          NZ: { text: 'Branco + FAIXA VERMELHA LARGA em volta', highlight: true, svgId: 'bollard-nz' },
+          AU: {
+            text: 'Branco fino + pequeno refletor vermelho/branco',
+            highlight: true,
+            svgId: 'bollard-au',
+            imageUrl: '/images/bollards/bollard-au.jpg',
+            imageCaption: 'Bollard achatado australiano com refletor vermelho na frente e prata no verso.',
+          },
+          NZ: {
+            text: 'Branco + FAIXA VERMELHA LARGA em volta',
+            highlight: true,
+            svgId: 'bollard-nz',
+            imageUrl: '/images/bollards/bollard-nz.jpg',
+            imageCaption: 'Bollard neozelandês cilíndrico com faixa vermelha larga no topo.',
+          },
         },
       },
       {
@@ -423,9 +435,27 @@ const BASE_DUELS: Duel[] = [
         label: 'Bollards (Balizadores)',
         category: 'bollards',
         values: {
-          PL: { text: 'Branco com FAIXA VERMELHA (sem topo preto)', highlight: true, svgId: 'bollard-pl' },
-          CZ: { text: 'Topo preto + 2 REFLETORES LARANJAS', highlight: true, svgId: 'bollard-czsk' },
-          SK: { text: 'Topo preto + 2 REFLETORES LARANJAS', highlight: true, svgId: 'bollard-czsk' },
+          PL: {
+            text: 'Branco com FAIXA VERMELHA (sem preto)',
+            highlight: true,
+            svgId: 'bollard-pl',
+            imageUrl: '/images/bollards/bollard-pl.jpg',
+            imageCaption: 'Bollard polonês com faixa vermelha inclinada (sem preto).',
+          },
+          CZ: {
+            text: 'Faixa preta + 2 REFLETORES LARANJAS',
+            highlight: true,
+            svgId: 'bollard-czsk',
+            imageUrl: '/images/bollards/bollard-cz.jpg',
+            imageCaption: 'Bollard tcheco/eslovaco com dois refletores laranjas empilhados.',
+          },
+          SK: {
+            text: 'Faixa preta + 2 REFLETORES LARANJAS',
+            highlight: true,
+            svgId: 'bollard-czsk',
+            imageUrl: '/images/bollards/bollard-cz.jpg',
+            imageCaption: 'Bollard eslovaco/tcheco com dois refletores laranjas empilhados.',
+          },
         },
       },
       {
@@ -747,9 +777,26 @@ const BASE_DUELS: Duel[] = [
         category: 'bollards',
         values: {
           PT: { text: 'Branco com topo preto inclinado' },
-          ES: { text: 'Refletores laranjas / amarelos', svgId: 'bollard-es' },
-          FR: { text: 'CILÍNDRICO branco com anel vermelho', highlight: true, svgId: 'bollard-fr' },
-          IT: { text: 'Branco topo preto reto + refletor pequeno', highlight: true, svgId: 'bollard-it' },
+          ES: {
+            text: 'Refletor amarelo (frente) + 2 bolinhas (verso)',
+            svgId: 'bollard-es',
+            imageUrl: '/images/bollards/bollard-es.jpg',
+            imageCaption: 'Bollard espanhol com refletor amarelo na frente e 2 bolinhas brancas atrás.',
+          },
+          FR: {
+            text: 'CILÍNDRICO branco com anel vermelho',
+            highlight: true,
+            svgId: 'bollard-fr',
+            imageUrl: '/images/bollards/bollard-fr.jpg',
+            imageCaption: 'Bollard cilíndrico francês com topo pontudo e anel vermelho.',
+          },
+          IT: {
+            text: 'Branco com capuz preto no topo + refletor vertical',
+            highlight: true,
+            svgId: 'bollard-it',
+            imageUrl: '/images/bollards/bollard-it.jpg',
+            imageCaption: 'Bollard italiano com topo totalmente preto e refletor vermelho/branco.',
+          },
         },
       },
       {

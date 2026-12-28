@@ -723,10 +723,13 @@ export const AFRICA_COUNTRIES: Country[] = [
         svgId: 'road-au',
       },
       bollards: {
-        title: 'Meio-fio limpo / refletores modernos',
-        summary: 'Infraestrutura viária bem cuidada, com canteiros arborizados.',
-        tags: ['limpo'],
-        svgId: 'bollard-za',
+        title: 'Postes cilíndricos brancos com faixas vermelhas',
+        summary: 'Balizadores grossos de concreto pintados de branco com uma ou duas faixas vermelhas.',
+        tags: ['vermelho', 'branco', 'limpo'],
+        svgId: 'bollard-fr',
+        imageUrl: '/images/bollards/bollard-rw.jpg',
+        imageCaption: 'Bollards cilíndricos brancos com faixas vermelhas característicos das estradas de Ruanda.',
+        imageCredit: 'Plonk It / Google Street View',
       },
       signs: {
         title: 'Kinyarwanda + Inglês + Francês ("KN / KG / KK")',

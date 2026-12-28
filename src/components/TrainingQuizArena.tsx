@@ -4,6 +4,7 @@ import {
   ArrowUpRight,
   Award,
   BookOpen,
+  Calendar,
   Check,
   CheckCircle2,
   Clock,
@@ -26,8 +27,86 @@ import { ClueCategory, CountryCode } from '../types/geo';
 import { CountryFlag } from './CountryFlag';
 import { VisualClueSvg } from './VisualClueSvg';
 
-export type QuizCategoryId = 'mixed' | 'googleCar' | 'vegetation' | 'clues' | 'scripts' | 'ddds';
-type CoreTopicId = Exclude<QuizCategoryId, 'mixed'>;
+export type QuizCategoryId =
+  | 'daily'
+  | 'mixed'
+  | 'googleCar'
+  | 'vegetation'
+  | 'clues'
+  | 'scripts'
+  | 'ddds';
+type CoreTopicId = Exclude<QuizCategoryId, 'mixed' | 'daily'>;
+
+interface DailyRecord {
+  score: number;
+  correctCount: number;
+  totalQuestions: number;
+  durationSec: number;
+  grid: string;
+  tierDivision: string;
+  tierTitle: string;
+}
+
+interface DailyStorageState {
+  lastDate: string | null;
+  streak: number;
+  completedByDate: Record<string, DailyRecord>;
+}
+
+const DAILY_STORAGE_KEY = 'geoguia_daily_challenge_v1';
+
+function getTodayDateKey(): string {
+  const now = new Date();
+  const y = now.getFullYear();
+  const m = String(now.getMonth() + 1).padStart(2, '0');
+  const d = String(now.getDate()).padStart(2, '0');
+  return `${y}-${m}-${d}`;
+}
+
+function getYesterdayDateKey(): string {
+  const now = new Date();
+  now.setDate(now.getDate() - 1);
+  const y = now.getFullYear();
+  const m = String(now.getMonth() + 1).padStart(2, '0');
+  const d = String(now.getDate()).padStart(2, '0');
+  return `${y}-${m}-${d}`;
+}
+
+function getTodayBrLabel(): string {
+  const now = new Date();
+  return `${String(now.getDate()).padStart(2, '0')}/${String(now.getMonth() + 1).padStart(2, '0')}/${now.getFullYear()}`;
+}
+
+function createSeededRng(seedStr: string): () => number {
+  let h = 2166136261 >>> 0;
+  for (let i = 0; i < seedStr.length; i++) {
+    h ^= seedStr.charCodeAt(i);
+    h = Math.imul(h, 16777619);
+  }
+  let a = h >>> 0;
+  return () => {
+    a |= 0;
+    a = (a + 0x6d2b79f5) | 0;
+    let t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+function readDailyState(): DailyStorageState {
+  try {
+    const raw = window.localStorage.getItem(DAILY_STORAGE_KEY);
+    if (!raw) return { lastDate: null, streak: 0, completedByDate: {} };
+    const parsed = JSON.parse(raw) as DailyStorageState;
+    return {
+      lastDate: parsed.lastDate ?? null,
+      streak: typeof parsed.streak === 'number' ? parsed.streak : 0,
+      completedByDate: parsed.completedByDate ?? {},
+    };
+  } catch {
+    return { lastDate: null, streak: 0, completedByDate: {} };
+  }
+}
 
 interface QuizOption {
   id: string;
@@ -149,10 +228,11 @@ function formatDuration(sec: number): string {
 }
 
 const QUIZ_CATEGORIES: { id: QuizCategoryId; label: string; shortLabel: string }[] = [
+  { id: 'daily', label: 'Desafio Diário (10Q)', shortLabel: 'Diário' },
   { id: 'mixed', label: 'Desafio Oficial (Misto)', shortLabel: 'Misto' },
   { id: 'googleCar', label: 'Google Car & Câmeras', shortLabel: 'Carros' },
   { id: 'vegetation', label: 'Vegetação & Paisagens', shortLabel: 'Vegetação' },
-  { id: 'clues', label: 'Bollards, Linhas & Placas', shortLabel: 'Pistas' },
+  { id: 'clues', label: 'Bollards, Postes & Placas', shortLabel: 'Pistas' },
   { id: 'scripts', label: 'Idiomas & Domínios', shortLabel: 'Idiomas' },
   { id: 'ddds', label: '67 DDDs do Brasil', shortLabel: 'DDDs BR' },
 ];
@@ -222,21 +302,29 @@ const QUESTION_COUNTS = [10, 25, 50] as const;
 const RANKING_STORAGE_KEY = 'geoguia_quiz_ranking_v1';
 const LAST_NICK_KEY = 'geoguia_quiz_nick_v1';
 
-function shuffle<T>(arr: T[]): T[] {
-  return [...arr].sort(() => Math.random() - 0.5);
+function shuffle<T>(arr: T[], rng: () => number = Math.random): T[] {
+  const copy = [...arr];
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(rng() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
 }
 
-function buildGoogleCarQuestion(usedIds: Set<string>): QuizQuestion {
+function buildGoogleCarQuestion(usedIds: Set<string>, rng: () => number = Math.random): QuizQuestion {
   const pool = CAR_META_CODES.map((c) => COUNTRIES_BY_CODE[c]).filter(Boolean);
   const unused = pool.filter((c) => !usedIds.has(`car-${c.code}`));
   const activePool = unused.length > 0 ? unused : pool;
 
   const withPhoto = activePool.filter((c) => Boolean(c.clues.googleCar.imageUrl));
   const sourcePool = withPhoto.length > 0 ? withPhoto : activePool;
-  const target = sourcePool[Math.floor(Math.random() * sourcePool.length)] || pool[0];
+  const target = sourcePool[Math.floor(rng() * sourcePool.length)] || pool[0];
 
-  const distractors = shuffle(pool.filter((c) => c.code !== target.code)).slice(0, 3);
-  const options: QuizOption[] = shuffle([target, ...distractors]).map((c) => ({
+  const distractors = shuffle(
+    pool.filter((c) => c.code !== target.code),
+    rng
+  ).slice(0, 3);
+  const options: QuizOption[] = shuffle([target, ...distractors], rng).map((c) => ({
     id: c.code,
     label: c.name,
     sublabel: `${c.continent} • Mão ${c.drivingSide}`,
@@ -260,23 +348,24 @@ function buildGoogleCarQuestion(usedIds: Set<string>): QuizQuestion {
   };
 }
 
-function buildVegetationQuestion(usedIds: Set<string>): QuizQuestion {
+function buildVegetationQuestion(usedIds: Set<string>, rng: () => number = Math.random): QuizQuestion {
   const allCols = VEGETATION_DUELS.flatMap((d) => d.columns.map((col) => ({ duel: d, col })));
   const unusedCols = allCols.filter((x) => !usedIds.has(`vcol-${x.col.id}`));
   const unusedSpecies = VEGETATION_ITEMS.filter((v) => !usedIds.has(`veg-${v.id}`));
 
   const useLandscapeDuel =
-    unusedCols.length > 0 && (unusedSpecies.length === 0 || Math.random() < 0.5);
+    unusedCols.length > 0 && (unusedSpecies.length === 0 || rng() < 0.5);
 
   if (useLandscapeDuel) {
-    const picked = unusedCols[Math.floor(Math.random() * unusedCols.length)] || allCols[0];
+    const picked = unusedCols[Math.floor(rng() * unusedCols.length)] || allCols[0];
     const sameDuelOthers = picked.duel.columns.filter((c) => c.id !== picked.col.id);
     const otherCols = shuffle(
-      allCols.filter((x) => x.duel.id !== picked.duel.id).map((x) => x.col)
+      allCols.filter((x) => x.duel.id !== picked.duel.id).map((x) => x.col),
+      rng
     );
-    const distractors = [...shuffle(sameDuelOthers), ...otherCols].slice(0, 3);
+    const distractors = [...shuffle(sameDuelOthers, rng), ...otherCols].slice(0, 3);
 
-    const options: QuizOption[] = shuffle([picked.col, ...distractors]).map((col) => ({
+    const options: QuizOption[] = shuffle([picked.col, ...distractors], rng).map((col) => ({
       id: col.id,
       label: col.regionTitle,
       sublabel: col.subtitle,
@@ -301,10 +390,13 @@ function buildVegetationQuestion(usedIds: Set<string>): QuizQuestion {
   }
 
   const pool = unusedSpecies.length > 0 ? unusedSpecies : VEGETATION_ITEMS;
-  const target = pool[Math.floor(Math.random() * pool.length)] || VEGETATION_ITEMS[0];
-  const distractors = shuffle(VEGETATION_ITEMS.filter((v) => v.id !== target.id)).slice(0, 3);
+  const target = pool[Math.floor(rng() * pool.length)] || VEGETATION_ITEMS[0];
+  const distractors = shuffle(
+    VEGETATION_ITEMS.filter((v) => v.id !== target.id),
+    rng
+  ).slice(0, 3);
 
-  const options: QuizOption[] = shuffle([target, ...distractors]).map((v) => ({
+  const options: QuizOption[] = shuffle([target, ...distractors], rng).map((v) => ({
     id: v.id,
     label: v.name,
     sublabel: v.brazilRegions.length < 55 ? v.brazilRegions : v.scientificOrType,
@@ -328,17 +420,23 @@ function buildVegetationQuestion(usedIds: Set<string>): QuizQuestion {
   };
 }
 
-function buildVisualClueQuestion(usedIds: Set<string>): QuizQuestion {
+function buildVisualClueQuestion(
+  usedIds: Set<string>,
+  rng: () => number = Math.random,
+  forcedCat?: ClueCategory
+): QuizQuestion {
   const cats: { id: ClueCategory; label: string; subLabel: string }[] = [
     { id: 'bollards', label: 'BOLLARD (BALIZADOR)', subLabel: 'Bollards' },
+    { id: 'poles', label: 'POSTE / INFRAESTRUTURA', subLabel: 'Postes & Infraestrutura' },
     { id: 'roadLines', label: 'LINHAS DE ESTRADA', subLabel: 'Linhas de Estrada' },
     { id: 'signs', label: 'PLACA DE TRÂNSITO', subLabel: 'Placas de Trânsito' },
     { id: 'plates', label: 'PLACA VEICULAR', subLabel: 'Placas Veiculares' },
-    { id: 'poles', label: 'POSTE / INFRAESTRUTURA', subLabel: 'Postes & Infraestrutura' },
   ];
-  const chosenCat = cats[Math.floor(Math.random() * cats.length)];
+  const chosenCat =
+    (forcedCat && cats.find((c) => c.id === forcedCat)) ||
+    cats[Math.floor(rng() * cats.length)];
 
-  // Se houver 6+ países com foto real exclusiva nessa categoria (ex.: Postes!), prioriza fotos reais!
+  // Se houver 6+ países com foto real exclusiva nessa categoria (Bollards e Postes!), prioriza fotos reais!
   const byPhoto = new Map<string, typeof COUNTRIES>();
   COUNTRIES.forEach((c) => {
     const img = c.clues[chosenCat.id].imageUrl;
@@ -370,7 +468,7 @@ function buildVisualClueQuestion(usedIds: Set<string>): QuizQuestion {
         : COUNTRIES;
   const unused = basePool.filter((c) => !usedIds.has(`clue-${chosenCat.id}-${c.code}`));
   const pool = unused.length > 0 ? unused : basePool;
-  const target = pool[Math.floor(Math.random() * pool.length)] || basePool[0];
+  const target = pool[Math.floor(rng() * pool.length)] || basePool[0];
   const targetSvg = target.clues[chosenCat.id].svgId;
   const targetImg = target.clues[chosenCat.id].imageUrl;
 
@@ -381,10 +479,11 @@ function buildVisualClueQuestion(usedIds: Set<string>): QuizQuestion {
         (targetImg
           ? c.clues[chosenCat.id].imageUrl !== targetImg
           : c.clues[chosenCat.id].svgId !== targetSvg)
-    )
+    ),
+    rng
   ).slice(0, 3);
 
-  const options: QuizOption[] = shuffle([target, ...distractors]).map((c) => ({
+  const options: QuizOption[] = shuffle([target, ...distractors], rng).map((c) => ({
     id: c.code,
     label: c.name,
     sublabel: `${c.domain} • Mão ${c.drivingSide}`,
@@ -409,22 +508,23 @@ function buildVisualClueQuestion(usedIds: Set<string>): QuizQuestion {
   };
 }
 
-function buildScriptsDomainQuestion(usedIds: Set<string>): QuizQuestion {
+function buildScriptsDomainQuestion(usedIds: Set<string>, rng: () => number = Math.random): QuizQuestion {
   const singleCountryChars = DIAGNOSTIC_CHARS.filter((ch) => ch.countries.length === 1);
   const charPoolBase = singleCountryChars.length >= 6 ? singleCountryChars : DIAGNOSTIC_CHARS;
   const unusedChars = charPoolBase.filter((ch) => !usedIds.has(`char-${ch.id}`));
 
-  const askChar = unusedChars.length > 0 && Math.random() < 0.5;
+  const askChar = unusedChars.length > 0 && rng() < 0.5;
   if (askChar) {
-    const target = unusedChars[Math.floor(Math.random() * unusedChars.length)] || charPoolBase[0];
+    const target = unusedChars[Math.floor(rng() * unusedChars.length)] || charPoolBase[0];
     const targetCode = target.countries[0];
     const targetCountry = COUNTRIES_BY_CODE[targetCode];
 
     const distractors = shuffle(
-      COUNTRIES.filter((c) => !target.countries.includes(c.code))
+      COUNTRIES.filter((c) => !target.countries.includes(c.code)),
+      rng
     ).slice(0, 3);
 
-    const options: QuizOption[] = shuffle([targetCountry, ...distractors]).map((c) => ({
+    const options: QuizOption[] = shuffle([targetCountry, ...distractors], rng).map((c) => ({
       id: c.code,
       label: c.name,
       sublabel: `${c.languages[0]} • ${c.domain}`,
@@ -448,10 +548,13 @@ function buildScriptsDomainQuestion(usedIds: Set<string>): QuizQuestion {
   const domBase = COUNTRIES.filter((c) => c.domain.startsWith('.'));
   const unusedDom = domBase.filter((c) => !usedIds.has(`dom-${c.code}`));
   const pool = unusedDom.length > 0 ? unusedDom : domBase;
-  const target = pool[Math.floor(Math.random() * pool.length)] || COUNTRIES[0];
-  const distractors = shuffle(COUNTRIES.filter((c) => c.code !== target.code)).slice(0, 3);
+  const target = pool[Math.floor(rng() * pool.length)] || COUNTRIES[0];
+  const distractors = shuffle(
+    COUNTRIES.filter((c) => c.code !== target.code),
+    rng
+  ).slice(0, 3);
 
-  const options: QuizOption[] = shuffle([target, ...distractors]).map((c) => ({
+  const options: QuizOption[] = shuffle([target, ...distractors], rng).map((c) => ({
     id: c.code,
     label: c.name,
     sublabel: `${c.continent} • ${c.phoneCode}`,
@@ -472,13 +575,14 @@ function buildScriptsDomainQuestion(usedIds: Set<string>): QuizQuestion {
   };
 }
 
-function buildDddQuestion(usedIds: Set<string>): QuizQuestion {
+function buildDddQuestion(usedIds: Set<string>, rng: () => number = Math.random): QuizQuestion {
   const unused = BRAZIL_DDDS.filter((d) => !usedIds.has(`ddd-${d.code}`));
   const pool = unused.length > 0 ? unused : BRAZIL_DDDS;
-  const target = pool[Math.floor(Math.random() * pool.length)] || BRAZIL_DDDS[0];
+  const target = pool[Math.floor(rng() * pool.length)] || BRAZIL_DDDS[0];
 
   const sameFamily = shuffle(
-    BRAZIL_DDDS.filter((d) => d.code !== target.code && d.family === target.family)
+    BRAZIL_DDDS.filter((d) => d.code !== target.code && d.family === target.family),
+    rng
   ).slice(0, 1);
   const otherUfs = shuffle(
     BRAZIL_DDDS.filter(
@@ -486,10 +590,11 @@ function buildDddQuestion(usedIds: Set<string>): QuizQuestion {
         d.code !== target.code &&
         d.uf !== target.uf &&
         !sameFamily.some((s) => s.code === d.code)
-    )
+    ),
+    rng
   ).slice(0, 3 - sameFamily.length);
 
-  const options: QuizOption[] = shuffle([target, ...sameFamily, ...otherUfs]).map((d) => ({
+  const options: QuizOption[] = shuffle([target, ...sameFamily, ...otherUfs], rng).map((d) => ({
     id: d.code,
     label: `${d.stateName} (${d.uf}) — ${d.area}`,
     sublabel: d.cities,
@@ -513,10 +618,51 @@ function buildDddQuestion(usedIds: Set<string>): QuizQuestion {
 function buildSessionDeck(category: QuizCategoryId, total: number): QuizQuestion[] {
   const usedIds = new Set<string>();
   const deck: QuizQuestion[] = [];
+
+  if (category === 'daily') {
+    const rng = createSeededRng(`geoguia-br-daily-${getTodayDateKey()}`);
+    // 10 perguntas fixas do dia (mesmas para todos os jogadores!):
+    // 2 Carros, 1 Bollard real, 1 Poste real, 2 Vegetações, 2 Idiomas/Domínios, 2 DDDs BR
+    const dailyPlan: { topic: CoreTopicId; forcedClue?: ClueCategory }[] = [
+      { topic: 'googleCar' },
+      { topic: 'clues', forcedClue: 'bollards' },
+      { topic: 'vegetation' },
+      { topic: 'scripts' },
+      { topic: 'ddds' },
+      { topic: 'googleCar' },
+      { topic: 'clues', forcedClue: 'poles' },
+      { topic: 'vegetation' },
+      { topic: 'scripts' },
+      { topic: 'ddds' },
+    ];
+    for (const step of dailyPlan) {
+      let q: QuizQuestion;
+      switch (step.topic) {
+        case 'googleCar':
+          q = buildGoogleCarQuestion(usedIds, rng);
+          break;
+        case 'vegetation':
+          q = buildVegetationQuestion(usedIds, rng);
+          break;
+        case 'clues':
+          q = buildVisualClueQuestion(usedIds, rng, step.forcedClue);
+          break;
+        case 'scripts':
+          q = buildScriptsDomainQuestion(usedIds, rng);
+          break;
+        case 'ddds':
+          q = buildDddQuestion(usedIds, rng);
+          break;
+      }
+      usedIds.add(q.id);
+      deck.push(q);
+    }
+    return shuffle(deck, rng);
+  }
+
   const coreTopics: CoreTopicId[] = ['googleCar', 'vegetation', 'clues', 'scripts', 'ddds'];
 
   for (let i = 0; i < total; i++) {
-    // No modo misto, distribui equilibradamente entre os 5 pilares (ex.: 5 de cada nas 25 perguntas!)
     const topic: CoreTopicId =
       category === 'mixed' ? coreTopics[i % coreTopics.length] : category;
 
@@ -579,6 +725,9 @@ export const TrainingQuizArena: React.FC<TrainingQuizArenaProps> = ({
 
   // Ranking & Share state
   const [ranking, setRanking] = useState<RankingEntry[]>(() => readStoredRanking());
+  const [dailyState, setDailyState] = useState<DailyStorageState>(() => readDailyState());
+  const todayKey = getTodayDateKey();
+  const todayDailyRecord = dailyState.completedByDate[todayKey] ?? null;
   const [showRankingPanel, setShowRankingPanel] = useState<boolean>(false);
   const [rankingFilter, setRankingFilter] = useState<QuizCategoryId | 'ALL'>('ALL');
   const [playerName, setPlayerName] = useState<string>(() => {
@@ -600,9 +749,10 @@ export const TrainingQuizArena: React.FC<TrainingQuizArenaProps> = ({
   }, [finished, deck]);
 
   const startNewSession = useCallback((nextCat: QuizCategoryId, nextCount: number) => {
+    const resolvedCount = nextCat === 'daily' ? 10 : nextCount;
     setCategory(nextCat);
-    setTargetCount(nextCount);
-    setDeck(buildSessionDeck(nextCat, nextCount));
+    setTargetCount(resolvedCount);
+    setDeck(buildSessionDeck(nextCat, resolvedCount));
     setCurrentIndex(0);
     setPickedId(null);
     setHistory([]);
@@ -651,14 +801,52 @@ export const TrainingQuizArena: React.FC<TrainingQuizArenaProps> = ({
   const advanceNext = useCallback(() => {
     if (pickedId === null) return;
     if (currentIndex + 1 >= deck.length) {
-      setElapsedSec(Math.max(1, Math.floor((Date.now() - startTimeRef.current) / 1000)));
+      const duration = Math.max(1, Math.floor((Date.now() - startTimeRef.current) / 1000));
+      setElapsedSec(duration);
       setFinished(true);
+      if (category === 'daily') {
+        const correctNow = history.filter((h) => h.isCorrect).length;
+        const pctNow = deck.length > 0 ? Math.round((correctNow / deck.length) * 100) : 0;
+        const scoreNow = deck.length > 0 ? Math.round((correctNow / deck.length) * 5000) : 0;
+        const tierNow = getTierByAccuracy(pctNow);
+        const gridNow = history.map((h) => (h.isCorrect ? '🟩' : '🟥')).join('');
+        setDailyState((prev) => {
+          const alreadyDoneToday = Boolean(prev.completedByDate[todayKey]);
+          const nextStreak = alreadyDoneToday
+            ? Math.max(1, prev.streak)
+            : prev.lastDate === getYesterdayDateKey()
+              ? prev.streak + 1
+              : 1;
+          const nextState: DailyStorageState = {
+            lastDate: todayKey,
+            streak: nextStreak,
+            completedByDate: {
+              ...prev.completedByDate,
+              [todayKey]: prev.completedByDate[todayKey] ?? {
+                score: scoreNow,
+                correctCount: correctNow,
+                totalQuestions: deck.length,
+                durationSec: duration,
+                grid: gridNow,
+                tierDivision: tierNow.division,
+                tierTitle: tierNow.title,
+              },
+            },
+          };
+          try {
+            window.localStorage.setItem(DAILY_STORAGE_KEY, JSON.stringify(nextState));
+          } catch {
+            // ignore
+          }
+          return nextState;
+        });
+      }
       window.scrollTo({ top: 0, behavior: 'smooth' });
     } else {
       setCurrentIndex((i) => i + 1);
       setPickedId(null);
     }
-  }, [pickedId, currentIndex, deck.length]);
+  }, [pickedId, currentIndex, deck.length, category, history, todayKey]);
 
   // Keyboard shortcuts: 1-4 to answer, Enter/Space to advance
   useEffect(() => {
@@ -699,7 +887,7 @@ export const TrainingQuizArena: React.FC<TrainingQuizArenaProps> = ({
 
   // Breakdown of performance by topic / subTopic to tell the player what to train more
   const topicBreakdown = useMemo(() => {
-    if (category === 'mixed') {
+    if (category === 'mixed' || category === 'daily') {
       const map = new Map<CoreTopicId, { total: number; correct: number }>();
       history.forEach((h) => {
         const cur = map.get(h.question.category) || { total: 0, correct: 0 };
@@ -797,12 +985,18 @@ export const TrainingQuizArena: React.FC<TrainingQuizArenaProps> = ({
 
   const handleCopyShare = () => {
     const grid = history.map((h) => (h.isCorrect ? '🟩' : '🟥')).join('');
+    const headerLine =
+      category === 'daily'
+        ? `GeoGuia BR — Desafio Diário (${getTodayBrLabel()})`
+        : `GeoGuia BR — ${activeCategoryMeta.label} (${deck.length} perguntas)`;
     const text = [
-      `GeoGuia BR — ${activeCategoryMeta.label} (${deck.length} perguntas)`,
+      headerLine,
       `Nível: ${achievedTier.division} (${achievedTier.title})`,
       `Pontuação: ${finalScore} / 5000 pts (${correctCount}/${deck.length} • ${accuracyPct}%) em ${formatDuration(elapsedSec)}`,
       grid,
-      'Treine grátis em: https://geoguia.kaversgames.com.br/?tab=training&sub=quiz',
+      category === 'daily'
+        ? 'Faça o desafio de hoje: https://geoguia.kaversgames.com.br/?tab=training&sub=quiz'
+        : 'Treine grátis em: https://geoguia.kaversgames.com.br/?tab=training&sub=quiz',
     ].join('\n');
 
     navigator.clipboard?.writeText(text).then(() => {
@@ -823,6 +1017,52 @@ export const TrainingQuizArena: React.FC<TrainingQuizArenaProps> = ({
     <div className="space-y-6">
       {/* ==================== TOP CONFIGURATION BAR ==================== */}
       <div className="bg-[#FAF7F0] border-2 border-[#171513] p-3.5 space-y-3">
+        {/* Daily Challenge Highlight Banner */}
+        <div className="p-3 bg-[#F3EFE6] border-2 border-[#171513] flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+          <div className="flex items-start sm:items-center gap-2.5 min-w-0">
+            <span className="p-1.5 bg-[#F4C430] border border-[#171513] text-[#171513] shrink-0">
+              <Calendar className="w-4 h-4" />
+            </span>
+            <div className="min-w-0">
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="font-display text-sm font-bold text-[#171513]">
+                  Desafio Diário ({getTodayBrLabel()}) — Mesmas 10 perguntas para todos hoje!
+                </span>
+                {dailyState.streak > 0 && (
+                  <span className="font-mono text-[10px] font-bold uppercase px-2 py-0.5 bg-[#C82323] text-white border border-[#171513] inline-flex items-center gap-1">
+                    <Flame className="w-3 h-3" />
+                    OFENSIVA: {dailyState.streak} {dailyState.streak === 1 ? 'DIA' : 'DIAS'}
+                  </span>
+                )}
+                {todayDailyRecord && (
+                  <span className="font-mono text-[10px] font-bold uppercase px-2 py-0.5 bg-[#0B5D3B] text-white border border-[#171513]">
+                    ✓ HOJE: {todayDailyRecord.correctCount}/10 ({todayDailyRecord.score} PTS)
+                  </span>
+                )}
+              </div>
+              <p className="text-[11px] text-[#5D574C] leading-snug">
+                Carros, bollards reais, postes reais, vegetação, idiomas e DDDs — compartilhe seu placar 🟩🟥 com amigos e lives.
+              </p>
+            </div>
+          </div>
+
+          <button
+            type="button"
+            onClick={() => startNewSession('daily', 10)}
+            className={`px-3.5 py-2 border-2 border-[#171513] font-mono text-xs font-bold uppercase shrink-0 cursor-pointer transition ${
+              category === 'daily'
+                ? 'bg-[#0B5D3B] text-white shadow-[2px_2px_0px_#171513]'
+                : 'bg-[#F4C430] text-[#171513] hover:bg-[#171513] hover:text-[#F4C430] shadow-[2px_2px_0px_#171513]'
+            }`}
+          >
+            {category === 'daily'
+              ? 'Jogando Desafio de Hoje'
+              : todayDailyRecord
+                ? 'Rever Desafio de Hoje'
+                : 'Jogar Desafio do Dia →'}
+          </button>
+        </div>
+
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
           {/* Category Pills */}
           <div className="flex items-center gap-1.5 overflow-x-auto pb-1 sm:pb-0 sm:flex-wrap">
@@ -831,11 +1071,13 @@ export const TrainingQuizArena: React.FC<TrainingQuizArenaProps> = ({
               return (
                 <button
                   key={cat.id}
-                  onClick={() => startNewSession(cat.id, targetCount)}
+                  onClick={() => startNewSession(cat.id, cat.id === 'daily' ? 10 : targetCount)}
                   className={`px-3 py-1.5 border border-[#171513] font-mono text-xs font-bold uppercase whitespace-nowrap shrink-0 cursor-pointer transition ${
                     active
                       ? 'bg-[#171513] text-[#F4C430]'
-                      : 'bg-[#F3EFE6] text-[#171513] hover:bg-[#EAE3D2]'
+                      : cat.id === 'daily'
+                        ? 'bg-[#F4C430]/50 text-[#171513] hover:bg-[#F4C430]'
+                        : 'bg-[#F3EFE6] text-[#171513] hover:bg-[#EAE3D2]'
                   }`}
                 >
                   <span className="sm:hidden">{cat.shortLabel}</span>
@@ -847,20 +1089,24 @@ export const TrainingQuizArena: React.FC<TrainingQuizArenaProps> = ({
 
           {/* Question Count Selector + Ranking Toggle */}
           <div className="flex flex-wrap items-center gap-2 font-mono text-xs shrink-0">
-            <span className="text-[#6E675B] font-bold uppercase">RODADA:</span>
-            {QUESTION_COUNTS.map((cnt) => (
-              <button
-                key={cnt}
-                onClick={() => startNewSession(category, cnt)}
-                className={`px-2.5 py-1 border border-[#171513] font-bold cursor-pointer transition ${
-                  targetCount === cnt
-                    ? 'bg-[#0B5D3B] text-white'
-                    : 'bg-[#F3EFE6] text-[#171513] hover:bg-[#EAE3D2]'
-                }`}
-              >
-                {cnt}Q
-              </button>
-            ))}
+            {category !== 'daily' && (
+              <>
+                <span className="text-[#6E675B] font-bold uppercase">RODADA:</span>
+                {QUESTION_COUNTS.map((cnt) => (
+                  <button
+                    key={cnt}
+                    onClick={() => startNewSession(category, cnt)}
+                    className={`px-2.5 py-1 border border-[#171513] font-bold cursor-pointer transition ${
+                      targetCount === cnt
+                        ? 'bg-[#0B5D3B] text-white'
+                        : 'bg-[#F3EFE6] text-[#171513] hover:bg-[#EAE3D2]'
+                    }`}
+                  >
+                    {cnt}Q
+                  </button>
+                ))}
+              </>
+            )}
 
             <button
               onClick={() => setShowRankingPanel((v) => !v)}

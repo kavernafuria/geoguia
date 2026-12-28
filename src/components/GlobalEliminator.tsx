@@ -1,10 +1,28 @@
 import React, { useMemo, useState } from 'react';
 import { ArrowUpRight, Filter, RotateCcw, Search, Swords, X } from 'lucide-react';
+import { CAMERA_GEN_BY_ID } from '../data/cameraGenerations';
 import { COUNTRIES } from '../data/countries';
 import { DUELS } from '../data/duels';
-import { Country, CountryCode, RoadLineType, ScriptFamily } from '../types/geo';
+import {
+  CameraGenerationId,
+  Country,
+  CountryCode,
+  RoadLineType,
+  ScriptFamily,
+} from '../types/geo';
 import { CountryFlag } from './CountryFlag';
 import { normalizeText } from '../utils/text';
+
+type GenFilterId = CameraGenerationId | 'gen3_only';
+
+const CAMERA_GEN_OPTIONS: { id: GenFilterId; label: string }[] = [
+  { id: 'gen4', label: 'Gen 4 (Nítida)' },
+  { id: 'gen3', label: 'Gen 3 (Clássica)' },
+  { id: 'gen3_only', label: 'Só Gen 3 (Sem Gen 4!)' },
+  { id: 'gen2', label: 'Gen 2 (Halo / Círculo)' },
+  { id: 'shitcam', label: 'Shitcam / Smallcam' },
+  { id: 'gen1', label: 'Gen 1 (Rara)' },
+];
 
 interface GlobalEliminatorProps {
   onOpenCountry: (code: CountryCode) => void;
@@ -22,6 +40,7 @@ const SCRIPT_OPTIONS: ScriptFamily[] = [
   'Latino',
   'Cirílico',
   'Grego',
+  'Georgiano',
   'Árabe',
   'Hebraico',
   'Japonês',
@@ -54,11 +73,12 @@ export const GlobalEliminator: React.FC<GlobalEliminatorProps> = ({
   const [script, setScript] = useState<ScriptFamily | null>(null);
   const [speedUnit, setSpeedUnit] = useState<'km/h' | 'mph' | null>(null);
   const [continent, setContinent] = useState<Country['continent'] | null>(null);
+  const [cameraGen, setCameraGen] = useState<GenFilterId | null>(null);
   const [clueQuery, setClueQuery] = useState('');
 
   const activeFiltersCount =
-    [hemisphere, drivingSide, roadLine, script, speedUnit, continent].filter(Boolean).length +
-    (clueQuery.trim() ? 1 : 0);
+    [hemisphere, drivingSide, roadLine, script, speedUnit, continent, cameraGen].filter(Boolean)
+      .length + (clueQuery.trim() ? 1 : 0);
 
   const resetAll = () => {
     setHemisphere(null);
@@ -67,6 +87,7 @@ export const GlobalEliminator: React.FC<GlobalEliminatorProps> = ({
     setScript(null);
     setSpeedUnit(null);
     setContinent(null);
+    setCameraGen(null);
     setClueQuery('');
   };
 
@@ -79,6 +100,14 @@ export const GlobalEliminator: React.FC<GlobalEliminatorProps> = ({
       if (script && c.script !== script) return false;
       if (speedUnit && c.speedUnit !== speedUnit) return false;
       if (continent && c.continent !== continent) return false;
+      if (cameraGen) {
+        const gens = c.cameraGenerations || [];
+        if (cameraGen === 'gen3_only') {
+          if (!gens.includes('gen3') || gens.includes('gen4')) return false;
+        } else if (!gens.includes(cameraGen)) {
+          return false;
+        }
+      }
 
       if (q) {
         const clueText = Object.values(c.clues)
@@ -91,7 +120,7 @@ export const GlobalEliminator: React.FC<GlobalEliminatorProps> = ({
       }
       return true;
     }).sort((a, b) => a.name.localeCompare(b.name, 'pt-BR'));
-  }, [hemisphere, drivingSide, roadLine, script, speedUnit, continent, clueQuery]);
+  }, [hemisphere, drivingSide, roadLine, script, speedUnit, continent, cameraGen, clueQuery]);
 
   const suggestedDuels = useMemo(() => {
     if (remaining.length < 2 || remaining.length > 12) return [];
@@ -232,8 +261,20 @@ export const GlobalEliminator: React.FC<GlobalEliminatorProps> = ({
               ))}
             </FilterGroup>
 
-            {/* 6. Script */}
-            <FilterGroup label="6. Alfabeto / Escrita" className="md:col-span-2 lg:col-span-3">
+            {/* 6. Camera Generations */}
+            <FilterGroup label="6. Geração de Câmera" className="md:col-span-2 lg:col-span-3">
+              {CAMERA_GEN_OPTIONS.map((opt) => (
+                <ToggleChip
+                  key={opt.id}
+                  active={cameraGen === opt.id}
+                  onClick={() => setCameraGen((v) => (v === opt.id ? null : opt.id))}
+                  label={opt.label}
+                />
+              ))}
+            </FilterGroup>
+
+            {/* 7. Script */}
+            <FilterGroup label="7. Alfabeto / Escrita" className="md:col-span-2 lg:col-span-3">
               {SCRIPT_OPTIONS.map((sc) => (
                 <ToggleChip
                   key={sc}
@@ -309,6 +350,22 @@ export const GlobalEliminator: React.FC<GlobalEliminatorProps> = ({
                 </div>
 
                 <p className="text-xs text-[#433E36] leading-relaxed line-clamp-3">{c.goldenTip}</p>
+
+                {c.cameraGenerations && c.cameraGenerations.length > 0 && (
+                  <div className="flex flex-wrap items-center gap-1 pt-0.5">
+                    {c.cameraGenerations.map((gId) => {
+                      const g = CAMERA_GEN_BY_ID[gId];
+                      return (
+                        <span
+                          key={gId}
+                          className={`font-mono text-[9px] font-bold uppercase px-1.5 py-0.5 border border-[#171513]/60 ${g.badgeBg}`}
+                        >
+                          {g.shortLabel}
+                        </span>
+                      );
+                    })}
+                  </div>
+                )}
               </div>
 
               <div className="px-4 py-2 bg-[#F3EFE6] border-t border-[#171513]/20 flex items-center justify-between font-mono text-[10px] text-[#5D574C]">

@@ -144,6 +144,9 @@ const BASE_COUNTRIES: Country[] = [
         summary: 'Poste branco fino e achatado com pequeno refletor vermelho (lado esquerdo) e branco (lado direito).',
         tags: ['branco', 'refletor vermelho', 'fino'],
         svgId: 'bollard-au',
+        imageUrl: '/images/bollards/bollard-au.jpg',
+        imageCaption: 'Bollard australiano fino/achatado com refletor retangular vermelho (frente) e branco/prata (verso).',
+        imageCredit: 'Plonk It / Google Street View',
       },
       signs: {
         title: 'Velocidade retangular + GIVE WAY preto',
@@ -227,6 +230,9 @@ const BASE_COUNTRIES: Country[] = [
         summary: 'Poste branco com faixa vermelha espessa contornando a parte superior.',
         tags: ['faixa vermelha', 'larga', 'branco'],
         svgId: 'bollard-nz',
+        imageUrl: '/images/bollards/bollard-nz.jpg',
+        imageCaption: 'Bollard neozelandês cilíndrico com faixa vermelha larga contornando o topo.',
+        imageCredit: 'Plonk It / Google Street View',
       },
       signs: {
         title: 'Velocidade redonda + GIVE WAY vermelho',
@@ -791,9 +797,12 @@ const BASE_COUNTRIES: Country[] = [
       },
       bollards: {
         title: 'Branco com faixa preta e refletor branco',
-        summary: 'Muito similar ao sueco, com faixa preta fina e refletor retangular.',
+        summary: 'Poste fino branco com faixa preta inclinada (1 retângulo branco na frente e 2 bolinhas brancas atrás).',
         tags: ['branco', 'faixa preta'],
         svgId: 'bollard-no',
+        imageUrl: '/images/bollards/bollard-no.jpg',
+        imageCaption: 'Bollard norueguês com faixa preta inclinada, retângulo branco na frente e 2 bolinhas brancas atrás.',
+        imageCredit: 'Plonk It / Google Street View',
       },
       signs: {
         title: 'Aviso BRANCO + Pedestre com 4 listras',
@@ -953,6 +962,9 @@ const BASE_COUNTRIES: Country[] = [
         summary: 'Poste branco com faixa vermelha inclinada e refletor vermelho — sem topo preto.',
         tags: ['faixa vermelha', 'sem preto', 'branco'],
         svgId: 'bollard-pl',
+        imageUrl: '/images/bollards/bollard-pl.jpg',
+        imageCaption: 'Bollard polonês clássico: faixa vermelha inclinada sem nada preto e numeração preta embaixo.',
+        imageCredit: 'Plonk It / Google Street View',
       },
       signs: {
         title: 'Aviso AMARELO + Direção verde',
@@ -1028,10 +1040,13 @@ const BASE_COUNTRIES: Country[] = [
         svgId: 'road-fi',
       },
       bollards: {
-        title: 'Topo preto + 2 refletores LARANJAS',
-        summary: 'Bollard branco com topo preto inclinado e dois refletores laranjas (lado direito).',
+        title: 'Faixa preta + 2 refletores LARANJAS',
+        summary: 'Bollard branco com faixa preta horizontal e dois refletores laranjas empilhados (ou azul em pontes).',
         tags: ['topo preto', '2 refletores laranjas'],
         svgId: 'bollard-czsk',
+        imageUrl: '/images/bollards/bollard-cz.jpg',
+        imageCaption: 'Bollard tcheco/eslovaco com dois refletores laranjas empilhados (e versão azul nas pontes).',
+        imageCredit: 'Plonk It / Google Street View',
       },
       signs: {
         title: 'Aviso BRANCO + Placas de rua vermelhas',
@@ -1104,10 +1119,13 @@ const BASE_COUNTRIES: Country[] = [
         svgId: 'road-fi',
       },
       bollards: {
-        title: 'Topo preto + 2 refletores LARANJAS',
-        summary: 'Praticamente idêntico ao tcheco: branco com topo preto e dois refletores laranjas.',
+        title: 'Faixa preta + 2 refletores LARANJAS',
+        summary: 'Praticamente idêntico ao tcheco: branco com faixa preta e dois refletores laranjas empilhados.',
         tags: ['topo preto', '2 refletores laranjas'],
         svgId: 'bollard-czsk',
+        imageUrl: '/images/bollards/bollard-cz.jpg',
+        imageCaption: 'Bollard compartilhado por Eslováquia e República Tcheca (2 refletores laranjas empilhados).',
+        imageCredit: 'Plonk It / Google Street View',
       },
       signs: {
         title: 'Aviso BRANCO + Rua branca c/ borda vermelha',

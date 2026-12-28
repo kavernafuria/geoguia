@@ -199,10 +199,13 @@ export const ASIA_MORE_COUNTRIES: Country[] = [
         svgId: 'road-au',
       },
       bollards: {
-        title: 'Marcos de concreto brancos baixos',
-        summary: 'Marcos quilométricos simples com numeração em cingalês/inglês.',
-        tags: ['simples'],
+        title: 'Marcos de concreto brancos com base preta',
+        summary: 'Marcos baixos de concreto em formato de bloco branco com a base pintada de preto.',
+        tags: ['simples', 'base preta'],
         svgId: 'bollard-za',
+        imageUrl: '/images/bollards/bollard-lk.jpg',
+        imageCaption: 'Clássico marco de concreto branco com base preta nas estradas do Sri Lanka.',
+        imageCredit: 'Plonk It / Google Street View',
       },
       signs: {
         title: 'Trilíngue: Cingalês (redondo) + Tâmil + Inglês',
@@ -654,10 +657,13 @@ export const ASIA_MORE_COUNTRIES: Country[] = [
         svgId: 'road-fi',
       },
       bollards: {
-        title: 'Branco com grande refletor VERMELHO (ou laranja)',
-        summary: 'Bollard branco reto com refletor vermelho bem visível no topo.',
+        title: 'Branco reto com grande refletor VERMELHO (sem preto)',
+        summary: 'Bollard branco fino e reto com grande refletor vermelho/laranja no topo — sem faixa preta.',
         tags: ['vermelho', 'branco'],
         svgId: 'bollard-pl',
+        imageUrl: '/images/bollards/bollard-tr.jpg',
+        imageCaption: 'Bollard turco plano com grande refletor vermelho no topo e sigla rodoviária abaixo.',
+        imageCredit: 'Plonk It / Google Street View',
       },
       signs: {
         title: 'Turco ("DUR", "Cadde", "Sokak", ğ, ş, ı)',
