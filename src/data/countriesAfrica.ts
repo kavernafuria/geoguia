@@ -504,7 +504,7 @@ export const AFRICA_COUNTRIES: Country[] = [
         title: 'FRANCÊS ("Rue", "Route", "Pharmacie")',
         summary: 'Único país da África Ocidental no Street View com francês oficial.',
         tags: ['francês', 'baobá'],
-        svgId: 'sign-sk',
+        svgId: 'sign-fr',
       },
       plates: {
         title: 'AZUIS escuras (ou brancas longas)',

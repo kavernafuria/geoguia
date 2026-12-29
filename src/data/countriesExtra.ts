@@ -830,7 +830,7 @@ export const EXTRA_COUNTRIES: Country[] = [
         title: 'Aviso branco + placas de direção em grupo',
         summary: 'Placas direcionais brancas, verdes e azuis empilhadas; nomes de cidade com fundo branco e borda vermelha.',
         tags: ['aviso branco', 'francês'],
-        svgId: 'sign-sk',
+        svgId: 'sign-fr',
       },
       plates: {
         title: 'Faixa azul à esquerda E à direita (ou amarela antiga atrás)',

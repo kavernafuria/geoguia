@@ -602,6 +602,29 @@ function renderGraphic(svgId: string): React.ReactNode {
           </text>
         </g>
       );
+    case 'sign-fr':
+      return (
+        <g>
+          <polygon points="52,18 86,78 18,78" fill="#ffffff" stroke="#dc2626" strokeWidth="5.5" strokeLinejoin="round" />
+          <text x="52" y="67" textAnchor="middle" fontSize="24" fontWeight="800" fill="#0f172a">
+            !
+          </text>
+          {/* Town entry sign (white + red border) */}
+          <rect x="98" y="20" width="66" height="24" rx="2.5" fill="#ffffff" stroke="#dc2626" strokeWidth="2.8" />
+          <text x="131" y="36" textAnchor="middle" fontSize="9.5" fontWeight="800" fill="#0f172a">
+            VILLE
+          </text>
+          {/* Stacked green & blue directional plates */}
+          <rect x="98" y="49" width="66" height="14" rx="2" fill="#15803d" stroke="#ffffff" strokeWidth="1.4" />
+          <text x="131" y="59" textAnchor="middle" fontSize="7.5" fontWeight="700" fill="#ffffff">
+            N 12  →
+          </text>
+          <rect x="98" y="66" width="66" height="14" rx="2" fill="#1d4ed8" stroke="#ffffff" strokeWidth="1.4" />
+          <text x="131" y="76" textAnchor="middle" fontSize="7.5" fontWeight="700" fill="#ffffff">
+            A 6   ↗
+          </text>
+        </g>
+      );
     case 'sign-jp':
       return (
         <g>

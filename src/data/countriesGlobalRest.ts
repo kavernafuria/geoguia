@@ -969,7 +969,7 @@ export const GLOBAL_REST_COUNTRIES: Country[] = [
         title: 'FRANCÊS (100% padrão França + "Saint-Denis / Saint-Pierre")',
         summary: 'Placas de rua, avisos e rodovias N/D idênticos aos da França.',
         tags: ['francês', 'ue'],
-        svgId: 'sign-sk',
+        svgId: 'sign-fr',
       },
       plates: {
         title: 'Placas francesas UE (código 974 à direita)',
