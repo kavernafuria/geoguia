@@ -421,10 +421,12 @@ export const GLOBAL_REST_COUNTRIES: Country[] = [
         svgId: 'road-fi',
       },
       bollards: {
-        title: 'Postes brancos com faixa preta inclinada',
-        summary: 'Padrão pós-soviético semelhante ao da Rússia.',
+        title: 'Postes brancos com topo preto e refletor vermelho (estilo russo)',
+        summary: 'Padrão pós-soviético semelhante ao da Rússia (branco com topo preto e refletor vermelho encostado no topo).',
         tags: ['faixa preta', 'branco'],
         svgId: 'bollard-ru',
+        imageUrl: '/images/bollards/bollard-ru.jpg',
+        imageCaption: 'Bollard padrão pós-soviético (topo preto e refletor vermelho encostado), comum na Rússia e Cazaquistão.',
       },
       signs: {
         title: 'Cirílico Cazaque (қ, ғ, ң, ә) + Russo',
@@ -725,10 +727,12 @@ export const GLOBAL_REST_COUNTRIES: Country[] = [
         svgId: 'road-fi',
       },
       bollards: {
-        title: 'Sem bollards amarelos da Islândia (postes finos ou sem)',
-        summary: 'Ausência dos bollards amarelos ajuda a descartar Islândia na hora.',
-        tags: ['simples'],
+        title: 'Refletor amarelo/vermelho no guard-rail (sem bollard da Islândia)',
+        summary: 'Usa pequenos refletores amarelos/vermelhos encaixados no guard-rail — ausência de bollards amarelos descarta Islândia na hora.',
+        tags: ['simples', 'amarelo'],
         svgId: 'bollard-no',
+        imageUrl: '/images/bollards/bollard-fo.jpg',
+        imageCaption: 'Refletor amarelo/laranja encaixado dentro do guard-rail típico das Ilhas Faroé.',
       },
       signs: {
         title: 'Feroês (ø, æ, ð — SEM þ!) + placas estilo dinamarquês',
@@ -958,6 +962,8 @@ export const GLOBAL_REST_COUNTRIES: Country[] = [
         summary: 'Mesma sinalização viária da França.',
         tags: ['francês', 'vermelho'],
         svgId: 'bollard-fr',
+        imageUrl: '/images/bollards/bollard-fr.jpg',
+        imageCaption: 'Bollard padrão francês usado também na Ilha da Reunião.',
       },
       signs: {
         title: 'FRANCÊS (100% padrão França + "Saint-Denis / Saint-Pierre")',

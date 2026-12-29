@@ -125,10 +125,12 @@ export const ASIA_MORE_COUNTRIES: Country[] = [
         svgId: 'road-au',
       },
       bollards: {
-        title: 'Postes brancos/pretos baixos nas pontes',
-        summary: 'Muitas pontes curtas sobre canais e rios.',
-        tags: ['preto e branco'],
+        title: 'Postes cilíndricos de concreto listrados vermelho e branco',
+        summary: 'Balizadores redondos de concreto pintados em faixas alternadas vermelhas e brancas nas margens e pontes.',
+        tags: ['vermelho', 'branco'],
         svgId: 'bollard-za',
+        imageUrl: '/images/bollards/bollard-bd.jpg',
+        imageCaption: 'Balizadores de concreto bengaleses redondos com faixas vermelhas e brancas.',
       },
       signs: {
         title: 'Escrita BENGALI dominante',
@@ -582,10 +584,12 @@ export const ASIA_MORE_COUNTRIES: Country[] = [
         svgId: 'road-fi',
       },
       bollards: {
-        title: 'Sem bollards (estepe aberta)',
-        summary: 'Paisagem aberta sem cercas nem balizadores na maior parte do país.',
-        tags: ['estepe'],
+        title: 'Pino branco com 2 faixas vermelhas (em rodovias)',
+        summary: 'Balizadores brancos em formato de pino com duas faixas vermelhas horizontais no topo (raros fora das rotas principais).',
+        tags: ['estepe', 'vermelho', 'branco'],
         svgId: 'bollard-za',
+        imageUrl: '/images/bollards/bollard-mn.jpg',
+        imageCaption: 'Bollard mongol branco em formato de pino com duas faixas vermelhas horizontais.',
       },
       signs: {
         title: 'Cirílico Mongol (ө, ү) + placas azuis',

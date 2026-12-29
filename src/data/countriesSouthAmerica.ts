@@ -400,10 +400,12 @@ export const SOUTH_AMERICA_COUNTRIES: Country[] = [
         svgId: 'road-latam',
       },
       bollards: {
-        title: 'Guard-rails duplos + chevrons preto/amarelo em série',
-        summary: 'Curvas de montanha lotadas de chevrons amarelos/pretos e defensas metálicas duplas.',
-        tags: ['guard-rail duplo', 'chevron', 'amarelo'],
+        title: 'Branco com 2 refletores VERMELHOS em faixa preta (ou listrado)',
+        summary: 'Bollard chanfrado branco com dois refletores vermelhos em faixa preta inclinada (parecido com o da Tchéquia, mas vermelho) ou poste listrado vermelho/branco.',
+        tags: ['guard-rail duplo', 'vermelho', 'bollard'],
         svgId: 'bollard-mx',
+        imageUrl: '/images/bollards/bollard-ec.jpg',
+        imageCaption: 'Bollards equatorianos: poste listrado vermelho/branco e modelo branco com dois refletores vermelhos.',
       },
       signs: {
         title: 'PARE + Placas de velocidade retangulares brancas',

@@ -143,10 +143,12 @@ export const EXTRA_COUNTRIES: Country[] = [
         svgId: 'road-latam',
       },
       bollards: {
-        title: 'Balizadores flexíveis laranjas no centro',
-        summary: 'Bastões laranjas/vermelhos comuns em faixas centrais e cruzamentos urbanos.',
-        tags: ['laranja', 'flexível'],
+        title: 'Branco com refletor CIRCULAR branco/amarelo em faixa preta',
+        summary: 'Balizador branco com faixa preta inclinada e refletor circular (branco na frente, amarelo atrás) — além de bastões laranjas urbanos.',
+        tags: ['laranja', 'circular'],
         svgId: 'bollard-fi',
+        imageUrl: '/images/bollards/bollard-kr.jpg',
+        imageCaption: 'Bollard sul-coreano branco com faixa preta inclinada e refletor redondo (branco na frente, amarelo atrás).',
       },
       signs: {
         title: 'Placas azuis bilíngues (Hangul)',
@@ -226,10 +228,12 @@ export const EXTRA_COUNTRIES: Country[] = [
         svgId: 'road-latam',
       },
       bollards: {
-        title: 'Bastões laranjas / refletores de curva',
-        summary: 'Balizadores laranjas em divisórias de pista e placas chevron pretas/amarelas.',
+        title: 'Placa preta com 3 círculos amarelos ou refletor circular no topo',
+        summary: 'Sinalizadores verticais listrados preto/amarelo com placa de 3 pontos amarelos e refletores redondos sobre guard-rails.',
         tags: ['laranja', 'amarelo'],
         svgId: 'bollard-fi',
+        imageUrl: '/images/bollards/bollard-tw.jpg',
+        imageCaption: 'Balizador taiwanês com listras amarelas/pretas e refletor circular no topo do guard-rail.',
       },
       signs: {
         title: 'Placas verdes/azuis em Chinês Tradicional',
@@ -395,10 +399,12 @@ export const EXTRA_COUNTRIES: Country[] = [
         svgId: 'road-au',
       },
       bollards: {
-        title: 'Marcos de concreto preto e branco',
-        summary: 'Blocos baixos pintados em faixas pretas e brancas nas margens e pontes.',
-        tags: ['preto e branco'],
+        title: 'Marcos de concreto amarelos/brancos (waystones) ou blocos P&B',
+        summary: 'Marcos quilométricos altos pintados de amarelo e branco com siglas de cidades e distâncias nas faces.',
+        tags: ['preto e branco', 'amarelo'],
         svgId: 'bollard-za',
+        imageUrl: '/images/bollards/bollard-id.jpg',
+        imageCaption: 'Marcos quilométricos indonésios amarelos e brancos indicando siglas de cidades e distâncias.',
       },
       signs: {
         title: 'Placas verdes/amarelas em Bahasa Indonesia',

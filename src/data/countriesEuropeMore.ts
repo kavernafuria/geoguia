@@ -385,10 +385,12 @@ export const EUROPE_MORE_COUNTRIES: Country[] = [
         svgId: 'road-fi',
       },
       bollards: {
-        title: 'Branco com topo preto + refletor VERMELHO/LARANJA',
-        summary: 'Faixa preta no topo com refletor vermelho bem visível no lado direito.',
+        title: 'Branco com topo preto + refletor VERMELHO ESCURO / pino no topo',
+        summary: 'Capuz preto no topo (muitas vezes com pequeno pino redondo) e refletor vermelho escuro quase preto.',
         tags: ['topo preto', 'refletor vermelho'],
         svgId: 'bollard-se',
+        imageUrl: '/images/bollards/bollard-at.jpg',
+        imageCaption: 'Bollard austríaco com topo preto, pino superior característico e refletor vermelho escuro.',
       },
       signs: {
         title: 'Cidade BRANCA c/ borda azul + "Straße / Gasse"',
@@ -710,10 +712,12 @@ export const EUROPE_MORE_COUNTRIES: Country[] = [
         svgId: 'road-fi',
       },
       bollards: {
-        title: 'Branco com faixa preta e refletor',
-        summary: 'Bollard branco com faixa preta no topo.',
+        title: 'Branco com faixa preta e 3 parafusos no refletor cinza',
+        summary: 'Bollard branco estilo alemão com refletor cinza vertical preso por 3 parafusos na frente (e 4 atrás, vs. 2 na Alemanha).',
         tags: ['faixa preta', 'branco'],
         svgId: 'bollard-no',
+        imageUrl: '/images/bollards/bollard-lu.jpg',
+        imageCaption: 'Bollard luxemburguês com faixa preta inclinada e refletor cinza preso por 3 parafusos.',
       },
       signs: {
         title: 'Francês ("Rue") + Alemão/Luxemburguês ("Strooss")',
@@ -1362,10 +1366,12 @@ export const EUROPE_MORE_COUNTRIES: Country[] = [
         svgId: 'road-fi',
       },
       bollards: {
-        title: 'Marcos simples / guard-rails',
-        summary: 'Poucos bollards; estradas montanhosas com muretas simples.',
-        tags: ['simples'],
+        title: 'Triangular branco com faixa preta e refletor vermelho (estilo Itália)',
+        summary: 'Quando há bollards na Albânia, segue o padrão triangular branco com faixa preta e refletor vermelho no topo.',
+        tags: ['simples', 'vermelho'],
         svgId: 'bollard-ru',
+        imageUrl: '/images/bollards/bollard-it.jpg',
+        imageCaption: 'Bollard triangular branco com faixa preta e refletor vermelho (usado na Itália e Albânia).',
       },
       signs: {
         title: 'Albanês ("Rruga", "Lavazh", "ë") + aviso branco',
@@ -1519,10 +1525,12 @@ export const EUROPE_MORE_COUNTRIES: Country[] = [
         svgId: 'road-fi',
       },
       bollards: {
-        title: 'Brancos simples ou pretos/brancos',
-        summary: 'Balizadores brancos retos com refletor pequeno.',
-        tags: ['branco'],
+        title: 'Redondo fino branco c/ refletor vermelho (ou estilo Croácia)',
+        summary: 'Balizadores brancos cilíndricos finos com refletor vermelho vertical (exclusivos) ou modelos com faixa preta inclinada.',
+        tags: ['branco', 'vermelho'],
         svgId: 'bollard-ru',
+        imageUrl: '/images/bollards/bollard-mk.jpg',
+        imageCaption: 'Bollards da Macedônia do Norte: cilíndrico fino com topo preto/refletor vermelho ou modelo inclinado.',
       },
       signs: {
         title: 'Placas AMARELAS bilíngues (Cirílico ѓ/ќ + Latino)',

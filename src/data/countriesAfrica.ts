@@ -494,9 +494,11 @@ export const AFRICA_COUNTRIES: Country[] = [
       },
       bollards: {
         title: 'Bollards estilo francês (cilíndrico c/ vermelho) em rodovias',
-        summary: 'Algumas rodovias principais usam balizadores parecidos com os da França.',
+        summary: 'Rodovias principais usam balizadores cilíndricos brancos com topo/anel vermelho no mesmo padrão francês.',
         tags: ['francês', 'vermelho'],
         svgId: 'bollard-fr',
+        imageUrl: '/images/bollards/bollard-fr.jpg',
+        imageCaption: 'Bollard estilo francês (branco pontiagudo com faixa/refletor vermelho) também usado no Senegal.',
       },
       signs: {
         title: 'FRANCÊS ("Rue", "Route", "Pharmacie")',

@@ -483,10 +483,12 @@ const BASE_COUNTRIES: Country[] = [
         svgId: 'road-latam',
       },
       bollards: {
-        title: 'Marcos de concreto ou balizadores brancos',
-        summary: 'Marcos quilométricos brancos baixos e balizadores simples com refletor branco/amarelo.',
-        tags: ['branco', 'simples'],
+        title: 'Postes brancos cilíndricos com base preta',
+        summary: 'Balizadores brancos cilíndricos ou planos com a base pintada de preto (às vezes com faixa amarela ou branca no topo).',
+        tags: ['branco', 'base preta'],
         svgId: 'bollard-mx',
+        imageUrl: '/images/bollards/bollard-mx.jpg',
+        imageCaption: 'Bollards mexicanos brancos com base preta na margem da rodovia.',
       },
       signs: {
         title: 'ALTO + Placas amarelas de aviso',
@@ -877,10 +879,12 @@ const BASE_COUNTRIES: Country[] = [
         svgId: 'road-fi',
       },
       bollards: {
-        title: 'Postes finos de neve / poucos bollards',
-        summary: 'Menos bollards tradicionais; estacas finas laranjas/pretas marcam a borda para a neve.',
+        title: 'Estacas laranjas de neve com refletor no topo',
+        summary: 'Estacas finas laranjas com pequeno refletor prateado bem próximo ao topo (além de bollards estilo báltico com refletor branco).',
         tags: ['estaca neve', 'laranja'],
         svgId: 'bollard-fi',
+        imageUrl: '/images/bollards/bollard-fi.jpg',
+        imageCaption: 'Estaca de neve finlandesa laranja com refletor prateado bem próximo ao topo.',
       },
       signs: {
         title: 'Aviso AMARELO + Pedestre com 5 listras',

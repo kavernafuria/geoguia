@@ -134,9 +134,11 @@ export const NEW_2026_COUNTRIES: Country[] = [
       },
       bollards: {
         title: 'Branco c/ topo preto ou faixa preta inclinada',
-        summary: 'Estilo ex-Iugoslávia (semelhante à Croácia/Sérvia): refletor vermelho na direita e branco na esquerda.',
+        summary: 'Estilo ex-Iugoslávia (semelhante à Croácia/Eslovênia): refletor vermelho no topo/faixa preta na frente e branco atrás.',
         tags: ['topo preto', 'faixa preta', 'vermelho'],
         svgId: 'bollard-it',
+        imageUrl: '/images/bollards/bollard-hr.jpg',
+        imageCaption: 'Bollard padrão Croácia/Bósnia com faixa preta inclinada próxima ao topo e refletor vermelho.',
       },
       signs: {
         title: 'Placas de cidade AMARELAS (Latino e/ou Cirílico)',
@@ -213,10 +215,12 @@ export const NEW_2026_COUNTRIES: Country[] = [
         svgId: 'road-fi',
       },
       bollards: {
-        title: 'Postes brancos c/ refletor vermelho + blocos P&B',
-        summary: 'Balizadores brancos com refletor vermelho vertical e muretas baixas pintadas de preto e branco nas curvas.',
+        title: 'Postes brancos c/ topo preto e refletor vermelho (estilo russo)',
+        summary: 'Balizadores brancos com topo preto e refletor vermelho vertical (estilo pós-soviético) e muretas P&B nas curvas.',
         tags: ['branco', 'vermelho', 'preto e branco'],
         svgId: 'bollard-pl',
+        imageUrl: '/images/bollards/bollard-ru.jpg',
+        imageCaption: 'Bollard branco com topo preto e refletor vermelho usado na Geórgia e países vizinhos.',
       },
       signs: {
         title: 'Bilíngue GEORGIANO + Inglês (placas azuis/verdes)',
