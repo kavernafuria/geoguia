@@ -350,7 +350,7 @@ export const AFRICA_COUNTRIES: Country[] = [
         title: 'Inglês + muitas fachadas religiosas/comerciais',
         summary: 'Placas em inglês com nomes como Accra, Kumasi, Tamale e códigos de telefone +233.',
         tags: ['inglês', 'gana'],
-        svgId: 'sign-co',
+        svgId: 'sign-stop-generic',
       },
       plates: {
         title: 'Brancas (particulares) e AMARELAS (comerciais)',
@@ -426,7 +426,7 @@ export const AFRICA_COUNTRIES: Country[] = [
         title: 'Inglês + fachadas densas (Lagos, Abuja, Ibadan)',
         summary: 'Muitas placas comerciais em inglês e códigos estaduais nas placas de carro.',
         tags: ['inglês', 'nigéria'],
-        svgId: 'sign-co',
+        svgId: 'sign-stop-generic',
       },
       plates: {
         title: 'Brancas com letras AZUIS ou VERDES',
@@ -582,7 +582,7 @@ export const AFRICA_COUNTRIES: Country[] = [
         title: 'Inglês + Suaíli ("M-PESA" em todo lugar!)',
         summary: 'Lojas pintadas de verde com "M-PESA" e placas em inglês/suaíli entregam o Quênia na hora.',
         tags: ['m-pesa', 'inglês', 'suaíli'],
-        svgId: 'sign-co',
+        svgId: 'sign-stop-generic',
       },
       plates: {
         title: 'Branca frente + AMARELA atrás ("Kxx")',
@@ -658,7 +658,7 @@ export const AFRICA_COUNTRIES: Country[] = [
         title: 'Inglês + anúncios "MTN" (amarelo) e "Airtel" (vermelho)',
         summary: 'Muitas fachadas amarelas da MTN (em vez do verde M-PESA do Quênia).',
         tags: ['inglês', 'mtn'],
-        svgId: 'sign-co',
+        svgId: 'sign-stop-generic',
       },
       plates: {
         title: 'Branca frente + AMARELA atrás ("Uxx")',
@@ -737,7 +737,7 @@ export const AFRICA_COUNTRIES: Country[] = [
         title: 'Kinyarwanda + Inglês + Francês ("KN / KG / KK")',
         summary: 'Mistura dos três idiomas e placas de rua com códigos KN/KG/KK em Kigali.',
         tags: ['kinyarwanda', 'kn', 'mão direita'],
-        svgId: 'sign-co',
+        svgId: 'sign-stop-generic',
       },
       plates: {
         title: 'Brancas (frente) e AMARELAS (trás) — padrão "RAx"',

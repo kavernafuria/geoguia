@@ -478,6 +478,58 @@ function renderGraphic(svgId: string): React.ReactNode {
           </text>
         </g>
       );
+    case 'sign-pare-latam':
+      return (
+        <g>
+          <polygon points="48,20 76,20 92,36 92,64 76,80 48,80 32,64 32,36" fill="#dc2626" stroke="#ffffff" strokeWidth="3" />
+          <text x="62" y="56" textAnchor="middle" fontSize="16" fontWeight="800" fill="#ffffff">
+            PARE
+          </text>
+          <polygon points="134,18 164,48 134,78 104,48" fill="#facc15" stroke="#0f172a" strokeWidth="2.5" />
+          <text x="134" y="55" textAnchor="middle" fontSize="22" fontWeight="800" fill="#0f172a">
+            !
+          </text>
+        </g>
+      );
+    case 'sign-stop-generic':
+      return (
+        <g>
+          <polygon points="48,20 76,20 92,36 92,64 76,80 48,80 32,64 32,36" fill="#dc2626" stroke="#ffffff" strokeWidth="3" />
+          <text x="62" y="56" textAnchor="middle" fontSize="16" fontWeight="800" fill="#ffffff">
+            STOP
+          </text>
+          <polygon points="134,18 164,48 134,78 104,48" fill="#facc15" stroke="#0f172a" strokeWidth="2.5" />
+          <text x="134" y="55" textAnchor="middle" fontSize="22" fontWeight="800" fill="#0f172a">
+            !
+          </text>
+        </g>
+      );
+    case 'sign-eu-warn':
+      return (
+        <g>
+          <polygon points="56,18 90,78 22,78" fill="#ffffff" stroke="#dc2626" strokeWidth="5.5" strokeLinejoin="round" />
+          <text x="56" y="67" textAnchor="middle" fontSize="24" fontWeight="800" fill="#0f172a">
+            !
+          </text>
+          <circle cx="132" cy="48" r="25" fill="#ffffff" stroke="#dc2626" strokeWidth="5.5" />
+          <text x="132" y="55" textAnchor="middle" fontSize="20" fontWeight="800" fill="#0f172a">
+            50
+          </text>
+        </g>
+      );
+    case 'sign-eu-yellow':
+      return (
+        <g>
+          <polygon points="56,18 90,78 22,78" fill="#facc15" stroke="#dc2626" strokeWidth="5.5" strokeLinejoin="round" />
+          <text x="56" y="67" textAnchor="middle" fontSize="24" fontWeight="800" fill="#0f172a">
+            !
+          </text>
+          <circle cx="132" cy="48" r="25" fill="#ffffff" stroke="#dc2626" strokeWidth="5.5" />
+          <text x="132" y="55" textAnchor="middle" fontSize="20" fontWeight="800" fill="#0f172a">
+            50
+          </text>
+        </g>
+      );
     case 'sign-co':
       return (
         <g>
@@ -667,7 +719,7 @@ function renderGraphic(svgId: string): React.ReactNode {
             60
           </text>
           <text x="90" y="90" textAnchor="middle" fontSize="10" fontWeight="800" fill="#0f172a">
-            MPH (Reino Unido)
+            MPH
           </text>
         </g>
       );
@@ -780,10 +832,10 @@ function renderGraphic(svgId: string): React.ReactNode {
         <g>
           <rect x="24" y="22" width="132" height="56" rx="4" fill="#15803d" stroke="#ffffff" strokeWidth="2.5" />
           <text x="90" y="45" textAnchor="middle" fontSize="13" fontWeight="800" fill="#ffffff">
-            عمّان / دبي
+            وسط المدينة ←
           </text>
           <text x="90" y="65" textAnchor="middle" fontSize="10.5" fontWeight="800" fill="#dcfce7">
-            AMMAN / DUBAI
+            CITY CENTER ←
           </text>
         </g>
       );

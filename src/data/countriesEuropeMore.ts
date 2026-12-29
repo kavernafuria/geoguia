@@ -63,7 +63,7 @@ export const EUROPE_MORE_COUNTRIES: Country[] = [
         title: 'Aviso branco + Pedestre azul + texto "õ / ä / ö / ü"',
         summary: 'Triângulo de aviso branco; direções principais em placas AZUIS.',
         tags: ['õ', 'tänav', 'tee'],
-        svgId: 'sign-cz',
+        svgId: 'sign-eu-warn',
       },
       plates: {
         title: 'Padrão UE branca (faixa azul "EST")',
@@ -146,7 +146,7 @@ export const EUROPE_MORE_COUNTRIES: Country[] = [
         title: 'Aviso branco + letras ā, ē, ī, ū / "Iela"',
         summary: 'Placas azuis de cidade e nomes com barras retas sobre as vogais.',
         tags: ['ā ē ī ū', 'iela'],
-        svgId: 'sign-cz',
+        svgId: 'sign-eu-warn',
       },
       plates: {
         title: 'Padrão UE branca (faixa azul "LV")',
@@ -229,7 +229,7 @@ export const EUROPE_MORE_COUNTRIES: Country[] = [
         title: 'Aviso branco + letra "ė" e "Gatvė (g.)"',
         summary: 'Placas de cidade brancas com borda preta fina e abreviação "g." nas ruas.',
         tags: ['ė', 'gatvė', 'ogonek'],
-        svgId: 'sign-cz',
+        svgId: 'sign-eu-warn',
       },
       plates: {
         title: 'Padrão UE branca (faixa azul "LT")',
@@ -478,7 +478,7 @@ export const EUROPE_MORE_COUNTRIES: Country[] = [
         title: 'Autoestrada VERDE + direções AZUIS (sem "ß")',
         summary: 'Na Suíça, autoestradas são VERDES e estradas principais são AZUIS (o inverso da Alemanha!).',
         tags: ['strasse', 'verde', 'azul'],
-        svgId: 'sign-de',
+        svgId: 'sign-eu-warn',
       },
       plates: {
         title: 'Branca SEM faixa azul UE (dianteira curta)',
@@ -564,7 +564,7 @@ export const EUROPE_MORE_COUNTRIES: Country[] = [
         title: 'Placas direcionais AZUIS + Holandês (Straat, Weg)',
         summary: 'Sinalização direcional azul limpa e placas de trânsito bem padronizadas.',
         tags: ['holandês', 'azul', 'ij'],
-        svgId: 'sign-de',
+        svgId: 'sign-eu-warn',
       },
       plates: {
         title: 'AMARELAS frente e trás (com faixa azul UE)',
@@ -645,7 +645,7 @@ export const EUROPE_MORE_COUNTRIES: Country[] = [
         title: 'Bilíngue / Holandês + Francês + placa de pedestre laranja/azul',
         summary: 'Placas de direção azuis ou brancas; Bruxelas tem placas bilíngues (Rue / Straat).',
         tags: ['bilíngue', 'holandês', 'francês'],
-        svgId: 'sign-cz',
+        svgId: 'sign-eu-warn',
       },
       plates: {
         title: 'BRANCA com TEXTO VERMELHO (UE "B")',
@@ -723,7 +723,7 @@ export const EUROPE_MORE_COUNTRIES: Country[] = [
         title: 'Francês ("Rue") + Alemão/Luxemburguês ("Strooss")',
         summary: 'Placas direcionais amarelas ou azuis com textos em francês.',
         tags: ['francês', 'strooss'],
-        svgId: 'sign-de',
+        svgId: 'sign-eu-warn',
       },
       plates: {
         title: 'AMARELAS (UE "L")',
@@ -808,7 +808,7 @@ export const EUROPE_MORE_COUNTRIES: Country[] = [
         title: 'Aviso branco + placas de rua baixas + "Vej / Gade"',
         summary: 'Triângulo de aviso branco; placas direcionais brancas com texto vermelho ou azul.',
         tags: ['ø', 'æ', 'vej'],
-        svgId: 'sign-cz',
+        svgId: 'sign-eu-warn',
       },
       plates: {
         title: 'Branca UE ("DK") ou AMARELA/MEIO-AMARELA em vans',
@@ -890,7 +890,7 @@ export const EUROPE_MORE_COUNTRIES: Country[] = [
         title: 'Aviso AMARELO + letras þ e ð',
         summary: 'Triângulos de aviso com fundo amarelo e palavras islandesas com þ, ð, æ, ö.',
         tags: ['þ', 'ð', 'aviso amarelo'],
-        svgId: 'sign-pl',
+        svgId: 'sign-eu-yellow',
       },
       plates: {
         title: 'Branca limpa com texto AZUL escuro (sem faixa UE)',
@@ -975,7 +975,7 @@ export const EUROPE_MORE_COUNTRIES: Country[] = [
         title: 'Aviso branco + letras ő / ű + "Utca"',
         summary: 'Sinalização com o idioma húngaro inconfundível; placas de rua brancas.',
         tags: ['ő', 'ű', 'utca'],
-        svgId: 'sign-cz',
+        svgId: 'sign-eu-warn',
       },
       plates: {
         title: 'Padrão UE branca (faixa azul "H")',
@@ -1060,7 +1060,7 @@ export const EUROPE_MORE_COUNTRIES: Country[] = [
         title: 'Aviso branco + Romeno (ă, ș, ț, Strada)',
         summary: 'Placas com idioma românico e acentos exclusivos ă, ș, ț.',
         tags: ['ă', 'ș', 'ț', 'strada'],
-        svgId: 'sign-cz',
+        svgId: 'sign-eu-warn',
       },
       plates: {
         title: 'Padrão UE branca (faixa azul "RO")',
@@ -1140,7 +1140,7 @@ export const EUROPE_MORE_COUNTRIES: Country[] = [
         title: 'Aviso branco + Croata (č, ć, đ) + placas amarelas de vila',
         summary: 'Nomes de vilarejos frequentemente em placa amarela; autoestradas em verde.',
         tags: ['ć', 'đ', 'ulica'],
-        svgId: 'sign-pl',
+        svgId: 'sign-eu-yellow',
       },
       plates: {
         title: 'Padrão UE branca (faixa azul "HR")',
@@ -1217,7 +1217,7 @@ export const EUROPE_MORE_COUNTRIES: Country[] = [
         title: 'Cidade AMARELA + Esloveno (č, š, ž sem ć/đ)',
         summary: 'Placas amarelas de cidade e palavra "Cesta" (estrada) muito comum.',
         tags: ['cesta', 'placa amarela'],
-        svgId: 'sign-pl',
+        svgId: 'sign-eu-yellow',
       },
       plates: {
         title: 'Padrão UE branca (faixa azul "SLO")',
@@ -1377,7 +1377,7 @@ export const EUROPE_MORE_COUNTRIES: Country[] = [
         title: 'Albanês ("Rruga", "Lavazh", "ë") + aviso branco',
         summary: 'Palavras albanesas cheias de ë, ç, xh, q e placas azuis de cidade.',
         tags: ['rruga', 'ë', 'rift'],
-        svgId: 'sign-cz',
+        svgId: 'sign-eu-warn',
       },
       plates: {
         title: 'DUPLA faixa azul (esquerda e direita, "AL")',
@@ -1457,7 +1457,7 @@ export const EUROPE_MORE_COUNTRIES: Country[] = [
         title: 'Aviso branco + Eslavo latino ("Ulica / Put")',
         summary: 'Idioma eslavo em alfabeto latino (raramente cirílico) e placas amarelas de cidade.',
         tags: ['ulica', 'rift', 'eslavo'],
-        svgId: 'sign-pl',
+        svgId: 'sign-eu-yellow',
       },
       plates: {
         title: 'Branca c/ faixa azul estreita "MNE" (sem estrelas UE)',
@@ -1536,7 +1536,7 @@ export const EUROPE_MORE_COUNTRIES: Country[] = [
         title: 'Placas AMARELAS bilíngues (Cirílico ѓ/ќ + Latino)',
         summary: 'Nomes de cidades em fundo amarelo em cirílico e latino.',
         tags: ['cirílico', 'ѓ', 'placa amarela'],
-        svgId: 'sign-pl',
+        svgId: 'sign-eu-yellow',
       },
       plates: {
         title: 'Branca com faixa azul estreita "NMK/MK" + selo vermelho',

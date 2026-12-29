@@ -59,7 +59,7 @@ export const ISLANDS_MORE_COUNTRIES: Country[] = [
         title: 'Estilo britânico + Inglês / Maltês ("Triq")',
         summary: 'Placas europeias brancas com palavras em Maltês (Triq, Żona) e Inglês; limite em km/h.',
         tags: ['triq', 'maltês', 'inglês'],
-        svgId: 'sign-gb',
+        svgId: 'sign-eu-warn',
       },
       plates: {
         title: 'Padrão UE branca frente e trás ("M")',
@@ -140,7 +140,7 @@ export const ISLANDS_MORE_COUNTRIES: Country[] = [
         title: 'Bilíngue GREGO + INGLÊS',
         summary: 'Placas direcionais verdes/azuis sempre trazem o nome em alfabeto grego e logo abaixo em inglês.',
         tags: ['grego', 'inglês', 'bilíngue'],
-        svgId: 'sign-gr',
+        svgId: 'sign-eu-warn',
       },
       plates: {
         title: 'Traseira AMARELA (e locadoras VERMELHA)',

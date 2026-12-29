@@ -278,7 +278,7 @@ export const GLOBAL_REST_COUNTRIES: Country[] = [
         title: 'PARE (não ALTO!) + "RD$" / 809',
         summary: 'Usa PARE em vez de ALTO; telefones 809/829/849 entregam na hora.',
         tags: ['pare', '809', 'caribe'],
-        svgId: 'sign-co',
+        svgId: 'sign-pare-latam',
       },
       plates: {
         title: 'SEM PLACA DIANTEIRA (traseira branca curta)',
@@ -432,7 +432,7 @@ export const GLOBAL_REST_COUNTRIES: Country[] = [
         title: 'Cirílico Cazaque (қ, ғ, ң, ә) + Russo',
         summary: 'Placas azuis de cidade com grafia cazaque e russa.',
         tags: ['cirílico', 'қ', 'cazaque'],
-        svgId: 'sign-cz',
+        svgId: 'sign-eu-warn',
       },
       plates: {
         title: 'Branca com bandeira azul-celeste "KZ" à esquerda',
@@ -509,7 +509,7 @@ export const GLOBAL_REST_COUNTRIES: Country[] = [
         title: 'Cirílico Quirguiz (ө, ү, ң) + Russo',
         summary: 'Placas azuis/brancas em cirílico com nomes como Bishkek, Osh, Issyk-Kul.',
         tags: ['cirílico', 'ө', 'ң'],
-        svgId: 'sign-cz',
+        svgId: 'sign-eu-warn',
       },
       plates: {
         title: 'Branca com FAIXA VERMELHA à esquerda ("KG")',
@@ -738,7 +738,7 @@ export const GLOBAL_REST_COUNTRIES: Country[] = [
         title: 'Feroês (ø, æ, ð — SEM þ!) + placas estilo dinamarquês',
         summary: 'Palavras como "Vegur" e "Gøta" com letras ø e ð.',
         tags: ['ø', 'ð', 'feroês'],
-        svgId: 'sign-cz',
+        svgId: 'sign-eu-warn',
       },
       plates: {
         title: 'Branca com faixa azul "FO" e texto azul',
@@ -815,7 +815,7 @@ export const GLOBAL_REST_COUNTRIES: Country[] = [
         title: 'Groenlandês (palavras longas c/ q/k) + Dinamarquês',
         summary: 'Placas estilo dinamarquês bilíngues.',
         tags: ['groenlandês', 'dinamarquês'],
-        svgId: 'sign-cz',
+        svgId: 'sign-eu-warn',
       },
       plates: {
         title: 'Brancas com prefixo "GR" (sem faixa UE)',
@@ -891,7 +891,7 @@ export const GLOBAL_REST_COUNTRIES: Country[] = [
         title: 'Holandês ("Weg", "Straat") + Papiamento ("Kaya")',
         summary: 'Mistura única de holandês com papiamento no Caribe.',
         tags: ['holandês', 'papiamento', 'kaya'],
-        svgId: 'sign-co',
+        svgId: 'sign-pare-latam',
       },
       plates: {
         title: 'Curtas brancas/coloridas estilo americano',

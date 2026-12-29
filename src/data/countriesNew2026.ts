@@ -59,7 +59,7 @@ export const NEW_2026_COUNTRIES: Country[] = [
         title: 'PARE + Costas pretas + Velocidade com dígitos grossos',
         summary: 'Muitas placas têm o verso pintado de preto (como no Brasil!), mas tudo escrito em Espanhol ("PARE", "DESPACIO").',
         tags: ['pare', 'costas pretas', 'espanhol'],
-        svgId: 'sign-co',
+        svgId: 'sign-pare-latam',
       },
       plates: {
         title: 'Mercosul (faixa azul no topo) ou branca c/ detalhes vermelhos',
@@ -144,7 +144,7 @@ export const NEW_2026_COUNTRIES: Country[] = [
         title: 'Placas de cidade AMARELAS (Latino e/ou Cirílico)',
         summary: 'Placas amarelas com borda preta; na Republika Srpska trazem Cirílico em destaque.',
         tags: ['cidade amarela', 'cirílico', 'latino'],
-        svgId: 'sign-de',
+        svgId: 'sign-eu-warn',
       },
       plates: {
         title: 'Branca com faixa azul "BIH" (sem estrelas UE)',
@@ -226,7 +226,7 @@ export const NEW_2026_COUNTRIES: Country[] = [
         title: 'Bilíngue GEORGIANO + Inglês (placas azuis/verdes)',
         summary: 'Placas direcionais modernas sempre exibem a escrita georgiana redonda acompanhada da transliteração latina.',
         tags: ['georgiano', 'bilíngue'],
-        svgId: 'sign-cz',
+        svgId: 'sign-eu-warn',
       },
       plates: {
         title: 'Branca com faixa azul "GE" à esquerda (`AB-123-CD`)',

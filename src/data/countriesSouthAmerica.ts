@@ -61,7 +61,7 @@ export const SOUTH_AMERICA_COUNTRIES: Country[] = [
         title: 'PARE + Velocidade redonda (não retangular)',
         summary: 'Placa de velocidade em círculo vermelho; placas de aviso em losango amarelo.',
         tags: ['pare', 'losango amarelo'],
-        svgId: 'sign-co',
+        svgId: 'sign-pare-latam',
       },
       plates: {
         title: 'Mercosul ou brancas limpas (sem ponto preto)',
@@ -148,7 +148,7 @@ export const SOUTH_AMERICA_COUNTRIES: Country[] = [
         title: 'PARE + Estrela amarela / losangos',
         summary: 'Placa octogonal PARE; velocidade redonda e aviso em losango amarelo.',
         tags: ['pare', 'losango amarelo'],
-        svgId: 'sign-co',
+        svgId: 'sign-pare-latam',
       },
       plates: {
         title: 'PRETA c/ letras brancas (efeito "ponto no meio") ou Mercosul',
@@ -235,7 +235,7 @@ export const SOUTH_AMERICA_COUNTRIES: Country[] = [
         title: 'PARE + Velocidade redonda + placas "Ruta CH"',
         summary: 'Sinalização limpa com escudo branco/preto e placas de aviso em losango amarelo.',
         tags: ['pare', 'losango amarelo'],
-        svgId: 'sign-co',
+        svgId: 'sign-pare-latam',
       },
       plates: {
         title: 'Brancas limpas (letras pretas)',
@@ -411,7 +411,7 @@ export const SOUTH_AMERICA_COUNTRIES: Country[] = [
         title: 'PARE + Placas de velocidade retangulares brancas',
         summary: 'Escudos de rodovia "E-xx" e placas de aviso em losango amarelo.',
         tags: ['pare', 'dólar'],
-        svgId: 'sign-co',
+        svgId: 'sign-pare-latam',
       },
       plates: {
         title: 'Brancas (particulares) e LARANJAS (táxis/ônibus)',
@@ -496,7 +496,7 @@ export const SOUTH_AMERICA_COUNTRIES: Country[] = [
         title: 'PARE + Pinturas políticas em muros de adobe/tijolo',
         summary: 'Muros de barro e tijolo frequentemente pintados com siglas políticas ou propagandas locais.',
         tags: ['pare', 'muros pintados'],
-        svgId: 'sign-co',
+        svgId: 'sign-pare-latam',
       },
       plates: {
         title: 'Brancas com caracteres azuis',

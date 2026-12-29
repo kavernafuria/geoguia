@@ -239,7 +239,7 @@ export const EXTRA_COUNTRIES: Country[] = [
         title: 'Placas verdes/azuis em Chinês Tradicional',
         summary: 'Ideogramas tradicionais sem Kana; escudos de rodovia em formato de flor de ameixeira (nacionais).',
         tags: ['chinês', 'verde', 'azul'],
-        svgId: 'sign-ca',
+        svgId: 'sign-stop-generic',
       },
       plates: {
         title: 'Brancas curtas (caracteres pretos)',
@@ -326,7 +326,7 @@ export const EXTRA_COUNTRIES: Country[] = [
         title: 'Placas brancas/azuis em Tailandês + número de rota',
         summary: 'Placas direcionais verdes ou azuis com escrita tailandesa; escudos brancos numerados.',
         tags: ['tailandês', 'verde', 'azul'],
-        svgId: 'sign-ca',
+        svgId: 'sign-stop-generic',
       },
       plates: {
         title: 'Brancas limpas (táxis/caminhonetes verdes)',
@@ -410,7 +410,7 @@ export const EXTRA_COUNTRIES: Country[] = [
         title: 'Placas verdes/amarelas em Bahasa Indonesia',
         summary: 'Avisos amarelos em losango e placas de direção verdes; nomes de lojas com Toko, Warung, Jalan.',
         tags: ['latino', 'losango amarelo'],
-        svgId: 'sign-co',
+        svgId: 'sign-stop-generic',
       },
       plates: {
         title: 'PRETAS com 3 blocos brancos',
@@ -489,7 +489,7 @@ export const EXTRA_COUNTRIES: Country[] = [
         title: 'Hexágonos amarelos + losangos amarelos',
         summary: 'Placas de rodovia em hexágono amarelo; placas verdes/azuis em malaio e inglês.',
         tags: ['hexágono amarelo', 'jalan'],
-        svgId: 'sign-co',
+        svgId: 'sign-stop-generic',
       },
       plates: {
         title: 'PRETAS com 2 blocos brancos',
@@ -574,7 +574,7 @@ export const EXTRA_COUNTRIES: Country[] = [
         title: 'Placas azuis bilíngues (Khmer + Inglês)',
         summary: 'Muitas placas informativas e lojas de partidos políticos em azul na beira da estrada.',
         tags: ['khmer', 'azul'],
-        svgId: 'sign-ca',
+        svgId: 'sign-stop-generic',
       },
       plates: {
         title: 'Brancas com faixa azul no topo ou texto azul',
@@ -658,7 +658,7 @@ export const EXTRA_COUNTRIES: Country[] = [
         title: 'Aviso branco + setas direcionais azuis/brancas',
         summary: 'Triângulos de aviso brancos; placas urbanas em azul com texto branco.',
         tags: ['aviso branco', 'português'],
-        svgId: 'sign-cz',
+        svgId: 'sign-eu-warn',
       },
       plates: {
         title: 'Faixa azul à esquerda + FAIXA AMARELA à direita',
@@ -915,7 +915,7 @@ export const EXTRA_COUNTRIES: Country[] = [
         title: 'Aviso branco + verso com adesivo de homologação',
         summary: 'Triângulos de aviso brancos; placas de direção verdes (Autostrada) ou azuis.',
         tags: ['aviso branco', 'via', 'italiano'],
-        svgId: 'sign-cz',
+        svgId: 'sign-eu-warn',
       },
       plates: {
         title: 'DUPLA faixa azul + placa dianteira CURTA',
@@ -1000,7 +1000,7 @@ export const EXTRA_COUNTRIES: Country[] = [
         title: 'Aviso branco + placas azuis de cidade',
         summary: 'Triângulos de aviso brancos; nome da cidade em placa azul ou branca com escrita cirílica.',
         tags: ['cirílico', 'aviso branco'],
-        svgId: 'sign-cz',
+        svgId: 'sign-eu-warn',
       },
       plates: {
         title: 'Branca SEM faixa azul à esquerda',
@@ -1080,7 +1080,7 @@ export const EXTRA_COUNTRIES: Country[] = [
         title: 'Aviso branco + placas "Вулиця"',
         summary: 'Sinalização cirílica com uso de і, ї, є em textos e placas azuis de cidade.',
         tags: ['ї', 'є', 'і', 'вулиця'],
-        svgId: 'sign-cz',
+        svgId: 'sign-eu-warn',
       },
       plates: {
         title: 'Branca com faixa azul/amarela à esquerda',
@@ -1165,7 +1165,7 @@ export const EXTRA_COUNTRIES: Country[] = [
         title: 'Aviso branco + placas bilíngues (Cirílico + Latino)',
         summary: 'Muitas placas rodoviárias novas trazem o nome da cidade em cirílico em cima e latino embaixo.',
         tags: ['cirílico', 'ue', 'ъ'],
-        svgId: 'sign-cz',
+        svgId: 'sign-eu-warn',
       },
       plates: {
         title: 'Padrão UE branca (faixa azul "BG")',
@@ -1247,7 +1247,7 @@ export const EXTRA_COUNTRIES: Country[] = [
         title: 'Placas amarelas de cidade + mistura Cirílico/Latino',
         summary: 'Nomes de cidade frequentemente em placa amarela com texto em cirílico e latino.',
         tags: ['cirílico', 'latino', 'ђ'],
-        svgId: 'sign-pl',
+        svgId: 'sign-eu-yellow',
       },
       plates: {
         title: 'Branca com faixa azul estreita "SRB"',

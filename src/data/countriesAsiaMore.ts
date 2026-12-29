@@ -54,7 +54,7 @@ export const ASIA_MORE_COUNTRIES: Country[] = [
         title: 'Devanagari / idiomas regionais + Inglês',
         summary: 'Placas bilíngues ou trilíngues com inglês; fachadas comerciais densas.',
         tags: ['devanagari', 'inglês', 'hindi'],
-        svgId: 'sign-co',
+        svgId: 'sign-stop-generic',
       },
       plates: {
         title: 'Brancas (particulares) e AMARELAS (comerciais) — padrão "IND"',
@@ -136,7 +136,7 @@ export const ASIA_MORE_COUNTRIES: Country[] = [
         title: 'Escrita BENGALI dominante',
         summary: 'Letras conectadas por linha superior com curvas triangulares; muito menos inglês que na Índia.',
         tags: ['bengali'],
-        svgId: 'sign-co',
+        svgId: 'sign-stop-generic',
       },
       plates: {
         title: 'Brancas ou verdes com escrita BENGALI',
@@ -213,7 +213,7 @@ export const ASIA_MORE_COUNTRIES: Country[] = [
         title: 'Trilíngue: Cingalês (redondo) + Tâmil + Inglês',
         summary: 'Placas com os três idiomas e a palavra "Mawatha" (avenida).',
         tags: ['cingalês', 'mawatha'],
-        svgId: 'sign-co',
+        svgId: 'sign-stop-generic',
       },
       plates: {
         title: 'Branca (frente) + AMARELA (trás)',
@@ -293,7 +293,7 @@ export const ASIA_MORE_COUNTRIES: Country[] = [
         title: 'Dzongkha (Tibetano) + Inglês ("Lam")',
         summary: 'Placas com escrita tibetana no topo e inglês embaixo; ruas chamadas "Lam".',
         tags: ['tibetano', 'dzongkha', 'lam'],
-        svgId: 'sign-co',
+        svgId: 'sign-stop-generic',
       },
       plates: {
         title: 'VERMELHAS com letras brancas (particulares)',
@@ -370,7 +370,7 @@ export const ASIA_MORE_COUNTRIES: Country[] = [
         title: 'Inglês + Tagalog ("Barangay / Brgy.")',
         summary: 'Quase toda sinalização comercial e oficial está em inglês (misturado com Tagalog).',
         tags: ['inglês', 'barangay'],
-        svgId: 'sign-co',
+        svgId: 'sign-stop-generic',
       },
       plates: {
         title: 'Brancas (novas) ou brancas c/ letras VERDES (antigas)',
@@ -443,7 +443,7 @@ export const ASIA_MORE_COUNTRIES: Country[] = [
         title: 'Placas verdes/azuis em Inglês (e 4 idiomas em avisos)',
         summary: 'Placas de nome de rua padronizadas e placas de trânsito estilo britânico.',
         tags: ['inglês', 'verde'],
-        svgId: 'sign-ie',
+        svgId: 'sign-stop-generic',
       },
       plates: {
         title: 'PRETAS (ou branca frente + amarela trás) — "Sxx"',
@@ -519,7 +519,7 @@ export const ASIA_MORE_COUNTRIES: Country[] = [
         title: 'Vietnamita (ệ, ồ, ữ, đ) + placas azuis de rua',
         summary: 'Texto cheio de diacríticos duplos e placas vermelhas de propaganda governamental.',
         tags: ['vietnamita', 'acentos duplos'],
-        svgId: 'sign-co',
+        svgId: 'sign-stop-generic',
       },
       plates: {
         title: 'Brancas (ou amarelas comerciais) — código numérico da província',
@@ -595,7 +595,7 @@ export const ASIA_MORE_COUNTRIES: Country[] = [
         title: 'Cirílico Mongol (ө, ү) + placas azuis',
         summary: 'Sinalização cirílica estilo pós-soviético com letras ө e ү.',
         tags: ['cirílico', 'ө', 'ү'],
-        svgId: 'sign-cz',
+        svgId: 'sign-eu-warn',
       },
       plates: {
         title: 'Brancas com selo vermelho/amarelo (Soyombo) à esquerda',
