@@ -698,6 +698,59 @@ function renderGraphic(svgId: string): React.ReactNode {
           </text>
         </g>
       );
+    case 'ped-es':
+    case 'ped-ch':
+    case 'ped-fi':
+    case 'ped-se':
+    case 'ped-pl': {
+      const cfg: Record<string, { stripes: number; faceRight?: boolean; belt?: boolean; detachedHead?: boolean; label: string }> = {
+        'ped-es': { stripes: 8, belt: true, label: '8 listras (Espanha)' },
+        'ped-ch': { stripes: 7, label: '7 listras (Suíça)' },
+        'ped-fi': { stripes: 5, detachedHead: true, label: '5 listras (Finlândia)' },
+        'ped-se': { stripes: 4, label: '4 listras (Suécia)' },
+        'ped-pl': { stripes: 3, faceRight: true, label: '3 listras largas (Polônia)' },
+      };
+      const c = cfg[svgId];
+      const totalW = 46;
+      const startX = 90 - totalW / 2;
+      const step = totalW / c.stripes;
+      const barW = Math.max(2.2, step * 0.56);
+      return (
+        <g>
+          {/* Blue EU pedestrian square sign */}
+          <rect x="52" y="8" width="76" height="72" rx="5" fill="#1d4ed8" stroke="#ffffff" strokeWidth="2.5" />
+          {/* Inner white triangle */}
+          <polygon points="90,15 120,73 60,73" fill="#ffffff" />
+          {/* Walking pedestrian silhouette */}
+          <g transform={c.faceRight ? 'translate(180,0) scale(-1,1)' : undefined}>
+            <circle cx="90" cy={c.detachedHead ? 33 : 35} r="3.4" fill="#0f172a" />
+            <line x1="90" y1="39" x2="88" y2="50" stroke="#0f172a" strokeWidth="3.2" strokeLinecap="round" />
+            {c.belt && <line x1="86.5" y1="45" x2="91.5" y2="45" stroke="#ffffff" strokeWidth="1.2" />}
+            {/* Arms */}
+            <line x1="89" y1="41" x2="82" y2="46" stroke="#0f172a" strokeWidth="2.2" strokeLinecap="round" />
+            <line x1="89" y1="41" x2="96" y2="47" stroke="#0f172a" strokeWidth="2.2" strokeLinecap="round" />
+            {/* Legs */}
+            <line x1="88" y1="50" x2="83" y2="61" stroke="#0f172a" strokeWidth="2.6" strokeLinecap="round" />
+            <line x1="88" y1="50" x2="95" y2="61" stroke="#0f172a" strokeWidth="2.6" strokeLinecap="round" />
+          </g>
+          {/* Exact zebra stripes */}
+          {Array.from({ length: c.stripes }).map((_, i) => (
+            <rect
+              key={i}
+              x={startX + i * step + (step - barW) / 2}
+              y="63"
+              width={barW}
+              height="7.5"
+              rx="0.6"
+              fill="#0f172a"
+            />
+          ))}
+          <text x="90" y="93" textAnchor="middle" fontSize="9.5" fontWeight="800" fill="#0f172a">
+            {c.label}
+          </text>
+        </g>
+      );
+    }
     case 'sign-es':
       return (
         <g>
@@ -878,6 +931,37 @@ function renderGraphic(svgId: string): React.ReactNode {
           </text>
           <text x="90" y="61" textAnchor="middle" fontSize="19" fontWeight="800" fill="#0f172a" fontFamily="monospace">
             BRA2E19
+          </text>
+        </g>
+      );
+    case 'plate-mercosul':
+      return (
+        <g>
+          <rect x="26" y="26" width="128" height="48" rx="5" fill="#ffffff" stroke="#475569" strokeWidth="2" />
+          <rect x="26" y="26" width="128" height="13" rx="4" fill="#1d4ed8" />
+          <text x="90" y="35.5" textAnchor="middle" fontSize="7.5" fontWeight="700" fill="#ffffff">
+            MERCOSUL
+          </text>
+          <text x="90" y="61" textAnchor="middle" fontSize="19" fontWeight="800" fill="#0f172a" fontFamily="monospace">
+            AAA 1234
+          </text>
+        </g>
+      );
+    case 'plate-yellow-generic':
+      return (
+        <g>
+          <rect x="34" y="26" width="112" height="48" rx="5" fill="#facc15" stroke="#0f172a" strokeWidth="2.5" />
+          <text x="90" y="57" textAnchor="middle" fontSize="19" fontWeight="800" fill="#0f172a" fontFamily="monospace">
+            ABC 123
+          </text>
+        </g>
+      );
+    case 'plate-white-generic':
+      return (
+        <g>
+          <rect x="34" y="26" width="112" height="48" rx="5" fill="#ffffff" stroke="#475569" strokeWidth="2" />
+          <text x="90" y="57" textAnchor="middle" fontSize="18" fontWeight="800" fill="#0f172a" fontFamily="monospace">
+            ABC-482
           </text>
         </g>
       );

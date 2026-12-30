@@ -60,7 +60,7 @@ export const ASIA_MORE_COUNTRIES: Country[] = [
         title: 'Brancas (particulares) e AMARELAS (comerciais) — padrão "IND"',
         summary: 'Começam com a sigla de 2 letras do estado (DL, MH, KA, TN, UP, GJ, WB) — ótimo para region guessing!',
         tags: ['branca', 'amarela', 'sigla estado'],
-        svgId: 'plate-za',
+        svgId: 'plate-white-generic',
       },
       poles: {
         title: 'Postes de concreto com suporte metálico em "V"',
@@ -142,7 +142,7 @@ export const ASIA_MORE_COUNTRIES: Country[] = [
         title: 'Brancas ou verdes com escrita BENGALI',
         summary: 'Placas escritas em caracteres bengalis (não no alfabeto latino como na Índia!).',
         tags: ['bengali', 'verde'],
-        svgId: 'plate-mx',
+        svgId: 'plate-white-generic',
       },
       poles: {
         title: 'Postes de concreto vazados + bananeiras/arrozais',
@@ -376,7 +376,7 @@ export const ASIA_MORE_COUNTRIES: Country[] = [
         title: 'Brancas (novas) ou brancas c/ letras VERDES (antigas)',
         summary: 'Placas curtas estilo americano com texto verde escuro ou preto.',
         tags: ['branca', 'verde'],
-        svgId: 'plate-mx',
+        svgId: 'plate-white-generic',
       },
       poles: {
         title: 'Postes de concreto + coqueiros e bananais',
@@ -525,7 +525,7 @@ export const ASIA_MORE_COUNTRIES: Country[] = [
         title: 'Brancas (ou amarelas comerciais) — código numérico da província',
         summary: 'Dois dígitos no começo indicam a província (ex.: 29/30 Hanói, 50/59 Ho Chi Minh).',
         tags: ['branca', 'amarela'],
-        svgId: 'plate-nz',
+        svgId: 'plate-white-generic',
       },
       poles: {
         title: 'Postes finos + casas estreitas e altas',
@@ -831,7 +831,7 @@ export const ASIA_MORE_COUNTRIES: Country[] = [
         title: 'Brancas (faixa branca/verde ou cinza à esquerda)',
         summary: 'Diferente das placas amarelas de Israel e pretas da Tunísia.',
         tags: ['branca'],
-        svgId: 'plate-nz',
+        svgId: 'plate-white-generic',
       },
       poles: {
         title: 'Colinas rochosas bege + casas de pedra clara',
@@ -908,7 +908,7 @@ export const ASIA_MORE_COUNTRIES: Country[] = [
         title: 'Brancas limpas (curtas ou longas)',
         summary: 'Placas brancas com o nome/símbolo do emirado (Dubai, Abu Dhabi com faixa vermelha).',
         tags: ['branca'],
-        svgId: 'plate-nz',
+        svgId: 'plate-white-generic',
       },
       poles: {
         title: 'Arranha-céus + tamareiras irrigadas + deserto plano',

@@ -40,6 +40,7 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
   const [drivingSide, setDrivingSide] = useState<'Todas' | 'Esquerda' | 'Direita'>('Todas');
   const [query, setQuery] = useState('');
   const [selectedCountryCode, setSelectedCountryCode] = useState<CountryCode | null>(null);
+  const [showAllInCurated, setShowAllInCurated] = useState(false);
 
   useEffect(() => {
     setInternalSubTab(subTab);
@@ -47,6 +48,7 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
 
   useEffect(() => {
     setCategory(initialCategory);
+    setShowAllInCurated(false);
   }, [initialCategory]);
 
   const setActiveSubTab = (next: CatalogSubTab) => {
@@ -57,13 +59,17 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
 
   const activeCategoryMeta = CLUE_CATEGORIES.find((c) => c.id === category)!;
   const selectedCountry = selectedCountryCode ? COUNTRIES_BY_CODE[selectedCountryCode] : null;
+  const isCuratedPhotoCategory =
+    category === 'bollards' || category === 'poles' || category === 'googleCar';
 
   const filteredCountries = useMemo(() => {
     const q = normalizeText(query.trim());
     return [...COUNTRIES]
       .sort((a, b) => a.name.localeCompare(b.name, 'pt-BR'))
       .filter((country) => {
-        if (category === 'bollards' && !country.clues.bollards.imageUrl) return false;
+        if (isCuratedPhotoCategory && !showAllInCurated && !country.clues[category].imageUrl) {
+          return false;
+        }
         if (continent !== 'Todos' && country.continent !== continent) return false;
         if (drivingSide !== 'Todas' && country.drivingSide !== drivingSide) return false;
         if (!q) return true;
@@ -75,7 +81,7 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
           clue.tags.some((t) => normalizeText(t).includes(q))
         );
       });
-  }, [category, continent, drivingSide, query]);
+  }, [category, continent, drivingSide, isCuratedPhotoCategory, query, showAllInCurated]);
 
   const countryCatalogBundle = useMemo(() => {
     if (!selectedCountry) return null;
@@ -164,7 +170,10 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
               return (
                 <button
                   key={cat.id}
-                  onClick={() => setCategory(cat.id)}
+                  onClick={() => {
+                    setCategory(cat.id);
+                    setShowAllInCurated(false);
+                  }}
                   className={`px-3 py-2 border border-[#171513] text-[11px] sm:text-xs font-mono font-semibold uppercase tracking-wide transition-all cursor-pointer text-center ${
                     active
                       ? 'bg-[#0B5D3B] text-white shadow-[2px_2px_0px_#171513]'
@@ -594,16 +603,26 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
             </div>
           </div>
 
-          {/* Bollards Curated Notice */}
-          {category === 'bollards' && (
+          {/* Curated Real-Photo Notice for Bollards, Poles & Google Car */}
+          {isCuratedPhotoCategory && (
             <div className="bg-[#EFE9DC] border border-[#171513]/30 px-3.5 py-2 text-xs text-[#433E36] flex flex-wrap items-center justify-between gap-2">
               <span>
                 <strong className="font-mono uppercase text-[#0B5D3B]">Curadoria visual:</strong>{' '}
-                exibindo apenas países que possuem bollard ou marco quilométrico característico no Street View (com foto real).
+                {showAllInCurated
+                  ? `exibindo todos os ${COUNTRIES.length} países (incluindo fichas sem foto real).`
+                  : category === 'bollards'
+                    ? 'exibindo apenas países com bollard ou marco quilométrico característico (foto real).'
+                    : category === 'poles'
+                      ? 'exibindo apenas países com poste diagnóstico em foto real no Street View.'
+                      : 'exibindo apenas países com Google Car marcante em foto real.'}
               </span>
-              <span className="font-mono text-[10px] uppercase text-[#6E675B]">
-                Países sem bollard padrão continuam na busca acima
-              </span>
+              <button
+                type="button"
+                onClick={() => setShowAllInCurated((v) => !v)}
+                className="font-mono text-[10px] font-bold uppercase px-2.5 py-1 bg-[#FAF7F0] border border-[#171513] text-[#171513] hover:bg-[#F4C430] transition cursor-pointer"
+              >
+                {showAllInCurated ? 'Mostrar só fotos reais' : `Ver todos (${COUNTRIES.length})`}
+              </button>
             </div>
           )}
 

@@ -59,7 +59,7 @@ export const GLOBAL_REST_COUNTRIES: Country[] = [
         title: 'Brancas com faixa azul no topo ("P-xxx")',
         summary: 'Placas curtas estilo americano com faixa azul superior e prefixo P.',
         tags: ['branca', 'faixa azul'],
-        svgId: 'plate-us',
+        svgId: 'plate-white-generic',
       },
       poles: {
         title: 'Postes de concreto + vulcões e arquitetura colonial',
@@ -135,7 +135,7 @@ export const GLOBAL_REST_COUNTRIES: Country[] = [
         title: 'Brancas com faixa/texto azul escuro',
         summary: 'Placas curtas brancas com números em azul escuro.',
         tags: ['branca', 'azul'],
-        svgId: 'plate-us',
+        svgId: 'plate-white-generic',
       },
       poles: {
         title: 'Floresta tropical úmida densa + postes simples',
@@ -208,7 +208,7 @@ export const GLOBAL_REST_COUNTRIES: Country[] = [
         title: 'SEM PLACA DIANTEIRA (só traseira branca/colorida)',
         summary: 'A ausência de placa na frente dos carros separa na hora de Guatemala e Costa Rica.',
         tags: ['sem placa frontal', 'branca'],
-        svgId: 'plate-us',
+        svgId: 'plate-white-generic',
       },
       poles: {
         title: 'Postes de concreto + selva tropical / skyline moderno',
@@ -284,7 +284,7 @@ export const GLOBAL_REST_COUNTRIES: Country[] = [
         title: 'SEM PLACA DIANTEIRA (traseira branca curta)',
         summary: 'Apenas placa traseira nos carros particulares.',
         tags: ['sem placa frontal', 'branca'],
-        svgId: 'plate-us',
+        svgId: 'plate-white-generic',
       },
       poles: {
         title: 'Postes de concreto + coqueiros e casas coloridas',
@@ -592,7 +592,7 @@ export const GLOBAL_REST_COUNTRIES: Country[] = [
         title: 'AMARELAS (carros particulares!)',
         summary: 'Diferenciador nº 1 contra Emirados Árabes (branca) e Catar (branca com bordô).',
         tags: ['amarela', 'árabe'],
-        svgId: 'plate-co',
+        svgId: 'plate-yellow-generic',
       },
       poles: {
         title: 'Montanhas rochosas escuras + casas brancas baixas',
@@ -821,7 +821,7 @@ export const GLOBAL_REST_COUNTRIES: Country[] = [
         title: 'Brancas com prefixo "GR" (sem faixa UE)',
         summary: 'Placas brancas simples começando com GR.',
         tags: ['branca', 'gr'],
-        svgId: 'plate-nz',
+        svgId: 'plate-white-generic',
       },
       poles: {
         title: 'Rocha nua, fiordes e casas de madeira coloridas',
@@ -897,7 +897,7 @@ export const GLOBAL_REST_COUNTRIES: Country[] = [
         title: 'Curtas brancas/coloridas estilo americano',
         summary: 'Placas curtas com letras/números escuros.',
         tags: ['branca', 'americana'],
-        svgId: 'plate-us',
+        svgId: 'plate-white-generic',
       },
       poles: {
         title: 'Cactos + vegetação árida + casas coloniais coloridas',

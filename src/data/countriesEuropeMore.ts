@@ -896,7 +896,7 @@ export const EUROPE_MORE_COUNTRIES: Country[] = [
         title: 'Branca limpa com texto AZUL escuro (sem faixa UE)',
         summary: 'Placa branca com letras azuis e pequeno selo colorido no meio (sem faixa azul UE).',
         tags: ['branca', 'texto azul'],
-        svgId: 'plate-us',
+        svgId: 'plate-white-generic',
       },
       poles: {
         title: 'Sem árvores altas + postes baixos de madeira/metal',

@@ -604,4 +604,87 @@ export const EXTRA_DUELS: Duel[] = [
       },
     ],
   },
+  {
+    id: 'placas-pedestre-europa',
+    title: 'Placas de Pedestre da Europa (ES × CH × FI × SE × PL)',
+    subtitle: 'Europa • Meta das Listras na Faixa de Pedestre',
+    badge: 'Especial • Placas',
+    countries: ['ES', 'CH', 'FI', 'SE', 'PL'],
+    whyConfusing:
+      'Quase toda a Europa usa a mesma placa quadrada azul com triângulo branco para faixa de pedestres — mas contar as listras pretas na base mata o país em 2 segundos.',
+    quickRule:
+      '8 listras = ESPANHA (única!). 7 listras = SUÍÇA (única!). 5 listras = FINLÂNDIA (também DE/NO/NL). 4 listras = SUÉCIA (também NO). 3 listras largas = POLÔNIA (também CZ/SK/RO).',
+    comparisonRows: [
+      {
+        label: 'Número de Listras (Contagem)',
+        category: 'signs',
+        values: {
+          ES: { text: '8 LISTRAS (recorde exclusivo!)', highlight: true, svgId: 'ped-es' },
+          CH: { text: '7 LISTRAS (exclusivo da Suíça!)', highlight: true, svgId: 'ped-ch' },
+          FI: { text: '5 LISTRAS (cabeça solta)', highlight: true, svgId: 'ped-fi' },
+          SE: { text: '4 LISTRAS (anda p/ esquerda)', highlight: true, svgId: 'ped-se' },
+          PL: { text: '3 LISTRAS LARGAS (anda p/ direita)', highlight: true, svgId: 'ped-pl' },
+        },
+      },
+      {
+        label: 'Detalhe do Boneco & Aviso',
+        category: 'signs',
+        values: {
+          ES: { text: 'Boneco c/ detalhe de cinto na cintura; aviso triangular branco' },
+          CH: { text: 'Boneco esguio sem cinto; placas azuis e brancas; sem UE na placa' },
+          FI: { text: 'Boneco fino com cabeça separada; triângulo de aviso AMARELO' },
+          SE: { text: 'Boneco clássico (versão "Herr/Fru Gårman"); aviso AMARELO' },
+          PL: { text: 'Boneco robusto andando para a DIREITA; aviso AMARELO' },
+        },
+      },
+      {
+        label: 'Como Desempatar de Outros Países',
+        category: 'roadLines',
+        values: {
+          ES: { text: '8 listras não existe em nenhum outro país europeu', highlight: true },
+          CH: { text: '7 listras + placa do carro minúscula na frente + câmera baixa', highlight: true },
+          FI: { text: '5 listras também em DE/NO/NL — FI tem aviso amarelo + idioma finlandês (ä, ö, kk)' },
+          SE: { text: '4 listras também em NO — SE tem borda tracejada curta e aviso amarelo' },
+          PL: { text: '3 listras também em CZ/SK/RO — PL tem aviso amarelo + letras Ł/ł, ś, ć, ż' },
+        },
+      },
+    ],
+    eliminatorClues: [
+      {
+        id: 'ped-8',
+        label: '8 listras pretas bem fininhas na faixa',
+        category: 'signs',
+        matches: ['ES'],
+        explanation: '8 listras é assinatura exclusiva da Espanha na Europa.',
+      },
+      {
+        id: 'ped-7',
+        label: '7 listras pretas finas na faixa',
+        category: 'signs',
+        matches: ['CH'],
+        explanation: '7 listras aponta direto para a Suíça.',
+      },
+      {
+        id: 'ped-5',
+        label: '5 listras + placa de aviso amarela + palavras com kk/tt/ä/ö',
+        category: 'signs',
+        matches: ['FI'],
+        explanation: '5 listras + aviso amarelo confirma a Finlândia.',
+      },
+      {
+        id: 'ped-4',
+        label: '4 listras + placa de aviso amarela + traço curto na borda',
+        category: 'signs',
+        matches: ['SE'],
+        explanation: '4 listras + aviso amarelo entrega a Suécia.',
+      },
+      {
+        id: 'ped-3',
+        label: 'Apenas 3 listras bem largas + boneco andando para a direita',
+        category: 'signs',
+        matches: ['PL'],
+        explanation: '3 listras largas com aviso amarelo entrega a Polônia.',
+      },
+    ],
+  },
 ];

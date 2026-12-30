@@ -160,7 +160,7 @@ export const EXTRA_COUNTRIES: Country[] = [
         title: 'Brancas longas ou curtas (táxis laranjas/azuis)',
         summary: 'Placas geralmente brancas (ou verdes antigas); cobertura antiga tem carros sem antena.',
         tags: ['branca', 'verde'],
-        svgId: 'plate-nz',
+        svgId: 'plate-white-generic',
       },
       poles: {
         title: 'Faixas diagonais preto/amarelo ACIMA do chão',
@@ -245,7 +245,7 @@ export const EXTRA_COUNTRIES: Country[] = [
         title: 'Brancas curtas (caracteres pretos)',
         summary: 'Placas brancas com 2 ou 3 letras + 4 números separados por hífen.',
         tags: ['branca'],
-        svgId: 'plate-nz',
+        svgId: 'plate-white-generic',
       },
       poles: {
         title: 'Postes listrados DIAGONAIS preto/amarelo ATÉ O CHÃO',
@@ -332,7 +332,7 @@ export const EXTRA_COUNTRIES: Country[] = [
         title: 'Brancas limpas (táxis/caminhonetes verdes)',
         summary: 'Carros particulares usam placa branca (bem diferente das placas pretas da Indonésia e Malásia).',
         tags: ['branca'],
-        svgId: 'plate-nz',
+        svgId: 'plate-white-generic',
       },
       poles: {
         title: 'Postes QUADRADOS de concreto com furos',
@@ -580,7 +580,7 @@ export const EXTRA_COUNTRIES: Country[] = [
         title: 'Brancas com faixa azul no topo ou texto azul',
         summary: 'Placas brancas curtas com caracteres escuros/azuis.',
         tags: ['branca'],
-        svgId: 'plate-nz',
+        svgId: 'plate-white-generic',
       },
       poles: {
         title: 'Postes simples de concreto fino',

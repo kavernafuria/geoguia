@@ -59,7 +59,7 @@ export const AFRICA_COUNTRIES: Country[] = [
         title: 'AZUL CLARO (frente) / AMARELA ou AZUL',
         summary: 'Placas azul-bebê são um dos melhores diferenciadores de Botsuana na África Austral.',
         tags: ['azul claro', 'amarela'],
-        svgId: 'plate-us',
+        svgId: 'plate-white-generic',
       },
       poles: {
         title: 'Postes de madeira simples + savana plana',
@@ -132,7 +132,7 @@ export const AFRICA_COUNTRIES: Country[] = [
         title: 'Branca com texto AZUL escuro',
         summary: 'Placas brancas limpas com fonte azul (ou antigas azuis).',
         tags: ['branca', 'texto azul'],
-        svgId: 'plate-us',
+        svgId: 'plate-white-generic',
       },
       poles: {
         title: 'Postes de madeira + montanhas sem árvores',
@@ -205,7 +205,7 @@ export const AFRICA_COUNTRIES: Country[] = [
         title: 'Brancas com selo azul/preto ("SD")',
         summary: 'Placas retangulares brancas ou azul-claro.',
         tags: ['branca', 'sd'],
-        svgId: 'plate-za',
+        svgId: 'plate-white-generic',
       },
       poles: {
         title: 'Postes de madeira + colinas verdes com pinheiros',
@@ -278,7 +278,7 @@ export const AFRICA_COUNTRIES: Country[] = [
         title: 'AMARELAS (frente e trás)',
         summary: 'Frota particular usa placa amarela brilhante (terminando em "NA").',
         tags: ['amarela'],
-        svgId: 'plate-co',
+        svgId: 'plate-yellow-generic',
       },
       poles: {
         title: 'Postes simples + savana árida / dunas',
@@ -356,7 +356,7 @@ export const AFRICA_COUNTRIES: Country[] = [
         title: 'Brancas (particulares) e AMARELAS (comerciais)',
         summary: 'Placas com bandeira de Gana no canto superior direito.',
         tags: ['branca', 'amarela'],
-        svgId: 'plate-za',
+        svgId: 'plate-white-generic',
       },
       poles: {
         title: 'Postes de madeira e concreto + palmeiras',
@@ -432,7 +432,7 @@ export const AFRICA_COUNTRIES: Country[] = [
         title: 'Brancas com letras AZUIS ou VERDES',
         summary: 'Placas no formato americano com topo verde/branco e texto azul ou verde.',
         tags: ['branca', 'verde', 'azul'],
-        svgId: 'plate-mx',
+        svgId: 'plate-white-generic',
       },
       poles: {
         title: 'Postes de concreto + fiação densa',

@@ -65,7 +65,7 @@ export const NEW_2026_COUNTRIES: Country[] = [
         title: 'Mercosul (faixa azul no topo) ou branca c/ detalhes vermelhos',
         summary: 'Frota moderna usa placa Mercosul ("PARAGUAY"); carros mais antigos têm placa branca com topo/letras avermelhadas.',
         tags: ['mercosul', 'vermelha'],
-        svgId: 'plate-br',
+        svgId: 'plate-mercosul',
       },
       poles: {
         title: 'Poste escada (vazado embaixo) c/ base branca + madeira',

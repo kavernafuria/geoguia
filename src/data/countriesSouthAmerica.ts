@@ -67,7 +67,7 @@ export const SOUTH_AMERICA_COUNTRIES: Country[] = [
         title: 'Mercosul ou brancas limpas (sem ponto preto)',
         summary: 'Placas brancas com barra azul Mercosul no topo ou antigas cinzas/brancas limpas.',
         tags: ['mercosul', 'branca'],
-        svgId: 'plate-br',
+        svgId: 'plate-mercosul',
       },
       poles: {
         title: 'Postes em TRIDENTE (3 pontas no topo)',
@@ -241,7 +241,7 @@ export const SOUTH_AMERICA_COUNTRIES: Country[] = [
         title: 'Brancas limpas (letras pretas)',
         summary: 'Placas totalmente brancas (4 letras + 2 números), sem faixa azul Mercosul.',
         tags: ['branca'],
-        svgId: 'plate-nz',
+        svgId: 'plate-white-generic',
       },
       poles: {
         title: 'Postes de concreto com laços ("raquetes") nos cabos',
@@ -327,7 +327,7 @@ export const SOUTH_AMERICA_COUNTRIES: Country[] = [
         title: 'Brancas (ou amarelas em táxis/comerciais)',
         summary: 'Carros particulares usam placa branca; táxis e transporte público frequentemente usam placa amarela.',
         tags: ['branca', 'táxi amarelo'],
-        svgId: 'plate-mx',
+        svgId: 'plate-white-generic',
       },
       poles: {
         title: 'Mastro listrado preto/branco + tijolo aparente',
@@ -502,7 +502,7 @@ export const SOUTH_AMERICA_COUNTRIES: Country[] = [
         title: 'Brancas com caracteres azuis',
         summary: 'Placas pequenas brancas com fonte azul escura.',
         tags: ['branca', 'azul'],
-        svgId: 'plate-us',
+        svgId: 'plate-white-generic',
       },
       poles: {
         title: 'Postes simples de madeira/concreto (sem listras)',

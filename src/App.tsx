@@ -134,7 +134,7 @@ export function App() {
     const defaultTitle =
       'GeoGuia BR — Guia de GeoGuessr em Português, Duelos, Mapas e DDDs | KaversGames';
     const defaultDesc =
-      'Guia completo de GeoGuessr em português: 30 duelos de países parecidos, 95 países com dicas e metas, mapa e quiz dos 67 DDDs do Brasil e duelos de vegetação.';
+      'Guia completo de GeoGuessr em português: 31 duelos de países parecidos, 98 países com dicas e metas, mapa e quiz dos 67 DDDs do Brasil e duelos de vegetação.';
 
     if (activeTab === 'home') {
       applySeo(defaultTitle, defaultDesc);
@@ -151,8 +151,8 @@ export function App() {
         });
       } else {
         applySeo(
-          'Guias de 95 Países no GeoGuessr em Português | GeoGuia BR',
-          'Fichas completas em português para 95 países do GeoGuessr: placas, linhas de estrada, bollards, postes, idiomas e Google Car.'
+          'Guias de 98 Países no GeoGuessr em Português | GeoGuia BR',
+          'Fichas completas em português para 98 países do GeoGuessr: placas, linhas de estrada, bollards, postes, idiomas e Google Car.'
         );
       }
     } else if (activeTab === 'duels') {
@@ -205,15 +205,15 @@ export function App() {
         applySeo(
           `${catMeta ? catMeta.label : 'Catálogo Visual'} no GeoGuessr | GeoGuia BR`,
           catMeta
-            ? `${catMeta.description} Compare lado a lado os 95 países no GeoGuia BR.`
+            ? `${catMeta.description} Compare lado a lado os 98 países no GeoGuia BR.`
             : defaultDesc
         );
       }
     } else if (activeTab === 'training') {
       if (trainingSubTab === 'eliminator') {
         applySeo(
-          'Eliminador Global de 95 Países no GeoGuessr (Treino No-Move) | GeoGuia BR',
-          'Filtre os 95 países do GeoGuessr por sol, mão de direção, linhas de estrada, alfabeto e pistas para acertar rodadas No-Move.'
+          'Eliminador Global de 98 Países no GeoGuessr (Treino No-Move) | GeoGuia BR',
+          'Filtre os 98 países do GeoGuessr por sol, mão de direção, linhas de estrada, alfabeto e pistas para acertar rodadas No-Move.'
         );
       } else {
         applySeo(
