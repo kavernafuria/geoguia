@@ -11,6 +11,7 @@ import {
   Copy,
   Flame,
   Keyboard,
+  Map as MapIcon,
   Medal,
   RotateCcw,
   Sparkles,
@@ -25,6 +26,7 @@ import { DIAGNOSTIC_CHARS } from '../data/scripts';
 import { VEGETATION_DUELS, VEGETATION_ITEMS } from '../data/vegetation';
 import { ClueCategory, CountryCode } from '../types/geo';
 import { CountryFlag } from './CountryFlag';
+import { QuizAnswerMap, QuizMapTarget } from './QuizAnswerMap';
 import { VisualClueSvg } from './VisualClueSvg';
 
 export type QuizCategoryId =
@@ -130,6 +132,7 @@ interface QuizQuestion {
   correctId: string;
   explanation: string;
   openCountryCode?: CountryCode;
+  mapTarget: QuizMapTarget;
 }
 
 interface AnswerRecord {
@@ -345,6 +348,7 @@ function buildGoogleCarQuestion(usedIds: Set<string>, rng: () => number = Math.r
     correctId: target.code,
     explanation: `${target.name}: ${target.clues.googleCar.title} — ${target.clues.googleCar.summary}`,
     openCountryCode: target.code,
+    mapTarget: { mode: 'world', acceptedCodes: [target.code], primaryLabel: target.name },
   };
 }
 
@@ -386,6 +390,11 @@ function buildVegetationQuestion(usedIds: Set<string>, rng: () => number = Math.
       correctId: picked.col.id,
       explanation: `${picked.col.regionTitle}: ${picked.col.canopyAndTrunks} ${picked.col.groundAndRoadside}`,
       openCountryCode: picked.col.countries[0],
+      mapTarget: {
+        mode: 'world',
+        acceptedCodes: picked.col.countries,
+        primaryLabel: picked.col.regionTitle,
+      },
     };
   }
 
@@ -417,6 +426,11 @@ function buildVegetationQuestion(usedIds: Set<string>, rng: () => number = Math.
     correctId: target.id,
     explanation: `${target.name}: ${target.silhouetteCue}`,
     openCountryCode: target.countries[0],
+    mapTarget: {
+      mode: 'world',
+      acceptedCodes: target.countries,
+      primaryLabel: target.countries.map((c) => COUNTRIES_BY_CODE[c]?.name || c).slice(0, 3).join(', '),
+    },
   };
 }
 
@@ -505,6 +519,7 @@ function buildVisualClueQuestion(
     correctId: target.code,
     explanation: `${target.name}: ${clue.title} — ${clue.summary}`,
     openCountryCode: target.code,
+    mapTarget: { mode: 'world', acceptedCodes: [target.code], primaryLabel: target.name },
   };
 }
 
@@ -542,6 +557,11 @@ function buildScriptsDomainQuestion(usedIds: Set<string>, rng: () => number = Ma
       correctId: targetCountry.code,
       explanation: `A letra "${target.char}" (${target.group}): ${target.note}`,
       openCountryCode: targetCountry.code,
+      mapTarget: {
+        mode: 'world',
+        acceptedCodes: target.countries,
+        primaryLabel: targetCountry.name,
+      },
     };
   }
 
@@ -572,6 +592,7 @@ function buildScriptsDomainQuestion(usedIds: Set<string>, rng: () => number = Ma
     correctId: target.code,
     explanation: `O domínio ${target.domain} pertence a ${target.name} (${target.phoneCode}). ${target.goldenTip}`,
     openCountryCode: target.code,
+    mapTarget: { mode: 'world', acceptedCodes: [target.code], primaryLabel: target.name },
   };
 }
 
@@ -612,6 +633,11 @@ function buildDddQuestion(usedIds: Set<string>, rng: () => number = Math.random)
     correctId: target.code,
     explanation: `DDD (${target.code}) — ${target.stateName} (${target.uf}): ${target.area}. Polos: ${target.cities}.`,
     openCountryCode: 'BR',
+    mapTarget: {
+      mode: 'brazil',
+      acceptedCodes: [target.uf.toLowerCase()],
+      primaryLabel: `${target.stateName} (${target.uf})`,
+    },
   };
 }
 
@@ -710,6 +736,7 @@ export const TrainingQuizArena: React.FC<TrainingQuizArenaProps> = ({
   onOpenStudyTopic,
 }) => {
   const [category, setCategory] = useState<QuizCategoryId>('mixed');
+  const [answerMode, setAnswerMode] = useState<'choices' | 'nmpz'>('choices');
   const [targetCount, setTargetCount] = useState<number>(25);
   const [deck, setDeck] = useState<QuizQuestion[]>(() => buildSessionDeck('mixed', 25));
   const [currentIndex, setCurrentIndex] = useState<number>(0);
@@ -798,6 +825,40 @@ export const TrainingQuizArena: React.FC<TrainingQuizArenaProps> = ({
     [pickedId, finished, question, streak, maxStreak]
   );
 
+  const handleMapConfirm = useCallback(
+    (code: string, label: string) => {
+      if (pickedId !== null || finished) return;
+      setPickedId(code);
+
+      const isCorrect = question.mapTarget.acceptedCodes.includes(code);
+      setHistory((prev) => [
+        ...prev,
+        {
+          question,
+          pickedId: code,
+          pickedLabel: label,
+          correctLabel: question.mapTarget.primaryLabel,
+          isCorrect,
+        },
+      ]);
+
+      if (isCorrect) {
+        const nextStreak = streak + 1;
+        setStreak(nextStreak);
+        if (nextStreak > maxStreak) setMaxStreak(nextStreak);
+      } else {
+        setStreak(0);
+      }
+    },
+    [pickedId, finished, question, streak, maxStreak]
+  );
+
+  const isCurrentCorrect =
+    pickedId !== null &&
+    (answerMode === 'nmpz'
+      ? question.mapTarget.acceptedCodes.includes(pickedId)
+      : pickedId === question.correctId);
+
   const advanceNext = useCallback(() => {
     if (pickedId === null) return;
     if (currentIndex + 1 >= deck.length) {
@@ -859,10 +920,12 @@ export const TrainingQuizArena: React.FC<TrainingQuizArenaProps> = ({
         return;
       }
       if (pickedId === null) {
-        const idx = Number(e.key) - 1;
-        if (idx >= 0 && idx < question.options.length) {
-          e.preventDefault();
-          handleAnswer(question.options[idx].id);
+        if (answerMode === 'choices') {
+          const idx = Number(e.key) - 1;
+          if (idx >= 0 && idx < question.options.length) {
+            e.preventDefault();
+            handleAnswer(question.options[idx].id);
+          }
         }
       } else if (e.key === 'Enter' || e.key === ' ') {
         e.preventDefault();
@@ -871,7 +934,7 @@ export const TrainingQuizArena: React.FC<TrainingQuizArenaProps> = ({
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [finished, pickedId, question, handleAnswer, advanceNext]);
+  }, [finished, pickedId, question, handleAnswer, advanceNext, answerMode]);
 
   // Computed stats
   const correctCount = useMemo(() => history.filter((h) => h.isCorrect).length, [history]);
@@ -951,7 +1014,10 @@ export const TrainingQuizArena: React.FC<TrainingQuizArenaProps> = ({
       id: `${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
       playerName: cleanName,
       category,
-      categoryLabel: activeCategoryMeta.shortLabel,
+      categoryLabel:
+        answerMode === 'nmpz'
+          ? `${activeCategoryMeta.shortLabel} • NMPZ`
+          : activeCategoryMeta.shortLabel,
       totalQuestions: deck.length,
       correctCount,
       score: finalScore,
@@ -985,10 +1051,11 @@ export const TrainingQuizArena: React.FC<TrainingQuizArenaProps> = ({
 
   const handleCopyShare = () => {
     const grid = history.map((h) => (h.isCorrect ? '🟩' : '🟥')).join('');
+    const modeTag = answerMode === 'nmpz' ? ' [NMPZ Mapa]' : '';
     const headerLine =
       category === 'daily'
-        ? `GeoGuia BR — Desafio Diário (${getTodayBrLabel()})`
-        : `GeoGuia BR — ${activeCategoryMeta.label} (${deck.length} perguntas)`;
+        ? `GeoGuia BR — Desafio Diário (${getTodayBrLabel()})${modeTag}`
+        : `GeoGuia BR — ${activeCategoryMeta.label} (${deck.length} perguntas)${modeTag}`;
     const text = [
       headerLine,
       `Nível: ${achievedTier.division} (${achievedTier.title})`,
@@ -1087,8 +1154,45 @@ export const TrainingQuizArena: React.FC<TrainingQuizArenaProps> = ({
             })}
           </div>
 
-          {/* Question Count Selector + Ranking Toggle */}
+          {/* Answer Mode Toggle + Question Count Selector + Ranking Toggle */}
           <div className="flex flex-wrap items-center gap-2 font-mono text-xs shrink-0">
+            <div className="inline-flex border-2 border-[#171513] overflow-hidden">
+              <button
+                type="button"
+                onClick={() => {
+                  if (answerMode !== 'choices') {
+                    setAnswerMode('choices');
+                    startNewSession(category, targetCount);
+                  }
+                }}
+                className={`px-2.5 py-1 font-bold uppercase cursor-pointer transition ${
+                  answerMode === 'choices'
+                    ? 'bg-[#171513] text-[#F4C430]'
+                    : 'bg-[#F3EFE6] text-[#171513] hover:bg-[#EAE3D2]'
+                }`}
+              >
+                4 Opções
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  if (answerMode !== 'nmpz') {
+                    setAnswerMode('nmpz');
+                    startNewSession(category, targetCount);
+                  }
+                }}
+                className={`inline-flex items-center gap-1 px-2.5 py-1 font-bold uppercase cursor-pointer transition border-l border-[#171513] ${
+                  answerMode === 'nmpz'
+                    ? 'bg-[#0B5D3B] text-white'
+                    : 'bg-[#F3EFE6] text-[#171513] hover:bg-[#F4C430]'
+                }`}
+                title="Modo NMPZ: sem alternativas — clique direto no país ou estado no mapa!"
+              >
+                <MapIcon className="w-3.5 h-3.5" />
+                NMPZ (Mapa)
+              </button>
+            </div>
+
             {category !== 'daily' && (
               <>
                 <span className="text-[#6E675B] font-bold uppercase">RODADA:</span>
@@ -1228,88 +1332,106 @@ export const TrainingQuizArena: React.FC<TrainingQuizArenaProps> = ({
 
                 <div className="hidden sm:flex items-center gap-2 font-mono text-[11px] text-[#6E675B]">
                   <Keyboard className="w-3.5 h-3.5" />
-                  <span>Teclas 1–4 para marcar • Enter/Espaço para avançar</span>
+                  <span>
+                    {answerMode === 'nmpz'
+                      ? 'Clique no país/estado no mapa • Enter/Espaço para confirmar e avançar'
+                      : 'Teclas 1–4 para marcar • Enter/Espaço para avançar'}
+                  </span>
                 </div>
               </div>
 
-              {/* Right: 4 Options + Instant Feedback */}
+              {/* Right: 4 Options OR Interactive NMPZ Map + Instant Feedback */}
               <div className="lg:col-span-7 space-y-3">
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                  {question.options.map((opt, idx) => {
-                    const isTarget = opt.id === question.correctId;
-                    const isPicked = pickedId === opt.id;
-                    const answered = pickedId !== null;
+                {answerMode === 'nmpz' ? (
+                  <QuizAnswerMap
+                    target={question.mapTarget}
+                    answered={pickedId !== null}
+                    pickedCode={pickedId}
+                    onConfirm={handleMapConfirm}
+                  />
+                ) : (
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    {question.options.map((opt, idx) => {
+                      const isTarget = opt.id === question.correctId;
+                      const isPicked = pickedId === opt.id;
+                      const answered = pickedId !== null;
 
-                    let styleClass =
-                      'bg-[#F3EFE6] border-[#171513] text-[#171513] hover:bg-[#F4C430]/35';
-                    if (answered) {
-                      if (isTarget) {
-                        styleClass = 'bg-[#0B5D3B] border-[#171513] text-white';
-                      } else if (isPicked && !isTarget) {
-                        styleClass = 'bg-[#C82323] border-[#171513] text-white';
-                      } else {
-                        styleClass = 'bg-[#F3EFE6] border-[#171513]/25 text-[#787166] opacity-55';
+                      let styleClass =
+                        'bg-[#F3EFE6] border-[#171513] text-[#171513] hover:bg-[#F4C430]/35';
+                      if (answered) {
+                        if (isTarget) {
+                          styleClass = 'bg-[#0B5D3B] border-[#171513] text-white';
+                        } else if (isPicked && !isTarget) {
+                          styleClass = 'bg-[#C82323] border-[#171513] text-white';
+                        } else {
+                          styleClass = 'bg-[#F3EFE6] border-[#171513]/25 text-[#787166] opacity-55';
+                        }
                       }
-                    }
 
-                    return (
-                      <button
-                        key={opt.id}
-                        onClick={() => handleAnswer(opt.id)}
-                        disabled={answered}
-                        className={`p-3.5 border-2 text-left transition cursor-pointer flex items-start justify-between gap-2.5 ${styleClass}`}
-                      >
-                        <div className="flex items-start gap-2.5 min-w-0">
-                          <span
-                            className={`font-mono text-xs font-bold px-1.5 py-0.5 border border-[#171513] shrink-0 ${
-                              answered && (isTarget || isPicked)
-                                ? 'bg-[#171513] text-[#F4C430]'
-                                : 'bg-[#FAF7F0] text-[#171513]'
-                            }`}
-                          >
-                            {idx + 1}
-                          </span>
-                          <div className="min-w-0">
-                            <div className="font-display text-sm sm:text-base font-bold leading-snug flex items-center gap-2">
-                              {opt.countryCode && answered && (
-                                <CountryFlag code={opt.countryCode} name={opt.label} size="xs" />
-                              )}
-                              <span>{opt.label}</span>
-                            </div>
-                            {opt.sublabel && (
-                              <div
-                                className={`text-xs mt-0.5 leading-snug ${
-                                  answered && (isTarget || isPicked)
-                                    ? 'text-white/85'
-                                    : 'text-[#5D574C]'
-                                }`}
-                              >
-                                {opt.sublabel}
+                      return (
+                        <button
+                          key={opt.id}
+                          onClick={() => handleAnswer(opt.id)}
+                          disabled={answered}
+                          className={`p-3.5 border-2 text-left transition cursor-pointer flex items-start justify-between gap-2.5 ${styleClass}`}
+                        >
+                          <div className="flex items-start gap-2.5 min-w-0">
+                            <span
+                              className={`font-mono text-xs font-bold px-1.5 py-0.5 border border-[#171513] shrink-0 ${
+                                answered && (isTarget || isPicked)
+                                  ? 'bg-[#171513] text-[#F4C430]'
+                                  : 'bg-[#FAF7F0] text-[#171513]'
+                              }`}
+                            >
+                              {idx + 1}
+                            </span>
+                            <div className="min-w-0">
+                              <div className="font-display text-sm sm:text-base font-bold leading-snug flex items-center gap-2">
+                                {opt.countryCode && answered && (
+                                  <CountryFlag code={opt.countryCode} name={opt.label} size="xs" />
+                                )}
+                                <span>{opt.label}</span>
                               </div>
-                            )}
+                              {opt.sublabel && (
+                                <div
+                                  className={`text-xs mt-0.5 leading-snug ${
+                                    answered && (isTarget || isPicked)
+                                      ? 'text-white/85'
+                                      : 'text-[#5D574C]'
+                                  }`}
+                                >
+                                  {opt.sublabel}
+                                </div>
+                              )}
+                            </div>
                           </div>
-                        </div>
-                        {answered && isTarget && <CheckCircle2 className="w-5 h-5 shrink-0" />}
-                        {answered && isPicked && !isTarget && (
-                          <XCircle className="w-5 h-5 shrink-0" />
-                        )}
-                      </button>
-                    );
-                  })}
-                </div>
+                          {answered && isTarget && <CheckCircle2 className="w-5 h-5 shrink-0" />}
+                          {answered && isPicked && !isTarget && (
+                            <XCircle className="w-5 h-5 shrink-0" />
+                          )}
+                        </button>
+                      );
+                    })}
+                  </div>
+                )}
 
                 {pickedId !== null && (
                   <div className="bg-[#EAE3D2] border-2 border-[#171513] p-4 space-y-3">
                     <div className="text-sm text-[#171513] leading-relaxed">
                       <span
                         className={`font-mono text-xs font-bold uppercase px-2 py-0.5 mr-2 ${
-                          pickedId === question.correctId
+                          isCurrentCorrect
                             ? 'bg-[#0B5D3B] text-white'
                             : 'bg-[#C82323] text-white'
                         }`}
                       >
-                        {pickedId === question.correctId ? '✓ ACERTOU!' : '✗ ERROU'}
+                        {isCurrentCorrect ? '✓ ACERTOU!' : '✗ ERROU'}
                       </span>
+                      {answerMode === 'nmpz' && !isCurrentCorrect && history[history.length - 1] && (
+                        <span className="font-mono text-xs font-bold text-[#C82323] mr-2">
+                          (Você clicou em {history[history.length - 1].pickedLabel})
+                        </span>
+                      )}
                       <span>{question.explanation}</span>
                     </div>
 
